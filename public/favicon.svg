@@ -1,5 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
-  <rect width="128" height="128" rx="28" fill="#1a1612"/>
-  <path d="M36 34h56v8H36V34zm0 26h56v8H36V60zm0 26h40v8H36V86z" fill="#e8dfd0"/>
-  <circle cx="96" cy="90" r="10" fill="#c4a574"/>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="KindleFilosofico">
+  <rect width="64" height="64" rx="12" fill="#1a1612"/>
+  <path d="M10 26 L30 22 L30 50 L11 46 Z" fill="#e8dfd0"/>
+  <path d="M34 22 L54 26 L53 46 L34 50 Z" fill="#e8dfd0"/>
+  <path d="M31.5 22 V50" stroke="#c4a574" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M32 8 L38 18 L32 22 L26 18 Z" fill="#c4a574"/>
+  <path d="M32 12 L35 18 L32 20 L29 18 Z" fill="#e8dfd0" opacity="0.85"/>
 </svg>

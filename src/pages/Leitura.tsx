@@ -138,7 +138,7 @@ export function Leitura() {
     fontSize === "base" ? "A" : fontSize === "medium" ? "A+" : "A++";
 
   return (
-    <div className="pb-8">
+    <div>
       <header className="mb-6 flex items-start justify-between gap-3">
         <div className="min-w-0 space-y-1">
           <p className="text-sm text-[var(--ink-muted)]">{author.name}</p>
