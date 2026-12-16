@@ -1,0 +1,94 @@
+CATALOGO INICIAL DE OBRAS - KINDLE FILOSOFICO
+Obras classicas curtas ou em selecoes, em dominio publico.
+Atencao: a obra original ser antiga nao garante que toda traducao
+em portugues seja livre. Antes de embutir um texto, conferir se a
+traducao especifica e de dominio publico ou licenciada para uso.
+Fontes seguras para conferir: Project Gutenberg, Portal Dominiopublico
+do governo brasileiro, Wikisource em portugues.
+
+TRILHA 1 - ESTOICOS E VIDA PRATICA (comecar por aqui)
+1. Epicteto - Manual (Enchiridion)
+   Curto, direto, a melhor porta de entrada. O que depende de mim
+   e o que nao depende.
+2. Marco Aurelio - Meditacoes (selecao)
+   Diario de um imperador tentando viver o estoicismo no poder.
+3. Seneca - Cartas a Lucilio (selecao)
+   Tempo, morte, amizade, dinheiro. Cartas curtas, perfeitas
+   para sessao de 30 minutos.
+4. Seneca - Sobre a Brevidade da Vida
+   Ensaio curto sobre nao desperdicar a vida. Combina com os
+   videos do Filosofatos sobre o tempo passando rapido.
+5. Cicero - Sobre a Amizade e Sobre a Velhice
+   Dialogos curtos e acessiveis, estoicismo romano em linguagem clara.
+
+TRILHA 2 - GRECOS, A ORIGEM
+6. Platao - Apologia de Socrates
+   Socrates se defendendo no julgamento. Curto e inesquecivel.
+7. Platao - Criton
+   Por que obedecer a lei mesmo quando ela te condena.
+8. Platao - Fedon (trechos)
+   Ultimo dia de Socrates, argumentos sobre a alma e a morte.
+9. Platao - O Banquete (trechos)
+   O que e o amor, em discursos de varios personagens.
+10. Aristoteles - Etica a Nicomaco (selecao dos livros 1, 2 e 10)
+    Felicidade como pratica e habito, nao como sentimento.
+11. Epicuro - Carta a Meneceu
+    Curta. Medo da morte, prazer simples, amizade.
+12. Lucrecio - Sobre a Natureza das Coisas (trechos)
+    Poema sobre atomos, medo e morte. Selecionar trechos, nao tudo.
+
+TRILHA 3 - ORIENTE, PARA CONTRASTAR
+13. Laozi - Tao Te Ching
+    81 capitulos curtissimos. Um por dia funciona muito bem.
+14. Confucio - Analectos (selecao)
+    Etica pratica, familia, respeito, aprendizado.
+15. Buda - Dhammapada (selecao)
+    Versos curtos sobre mente, desejo e sofrimento.
+
+TRILHA 4 - MODERNOS, DUVIDA E METODO
+16. Descartes - Discurso do Metodo
+    Curto. Como duvidar de tudo e reconstruir com metodo.
+17. Descartes - Meditacoes (selecao)
+    O cogito e os argumentos sobre Deus e a mente.
+18. Hume - Investigacao sobre o Entendimento Humano (selecao)
+    Habito, causa e efeito, limites do conhecimento.
+19. Kant - Fundamentacao da Metafisica dos Costumes (selecao)
+    Dever, imperativo categorico. Denso, entra depois dos gregos.
+20. Mill - Sobre a Liberdade (selecao) e Utilitarismo
+    Liberdade individual e o maior bem para o maior numero.
+
+TRILHA 5 - SECULO 19, OS QUE O FILOSOFATOS MAIS USA
+21. Schopenhauer - Aforismos para a Sabedoria de Vida (selecao)
+    O mais acessivel dele. Dinheiro, fama, solidao, inteligencia.
+22. Schopenhauer - O Mundo como Vontade e Representacao (trechos)
+    So trechos guiados, com contexto antes. Nao embutir a obra inteira.
+23. Nietzsche - Alem do Bem e do Mal (selecao de aforismos)
+    Aforismos curtos funcionam bem em sessao diaria.
+24. Nietzsche - Assim Falou Zaratustra (trechos)
+    Poetico e dificil. Trechos famosos com contexto, nao a obra toda.
+25. Emerson - Autoconfianca (ensaio)
+    Curto e direto. Pensar por si mesmo.
+26. Thoreau - Desobediencia Civil
+    Ensaio curto sobre consciencia contra o Estado.
+27. Thoreau - Walden (selecao)
+    Vida simples, tempo e trabalho. Selecionar capitulos.
+
+TRILHA 6 - CONSOLO E SENTIDO
+28. Boecio - A Consolacao da Filosofia (selecao)
+    Escrito na prisao, esperando a morte. Filosofia como remedio.
+29. Marco Aurelio ja esta na trilha 1. Releitura depois da trilha 5
+    rende uma segunda volta completa do app.
+
+FORA DO INICIO, DE PROPOSITO
+- Obras longas e densas inteiras: Critica da Razao Pura de Kant,
+  Etica de Espinoza completa, Republica de Platao completa,
+  Ser e Tempo de Heidegger. Entram depois, em trechos, quando a
+  base estiver firme.
+- Autores vivos ou com obra protegida: nada embutido sem licenca.
+  Podem aparecer no mapa de autores e nas perguntas, sem texto.
+
+ORDEM DE EMBUTIR NO APP
+Versao 1 do app: trilhas 1 e 2, nessa ordem.
+Depois: trilha 3, depois 5, depois 4, depois 6.
+Cada obra dividida em trechos de cerca de 30 minutos de leitura,
+com pergunta antes e depois de cada trecho.

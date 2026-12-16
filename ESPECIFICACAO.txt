@@ -1,0 +1,119 @@
+APP DE ESTUDO DE FILOSOFIA - ESPECIFICACAO FECHADA
+Para construir no Cursor. Nao inventar nada fora desta especificacao.
+Se algo nao estiver fechado aqui, declare a decisao antes de construir.
+
+OBJETIVO
+App pessoal de estudo de filosofia para o Caue aprender de verdade,
+nao um clone de Kindle e nao uma biblioteca infinita.
+Ele ouve videos longos de filosofia trabalhando e quer ler as obras
+originais curtas, com estudo guiado, no celular, todos os dias.
+
+FORMATO
+- Web app (PWA) responsivo, pensado primeiro para iPhone.
+- Instala na tela inicial do iPhone pelo Safari (Adicionar a Tela de Inicio),
+  abre em tela cheia como app, sem loja de aplicativo.
+- Funciona offline depois do primeiro carregamento: textos, progresso,
+  anotacoes e respostas ficam salvos no aparelho.
+- Sem login, sem conta, sem servidor proprio na versao 1.
+  Dados locais no navegador do celular (localStorage ou IndexedDB).
+- Hospedagem gratuita em pagina estatica (ex.: Vercel ou GitHub Pages).
+  O Caue abre o link uma vez, adiciona a tela inicial e usa todo dia.
+- Custo zero. Nenhuma API paga. Nenhum servico com assinatura.
+
+SESSAO DE ESTUDO
+- Sessao de cerca de 30 minutos por trecho. Nao picar em 5 a 10 minutos.
+- Um trecho e um capitulo curto, uma carta inteira ou uma secao completa,
+  respeitando a obra. Se passar um pouco de 30 minutos, tudo bem.
+- Pausar e continuar de onde parou, igual Kindle: o app guarda a posicao
+  exata de leitura e de audio.
+- Estrutura de cada sessao:
+  1. Pergunta antes de ler, curta, para ele pensar no tema.
+  2. O texto do trecho, leitura confortavel, fonte grande ajustavel,
+     modo escuro e modo claro.
+  3. Audio do trecho para ouvir trabalhando, com play, pausa,
+     voltar 15 segundos e velocidade ajustavel.
+     Audio gerado no aparelho pela voz do proprio sistema (Web Speech API),
+     sem servico pago. Se a voz do sistema for ruim, declarar isso
+     e propor alternativa gratuita antes de construir outra coisa.
+  4. Pergunta depois de ler. Ele responde com as proprias palavras,
+     texto livre, salvo no caderno.
+  5. Botao de marcar trecho importante durante a leitura.
+
+TRILHA GUIADA (ORDEM FIXA NA VERSAO 1)
+Uma obra curta por vez, nesta ordem:
+1. Epicteto - Manual (Enchiridion)
+2. Marco Aurelio - Meditacoes (selecao de livros, nao precisa ser tudo)
+3. Seneca - Cartas a Lucilio (selecao de cartas)
+4. Platao - Apologia de Socrates
+5. Platao - Criton e Fedon (trechos)
+6. Schopenhauer - Aforismos para a Sabedoria de Vida (selecao)
+7. Nietzsche - trechos curtos selecionados, com contexto antes de cada um
+- Somente obras em dominio publico. Nada de texto com direito autoral.
+- Cada obra comecando com uma tela curta de contexto: quem foi o autor,
+  quando viveu, qual pergunta ele tentava responder, quem veio antes
+  e quem discordou dele depois.
+- O app mostra progresso da trilha: obra atual, trecho atual,
+  quantos trechos faltam.
+
+CADERNO DE IDEIAS E REVISAO
+- Tudo que ele marcar e responder vai para um caderno dentro do app.
+- Revisao espacada simples: cada marcacao e resposta volta como cartao
+  de revisao depois de 1 dia, 3 dias, 7 dias e 30 dias.
+- Tela de revisao do dia: mostra os cartoes vencidos, ele le, tenta lembrar
+  a ideia com as proprias palavras e marca se lembrou ou nao.
+- Sem gamificacao exagerada. Nada de pontos, ranking ou mascote.
+  No maximo um contador simples de dias estudados.
+
+MAPA DE AUTORES
+- Uma tela simples com a linha do tempo dos autores da trilha,
+  quem influenciou quem e quem discordou de quem.
+- Tocar num autor abre o contexto dele e onde ele esta na trilha.
+
+TELAS DA VERSAO 1
+1. Hoje: sessao do dia, continuar de onde parou, revisoes vencidas.
+2. Leitura: texto do trecho, audio, marcar, tamanho da fonte, tema.
+3. Perguntas: antes e depois, com campo de resposta.
+4. Caderno: marcacoes e respostas, busca simples por palavra.
+5. Revisao: cartoes do dia.
+6. Trilha e mapa: obras na ordem, progresso, autores.
+
+REGRAS INQUEBRAVEIS
+- Custo zero, para sempre, na versao 1.
+- Sem login, sem coleta de dados, sem analytics.
+- Nunca apagar anotacoes, respostas ou progresso sem perguntar.
+  Atualizar o app nao pode perder os dados salvos no celular.
+- Exportar o caderno em arquivo de texto, para ele nao ficar preso no app.
+- Codigo simples e legivel, que o Caue consiga entender e mexer depois.
+  Ele e desenvolvedor frontend: React, TypeScript, Tailwind.
+- Uma fase por vez. So avancar quando a fase anterior funcionar
+  e ele aprovar no celular.
+
+FASES DE CONSTRUCAO
+Fase 1: PWA instalavel no iPhone, tela Hoje, leitura de um trecho real
+do Manual de Epicteto, posicao salva, modo escuro e claro, offline.
+Fase 2: audio do trecho com voz do sistema, controles e velocidade.
+Fase 3: perguntas antes e depois, respostas salvas, marcacoes, caderno.
+Fase 4: revisao espacada e tela de revisao do dia.
+Fase 5: trilha completa com as obras na ordem e mapa de autores.
+Fase 6: exportar caderno em texto e ajustes finais de uso diario.
+Fase 7: compartilhar. Botao de compartilhar em cada marcacao e resposta:
+gera um cartao bonito com o trecho, o autor e a anotacao dele, e abre
+o compartilhamento nativo do iPhone (WhatsApp, Instagram, etc.).
+Sem servidor e sem conta: o cartao e gerado no proprio aparelho.
+Rede social dentro do app fica para depois, se ele pedir: isso exige
+conta, servidor e moderacao, entao nao entra sem decisao nova dele.
+
+FORA DA VERSAO 1 (NAO CONSTRUIR SEM ELE PEDIR)
+- Conta, login, sincronizacao entre aparelhos.
+- Loja de livros, compra, assinatura.
+- Chat com IA dentro do app.
+- Rede social dentro do app, comentarios de outras pessoas.
+  Compartilhar para fora, pelo compartilhamento nativo do iPhone,
+  entra na Fase 7.
+- App nativo na App Store.
+
+COMO ELE USA NO DIA A DIA
+- Abre pelo icone na tela inicial do iPhone, como qualquer app.
+- De manha ou no caminho do trabalho: ouve o audio do trecho do dia.
+- A noite: le o mesmo trecho, responde a pergunta e faz as revisoes.
+- Sem internet funciona igual, porque texto e dados ficam no aparelho.
