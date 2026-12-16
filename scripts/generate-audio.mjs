@@ -48,11 +48,20 @@ function loadPassages() {
   return JSON.parse(readFileSync(join(tmpDir, 'passages.json'), 'utf8'))
 }
 
+function prepareSpeakText(text) {
+  // `say` às vezes corta textos longos com muitas quebras de linha curtas.
+  return String(text)
+    .replace(/\r\n/g, '\n')
+    .replace(/\n+/g, ' ')
+    .replace(/[ \t]{2,}/g, ' ')
+    .trim()
+}
+
 function generateOne(row) {
   const aiff = join(tmpDir, `${row.id}.aiff`)
   const m4a = join(outDir, `${row.id}.m4a`)
   const txt = join(tmpDir, `${row.id}.txt`)
-  writeFileSync(txt, row.text, 'utf8')
+  writeFileSync(txt, prepareSpeakText(row.text), 'utf8')
 
   console.log(`→ ${row.id} (${row.author})`)
   run('say', ['-v', VOICE, '-f', txt, '-o', aiff])
@@ -106,7 +115,12 @@ function summarize() {
 
 const only = process.argv.find((a) => a.startsWith('--only='))?.slice(7)
 const passages = loadPassages()
-const list = only ? passages.filter((p) => p.id === only) : passages
+const onlyIds = only
+  ? only.split(',').map((s) => s.trim()).filter(Boolean)
+  : null
+const list = onlyIds
+  ? passages.filter((p) => onlyIds.includes(p.id))
+  : passages
 
 if (list.length === 0) {
   console.error('Nenhuma passagem encontrada.')
