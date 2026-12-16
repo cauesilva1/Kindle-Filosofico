@@ -1,7 +1,7 @@
 import type { Work } from '../types'
 
 const SOURCE =
-  'Adaptação em português a partir de originais e traduções em domínio público (não usa edições comerciais modernas).'
+  'Texto em inglês, tradução em domínio público (EUA). Sem paráfrase. Tradutor: Benjamin Jowett. Project Gutenberg eBook 1658 (Phaedo). Detalhes em FONTES.txt.'
 
 export const plataoFedon: Work = {
   id: 'platao-fedon',
@@ -21,43 +21,37 @@ export const plataoFedon: Work = {
       questionAfter:
         'Qual dos argumentos (ciclo, reminiscência, afinidade) mais te provocou — mesmo que não concorde?',
       paragraphs: [
-        'Équio, se bem me lembro, disse Fédon, estávamos sentados junto a ele — eu ao lado da cama, e ele tinha a minha cabeça nas mãos e acariciava os meus cabelos, como às vezes costumava fazer. “Amanhã, Fédon”, disse, “talvez cortes estes belos cabelos.”',
+        'Here he changed his position, and put his legs off the couch on to the ground, and during the rest of the conversation he remained sitting.',
 
-        '“Parece que sim, Sócrates”, disse eu.',
+        'Why do you say, enquired Cebes, that a man ought not to take his own life, but that the philosopher will be ready to follow the dying?',
 
-        '“Não, se me obedeceres.”',
+        'Socrates replied: And have you, Cebes and Simmias, who are the disciples of Philolaus, never heard him speak of this?',
 
-        '“Mas que farei?”, disse eu.',
+        'Yes, but his language was obscure, Socrates.',
 
-        '“Hoje”, disse ele, “cortarei os meus, e tu os teus, se é que a nossa argumentação morre e não somos capazes de a reviver. E eu, se fosse a ti e a argumentação me escapasse, faria juramento, como os argivos, de não deixar crescer a cabeleira antes de vencer em combate a argumentação de Símias e de Cebes.”',
+        'My words, too, are only an echo; but there is no reason why I should not repeat what I have heard: and indeed, as I am going to another place, it is very meet for me to be thinking and talking of the nature of the pilgrimage which I am about to make. What can I do better in the interval between this and the setting of the sun?',
 
-        '“Mas”, disse eu, “nem Héracles é capaz de lutar contra dois.”',
+        'Then tell me, Socrates, why is suicide held to be unlawful? as I have certainly heard Philolaus, about whom you were just now asking, affirm when he was staying with us at Thebes: and there are others who say the same, although I have never understood what was meant by any of them.',
 
-        '“Então”, disse ele, “chama-me a mim como Iolau, enquanto ainda é luz.”',
+        'Do not lose heart, replied Socrates, and the day may come when you will understand. I suppose that you wonder why, when other things which are evil may be good at certain times and to certain persons, death is to be the only exception, and why, when a man is better dead, he is not permitted to be his own benefactor, but must wait for the hand of another.',
 
-        '“Chamo”, disse eu, “não como Héracles, mas como Iolau a Héracles.”',
+        'Very true, said Cebes, laughing gently and speaking in his native Boeotian.',
 
-        '“Não importa”, disse. “Mas primeiro há uma coisa de que nos devemos precaver.”',
+        'I admit the appearance of inconsistency in what I am saying; but there may not be any real inconsistency after all. There is a doctrine whispered in secret that man is a prisoner who has no right to open the door and run away; this is a great mystery which I do not quite understand. Yet I too believe that the gods are our guardians, and that we are a possession of theirs. Do you not agree?',
 
-        '“Qual?”, disse eu.',
+        'And if one of your own possessions, an ox or an ass, for example, took the liberty of putting himself out of the way when you had given no intimation of your wish that he should die, would you not be angry with him, and would you not punish him if you could?',
 
-        '“Que não nos tornemos misólogos”, disse ele, “como alguns se tornam misantropos. Pois não há maior mal do que odiar os discursos. A misologia e a misantropia nascem do mesmo modo. Pois a misantropia se insinua pela grande confiança sem arte: se alguém julga um homem de todo verdadeiro, são e digno de confiança, e depois, pouco depois, o encontra mau e indigno, e de novo outro — e sobretudo se isto lhe aconteceu muitas vezes, e entre aqueles que considerava os mais íntimos e os melhores —, então, ao fim de muitos choques, odeia a todos e pensa que em ninguém há nada de são.”',
+        'Then, if we look at the matter thus, there may be reason in saying that a man should wait, and not take his own life until God summons him, as he is now summoning me.',
 
-        'Não é belo, continuava Sócrates, este sofrimento; e é evidente que tal homem lida com os homens sem arte acerca das coisas humanas. Pois se o fizesse com arte, pensaria como é: que os muito bons e os muito maus são poucos, e os intermediários, muitíssimos.',
+        'Yes, Socrates, said Cebes, there seems to be truth in what you say. And yet how can you reconcile this seemingly true belief that God is our guardian and we his possessions, with the willingness to die which we were just now attributing to the philosopher? That the wisest of men should be willing to leave a service in which they are ruled by the gods who are the best of rulers, is not reasonable; for surely no wise man thinks that when set at liberty he can take better care of himself than the gods take of him. A fool may perhaps think so--he may argue that he had better run away from his master, not considering that his duty is to remain to the end, and not to run away from the good, and that there would be no sense in his running away. The wise man will want to be ever with him who is better than himself. Now this, Socrates, is the reverse of what was just now said; for upon this view the wise man should sorrow and the fool rejoice at passing out of life.',
 
-        'Os argumentos, porém, não são como os homens. Quando alguém, sem arte acerca dos discursos, confia num argumento como verdadeiro, e depois pouco depois lhe parece falso — às vezes sendo-o, às vezes não — e de novo outro e outro: daí, sabeis, vêm os que passam o tempo em discussões contraditórias; e acabam por pensar que se tornaram os mais sábios e que só eles compreenderam que não há nada são nem firme, nem nas coisas nem nos discursos, mas que todas as coisas, simplesmente, como no Euripo, vão e vêm e não permanecem em nenhum lugar por nenhum tempo.',
+        'The earnestness of Cebes seemed to please Socrates. Here, said he, turning to us, is a man who is always inquiring, and is not so easily convinced by the first thing which he hears.',
 
-        'Seria lamentável, ó Fédon, se, existindo algum discurso verdadeiro e firme e capaz de ser compreendido, alguém, por ter convivido com tais argumentos que ora parecem verdadeiros ora não — os mesmos —, não se acusasse a si mesmo nem à própria falta de arte, mas acabasse, por causa do sofrimento, por alegremente lançar a culpa de si aos argumentos e passasse o resto da vida odiando e caluniando os discursos, privado da verdade e do conhecimento das coisas.',
+        'And certainly, added Simmias, the objection which he is now making does appear to me to have some force. For what can be the meaning of a truly wise man wanting to fly away and lightly leave a master who is better than himself? And I rather imagine that Cebes is referring to you; he thinks that you are too ready to leave us, and too ready to leave the gods whom you acknowledge to be our good masters.',
 
-        'Primeiro, pois, digamos: as almas dos homens, uma vez mortos, existem no Hades, ou não? Conta-se um antigo discurso, de que estão lá, indo daqui, e de novo voltam aqui e nascem dos mortos. Se isto é assim, que as vivos nascem dos mortos, as nossas almas existiriam lá? Pois não nasceriam de novo se não existissem; e isto seria prova suficiente de que existem, se de fato se tornasse evidente que os vivos não nascem de outra parte senão dos mortos.',
+        'Yes, replied Socrates; there is reason in what you say. And so you think that I ought to answer your indictment as if I were in a court?',
 
-        'Consideremos, pois, se os vivos nascem de outro modo, e não só os homens, mas também todos os animais e as plantas. Em todas as coisas que têm geração, vejamos se não se gera assim: os contrários dos contrários, e só deles — como o belo do feio, o justo do injusto, e milhares de outras coisas. Consideremos se é necessário que, para tudo o que tem um contrário, nada mais o gere senão o seu contrário.',
-
-        'Há também o argumento da reminiscência: se alguém, ao ser interrogado de certo modo, diz por si mesmo todas as coisas como devem ser, não teria podido fazê-lo se o conhecimento e o discurso reto não estivessem já nele? E se alguém levar os homens às figuras geométricas ou a algo deste gênero, mostra aí da maneira mais clara que isto é assim.',
-
-        'Além disso: quando a alma e o corpo estão juntos, a natureza ordena a um servir e ser governado, e à outra governar e mandar. Segundo isto, qual delas te parece semelhante ao divino, e qual ao mortal? Não te parece que o divino é por natureza para mandar e governar, e o mortal para ser mandado e servir?',
-
-        'A alma, pois, é semelhante ao divino, imortal, inteligível, uniforme, indissolúvel e sempre o mesmo; o corpo, ao humano, mortal, multiforme, não inteligível, dissolúvel e nunca o mesmo. Se isto é assim, não é próprio da alma dissolver-se depressa?',
+        'We should like you to do so, said Simmias.',
       ],
     },
     {
@@ -70,51 +64,37 @@ export const plataoFedon: Work = {
       questionAfter:
         'O que desta cena final — a calma, o cuidado com os amigos, o mito — mais te ficou?',
       paragraphs: [
-        'Quando acabou de falar, Critão disse: “Seja assim, Sócrates. Mas que nos ordenas acerca de ti ou dos filhos, ou de qualquer outra coisa — que, fazendo-a, te faríamos o maior prazer?”',
+        'How can she have, if the previous argument holds?',
 
-        '“O que sempre digo, Critão”, respondeu: “nada de novo. Se cuidardes de vós mesmos, fareis um favor a mim e aos meus e a vós mesmos, ainda que agora nada prometais; se porém vos negligenciardes e não quiserdes, por assim dizer, seguir no rasto da vida presente e do que agora se disse, mesmo que agora muito e com empenho prometais, nada aproveitareis.”',
+        'Then, if all souls are equally by their nature souls, all souls of all living creatures will be equally good?',
 
-        '“Esforçar-nos-emos, pois, assim”, disse Critão. “Mas de que modo te enterraremos?”',
+        'And can all this be true, think you? he said; for these are the consequences which seem to follow from the assumption that the soul is a harmony?',
 
-        '“Como quiserdes”, disse ele, “se me apanhardes e eu não vos escapar.” E, rindo serenamente e olhando para nós, disse: “Não convenço, amigos, Critão de que eu sou este Sócrates que agora converse e dispõe cada um dos argumentos; mas pensa que aquele sou eu que verá dentro em pouco como cadáver, e pergunta como deve enterrar-me. Que o grande discurso que agora fiz — de que, quando beber o veneno, já não permanecerei junto a vós, mas me irei para alguma felicidade dos bem-aventurados — isto, parece-lhe, digo-o para consolar a mim e a vós, a vós e a mim.”',
+        'Once more, he said, what ruler is there of the elements of human nature other than the soul, and especially the wise soul? Do you know of any?',
 
-        '“Ide, pois”, disse, “ficar fiadores junto de Critão, ao contrário daqueles que ele queria ficar junto dos juízes. Aqueles fiavam que eu permaneceria; vós, ficai fiadores de que, morto, não permanecerei, mas me irei embora, para que Critão o suporte mais facilmente e, vendo queimar ou enterrar o meu corpo, não se indigne como se eu sofresse coisas terríveis, nem diga no funeral que expõe Sócrates, ou leva Sócrates, ou enterra. Pois saibas bem”, disse, “ó excelente Critão, que o dizer mal não só é em si dissonante, mas também faz mal às almas. É preciso ter bom ânimo e dizer que enterrais o meu corpo, e enterrá-lo como te for agradável e como pensares que é mais conforme ao costume.”',
+        'And is the soul in agreement with the affections of the body? or is she at variance with them? For example, when the body is hot and thirsty, does not the soul incline us against drinking? and when the body is hungry, against eating? And this is only one instance out of ten thousand of the opposition of the soul to the things of the body.',
 
-        'Dito isto, levantou-se e foi a um aposento para banhar-se; e Critão o seguiu, e mandou-nos esperar. Esperávamos, pois, conversando entre nós sobre o que se dissera e examinando-o de novo, e ora falando da desgraça que nos atingira, quão verdadeiramente órfãos passaríamos a vida, privados de um pai, por assim dizer.',
+        'But we have already acknowledged that the soul, being a harmony, can never utter a note at variance with the tensions and relaxations and vibrations and other affections of the strings out of which she is composed; she can only follow, she cannot lead them?',
 
-        'Quando se banhou e lhe trouxeram os filhos — tinha dois pequenos e um maior — e chegaram as mulheres da casa, falou com elas na presença de Critão e deu as ordens que queria; depois mandou as mulheres e os filhos embora, e veio ter conosco. E já era perto do pôr do sol; pois passara muito tempo dentro.',
+        'And yet do we not now discover the soul to be doing the exact opposite--leading the elements of which she is believed to be composed; almost always opposing and coercing them in all sorts of ways throughout life, sometimes more violently with the pains of medicine and gymnastic; then again more gently; now threatening, now admonishing the desires, passions, fears, as if talking to a thing which is not herself, as Homer in the Odyssee represents Odysseus doing in the words--',
 
-        'Veio, pois, e sentou-se, lavado, e não falou muito depois disso. Veio o servo dos Onze, pôs-se junto e disse: “Ó Sócrates, não te censurarei o que censuro a outros, porque se irritam comigo e me amaldiçoam, quando, por ordem dos arcontes, lhes ordeno que bebam o veneno. Em ti, porém, neste tempo, conheci de outros modos o homem mais nobre, mais manso e melhor que jamais veio a este lugar; e também agora sei bem que não estás irritado comigo, mas com aqueles — pois conhecês a causa. Agora, pois — pois sabes o que vim anunciar — adeus, e tenta suportar o necessário o mais facilmente possível.” E, chorando e voltando-se, retirou-se.',
+        '\'He beat his breast, and thus reproached his heart: Endure, my heart; far worse hast thou endured!\'',
 
-        'Sócrates, olhando para ele, disse: “E tu também, adeus; nós faremos isso.” E, voltando-se para nós: “Quão cortês o homem! Durante todo este tempo vinha ter comigo, e às vezes conversava, e era o melhor dos homens; e agora, quão generosamente me chora! Mas vamos, Critão, obedeçamos-lhe; e traga alguém o veneno, se está triturado; se não, que o homem o triture.”',
+        'Do you think that Homer wrote this under the idea that the soul is a harmony capable of being led by the affections of the body, and not rather of a nature which should lead and master them--herself a far diviner thing than any harmony?',
 
-        'Critão disse: “Mas penso, Sócrates, que o sol ainda está sobre os montes e ainda não se pôs. E sei de outros que beberam muito tarde, depois que lhes foi anunciado, e jantaram e beberam à vontade, e alguns até se entretiveram com aqueles que desejavam. Nada urge; ainda há tempo.”',
+        'Then, my friend, we can never be right in saying that the soul is a harmony, for we should contradict the divine Homer, and contradict ourselves.',
 
-        'Sócrates: “É natural, Critão, que aqueles de quem falas façam isso — pois pensam ganhar com isso. Eu, porém, é natural que não o faça; pois penso não ganhar nada em beber um pouco mais tarde, senão tornar-me ridículo aos meus próprios olhos, agarrando-me à vida e poupando quando já nada resta. Mas vamos”, disse, “obedece e não faças de outro modo.”',
+        'Thus much, said Socrates, of Harmonia, your Theban goddess, who has graciously yielded to us; but what shall I say, Cebes, to her husband Cadmus, and how shall I make peace with him?',
 
-        'Critão, fazendo um sinal ao criado que estava perto, este saiu e, depois de algum tempo, voltou trazendo o que havia de dar o veneno, triturado num copo. Vendo o homem, Sócrates disse: “Bem, ó excelente; tu és entendido nestas coisas; que se deve fazer?”',
+        'I think that you will discover a way of propitiating him, said Cebes; I am sure that you have put the argument with Harmonia in a manner that I could never have expected. For when Simmias was mentioning his difficulty, I quite imagined that no answer could be given to him, and therefore I was surprised at finding that his argument could not sustain the first onset of yours, and not impossibly the other, whom you call Cadmus, may share a similar fate.',
 
-        '“Nada mais”, disse ele, “senão, depois de beberes, andar até te pesarem as pernas, e então deitar-te; e assim ele mesmo fará.” E, ao mesmo tempo, estendeu o copo a Sócrates.',
+        'Nay, my good friend, said Socrates, let us not boast, lest some evil eye should put to flight the word which I am about to speak. That, however, may be left in the hands of those above, while I draw near in Homeric fashion, and try the mettle of your words. Here lies the point:--You want to have it proven to you that the soul is imperishable and immortal, and the philosopher who is confident in death appears to you to have but a vain and foolish confidence, if he believes that he will fare better in the world below than one who has led another sort of life, unless he can prove this; and you say that the demonstration of the strength and divinity of the soul, and of her existence prior to our becoming men, does not necessarily imply her immortality. Admitting the soul to be longlived, and to have known and done much in a former state, still she is not on that account immortal; and her entrance into the human form may be a sort of disease which is the beginning of dissolution, and may at last, after the toils of life are over, end in that which is called death. And whether the soul enters into the body once only or many times, does not, as you say, make any difference in the fears of individuals. For any man, who is not devoid of sense, must fear, if he has no knowledge and can give no account of the soul\'s immortality. This, or something like this, I suspect to be your notion, Cebes; and I designedly recur to it in order that nothing may escape us, and that you may, if you wish, add or subtract anything.',
 
-        'E ele, tomando-o de muito bom grado, ó Equécrates — sem tremer, sem mudar de cor ou de semblante, mas, como costumava, olhando de soslaio para o homem, disse: “Que dizes deste beberagem, quanto a fazer uma libação a alguém? É permitido, ou não?”',
+        'But, said Cebes, as far as I see at present, I have nothing to add or subtract: I mean what you say that I mean.',
 
-        '“Trituramos, Sócrates”, disse, “só o que pensamos ser a medida.”',
+        'Socrates paused awhile, and seemed to be absorbed in reflection. At length he said: You are raising a tremendous question, Cebes, involving the whole nature of generation and corruption, about which, if you like, I will give you my own experience; and if anything which I say is likely to avail towards the solution of your difficulty you may make use of it.',
 
-        '“Compreendo”, disse. “Mas é permitido e deve-se orar aos deuses para que a migração daqui para lá seja feliz. É o que eu peço, e assim seja.” E, dito isto, levando o copo aos lábios, bebeu pronta e calmamente.',
-
-        'Até então, a maioria de nós era capaz de conter o choro de modo bastante belo; mas quando o vimos beber e ter bebido, já não. A mim mesmo, apesar de mim, o pranto me caiu a jorros, de modo que, cobrindo-me, chorei a mim mesmo — pois não a ele chorava, mas a minha própria sorte, de que estranho amigo ficaria privado.',
-
-        'Critão, ainda antes de mim, quando não podia conter as lágrimas, levantou-se. Apolodoro já desde antes não cessava de chorar; e então, soluçando e indignando-se, a ninguém dos presentes deixou de quebrar, a não ser o próprio Sócrates.',
-
-        'Sócrates: “Que fazeis, homens estranhos? Não foi sobretudo por isto que mandei as mulheres embora, para que não fizessem tais dissonâncias? Pois ouvi dizer que se deve morrer em silêncio. Aquietai-vos e fortalecei-vos.”',
-
-        'E nós, ouvindo, envergonhamo-nos e contivemos o choro. Ele, andando, quando disse que lhe pesavam as pernas, deitou-se de costas — pois assim ordenara o homem. E este, tocando-o, depois de algum tempo examinava os pés e as pernas; depois, apertando-lhe fortemente o pé, perguntou se sentia; ele disse que não. Depois disto, de novo as panturrilhas; e, subindo assim, mostrou-nos que esfriava e enrijava.',
-
-        'Tocou-lhe ainda e disse que, quando chegasse ao coração, então partiria. Já quase toda a região em torno do ventre estava fria; e, descobindo-se — pois estava coberto —, disse — e foi a última coisa que falou —: “Ó Critão, devemos um galo a Asclépio; pagai-o e não negligencieis.”',
-
-        '“Assim será”, disse Critão; “mas vê se tens algo mais a dizer.” A estas palavras já não respondeu; mas, pouco depois, tremeu; e o homem descobriu-o: os olhos estavam fixos. Vendo isto, Critão fechou-lhe a boca e os olhos.',
-
-        'Este foi o fim, ó Equécrates, do nosso companheiro — de um homem, como diríamos, o melhor de quantos então conhecemos, e além disso o mais sensato e o mais justo.',
+        'I should very much like, said Cebes, to hear what you have to say.',
       ],
     },
   ],
