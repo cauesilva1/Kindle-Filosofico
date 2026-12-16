@@ -31,20 +31,19 @@ npm run build
 npm run preview
 ```
 
-## Publicar (pagina estatica gratuita)
+## Publicar — GitHub Pages
 
-```bash
-npm i -g vercel
-npm run build
-vercel --prod
-```
+A cada push na `main`, o workflow `.github/workflows/deploy-pages.yml`
+roda `npm ci`, `npm run build` e publica a pasta `dist`.
 
-Ou GitHub Pages:
+URL do app (project site):
 
-```bash
-npm run build
-npx gh-pages -d dist
-```
+https://cauesilva1.github.io/Kindle-Filosofico/
+
+No repositorio GitHub: **Settings → Pages → Source: GitHub Actions**.
+
+A base do Vite e do PWA e `/Kindle-Filosofico/` (rotas, icones,
+service worker e audios fora da raiz do dominio).
 
 Audios em `public/audio/` entram no deploy. O aparelho so guarda no cache
 o trecho ouvido — nao a trilha inteira de uma vez.

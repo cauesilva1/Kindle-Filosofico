@@ -7,9 +7,12 @@ import { Perguntas } from './pages/Perguntas'
 import { Revisao } from './pages/Revisao'
 import { Trilha } from './pages/Trilha'
 
+/** Basename alinhado ao `base` do Vite (GitHub Pages). */
+const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || '/'
+
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={basename}>
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<Hoje />} />

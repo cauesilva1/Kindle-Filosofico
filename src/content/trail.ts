@@ -88,7 +88,8 @@ export function passagePlainText(passage: Passage): string {
 }
 
 export function audioUrlFor(passageId: string): string {
-  return `/audio/${passageId}.m4a`
+  const base = import.meta.env.BASE_URL || '/'
+  return `${base}audio/${passageId}.m4a`
 }
 
 export { getAuthor }
