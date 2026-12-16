@@ -24,6 +24,7 @@ import {
   setCurrentPassage,
   setReadingPosition,
 } from '../lib/storage'
+import { recordStudySession } from '../lib/streak'
 
 export function Leitura() {
   const { passageId: paramId } = useParams()
@@ -73,6 +74,7 @@ export function Leitura() {
           document.documentElement.scrollHeight - window.innerHeight
         const ratio = max <= 0 ? 0 : window.scrollY / max
         setReadingPosition(passage!.id, ratio)
+        if (ratio >= 0.95) recordStudySession()
       }, 120)
     }
 

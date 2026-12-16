@@ -8,6 +8,7 @@ import {
   setCurrentPassage,
   upsertAnswer,
 } from '../lib/storage'
+import { recordStudySession } from '../lib/streak'
 
 export function Perguntas() {
   const { passageId = '' } = useParams()
@@ -63,6 +64,7 @@ export function Perguntas() {
     setSaved(true)
     if (kind === 'after') {
       markPassageCompleted(passage.id)
+      recordStudySession()
       const n = nextPassage(passage.id)
       if (n) setCurrentPassage(n.id)
     }

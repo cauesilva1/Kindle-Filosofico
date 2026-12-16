@@ -1,0 +1,58 @@
+TESTE iPhone — Estudo (Kindle Filosófico)
+=========================================
+Marca cada item: [ ] não  |  [x] sim
+Resultado esperado em cada linha.
+
+Instalação e abertura
+---------------------
+[ ] Adicionar à Tela de Início (Safari → Compartilhar → Adicionar à Tela de Início)
+    Esperado: ícone “Estudo” na home; abre em modo app (sem barra do Safari).
+
+[ ] Abrir pelo ícone (não pela aba do Safari)
+    Esperado: ecrã Hoje; sequência/chama e sessão do dia visíveis.
+
+Áudio e ecrã bloqueado
+----------------------
+[ ] Ouvir o áudio do trecho e bloquear o ecrã
+    Esperado: áudio continua (Media Session); controlos na tela de bloqueio.
+
+[ ] Pausar e retomar na tela de bloqueio
+    Esperado: pausa e play funcionam sem reabrir o app.
+
+[ ] Botão −15s (voltar 15 segundos)
+    Esperado: posição do áudio recua ~15s.
+
+[ ] Alternar velocidade (0,75 / 1 / 1,25 / 1,5)
+    Esperado: ritmo muda; preferência mantém-se ao reabrir o trecho.
+
+Leitura e progresso
+-------------------
+[ ] Fechar o app a meio da leitura e reabrir
+    Esperado: volta ao mesmo trecho e posição de rolagem aproximada.
+
+[ ] Modo avião / offline após já ter aberto o trecho e o áudio
+    Esperado: texto e áudio em cache (ou voz de reserva) continuam a funcionar.
+
+Partilha e caderno
+------------------
+[ ] Compartilhar um cartão (Web Share / imagem)
+    Esperado: folha de partilha do iOS ou download da imagem.
+
+[ ] Exportar o caderno
+    Esperado: ficheiro de texto/markdown com respostas e destaques.
+
+Lembretes
+---------
+[ ] Em Hoje: ajustar horários manhã/noite e “Baixar lembretes (.ics)”
+    Esperado: ficheiro estudo-lembretes.ics; ao abrir, Calendário propõe dois
+    eventos diários repetidos (ouvir / ler e revisar).
+
+Sequência (opcional na mesma sessão de teste)
+---------------------------------------------
+[ ] Completar trecho até ao fim (ler ~95% ou ouvir até acabar) ou zerar revisões
+    Esperado: sequência sobe; “Sessão de hoje já contou.”
+
+Notas
+-----
+- PWA no iPhone não recebe push remoto sem servidor — os lembretes são via .ics.
+- Se algum item falhar, anota o modelo iOS e a versão do Safari.

@@ -4,6 +4,7 @@ import {
   reviewRemembered,
   type ReviewCard,
 } from '../lib/storage'
+import { maybeRecordReviewCleared } from '../lib/streak'
 
 export function Revisao() {
   const [cards, setCards] = useState(() => getDueReviewCards())
@@ -12,9 +13,12 @@ export function Revisao() {
 
   function answer(remembered: boolean) {
     if (!current) return
+    const before = cards.length
     reviewRemembered(current.id, remembered)
     setDraft('')
-    setCards(getDueReviewCards())
+    const next = getDueReviewCards()
+    setCards(next)
+    maybeRecordReviewCleared(before, next.length)
   }
 
   return (

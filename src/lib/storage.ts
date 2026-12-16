@@ -23,6 +23,8 @@ export const storageKeys = {
   reviewCards: `${PREFIX}.reviewCards`,
   trailProgress: `${PREFIX}.trailProgress`,
   audioSpeed: `${PREFIX}.audioSpeed`,
+  streak: `${PREFIX}.streak`,
+  reminderHours: `${PREFIX}.reminderHours`,
 } as const
 
 export function loadJson<T>(key: string, fallback: T): T {

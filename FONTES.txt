@@ -1,142 +1,99 @@
 FONTES DAS TRADUÇÕES — Estudo (Kindle Filosófico)
 ================================================
-Atualizado na correção de conteúdo: textos literais de domínio
-público (cortes de trechos permitidos; sem paráfrase de modelo).
+Atualizado: textos das trilhas 1 e 2 em português.
+Exceto a Apologia (tradução publicada de 1936), a versão em
+português de cada obra é tradução própria fiel para este app,
+parágrafo a parágrafo, a partir da fonte em domínio público
+indicada. Sem paráfrase livre: quem confere contra a fonte
+encontra a mesma frase/sentido.
 
-Nenhuma obra das trilhas 1–2 usa adaptação/paráfrase em português
-gerada por LLM. Onde não havia tradução portuguesa livre boa e
-verificável, usou-se tradução inglesa em domínio público (EUA),
-declarada abaixo.
-
-Ortografia: textos em inglês mantidos como na fonte. A tradução
-portuguesa de Sousa (1785) NÃO entrou no app (OCR da edição anotada
-mistura escolios ao texto contínuo); ver Epicteto.
-
-
-RESUMO POR OBRA
----------------
 
 1) Epicteto — Manual (Enchirídion)
-   Texto no app: inglês — Thomas Wentworth Higginson (1865;
-   Library of Liberal Arts / ed. usada no PG).
-   Fonte: Project Gutenberg eBook 45109
-   https://www.gutenberg.org/ebooks/45109
-   Tradução PT histórica em DP: Antônio de Sousa, Bispo de Viseu,
-   Lisboa, Regia Oficina Typografica, 1785.
-   PDF/scan: Archive.org identifier manualdeepictto00epicgoog
-   (também espelho local em .sources/epicteto-sousa-1785.pdf).
-   Motivo de não usar a PT: OCR da edição com escolios não separa
-   de forma confiável o texto do Manual das notas; usar esse OCR
-   exigiria reconstrução conjectural (= inventar). Alternativa
-   adotada: Higginson (inglês PD). Alternativa futura: digitar/
-   obter texto limpo só do Manual a partir do scan de 1785.
+   Fonte EN: Thomas Wentworth Higginson (1865).
+   URL: https://www.gutenberg.org/ebooks/45109
+   Português no app: tradução própria fiel a partir de Higginson.
+   Nota: existe Antônio de Sousa (1785, PT) no Archive.org
+   (manualdeepictto00epicgoog); OCR anotado não foi usado.
 
 2) Marco Aurélio — Meditações
-   Tradutor: George Long (1862).
-   Fonte: Project Gutenberg eBook 15877
-   https://www.gutenberg.org/ebooks/15877
-   (“Thoughts of Marcus Aurelius Antoninus”)
-   Trechos: Livros II, IV, V, VII (cortes consecutivos).
+   Fonte EN: George Long (1862).
+   URL: https://www.gutenberg.org/ebooks/15877
+   Português no app: tradução própria fiel a partir de Long.
 
 3) Sêneca — Cartas a Lucílio
-   Tradutor: Richard Mott Gummere (Loeb Classical Library, 1917–25).
-   Fonte do teor: Wikisource “Moral letters to Lucilius” (Gummere),
-   alinhado ao Loeb / Archive.org
-   Ad Lucilium Epistulae Morales (ex.: AdLuciliumEpistulaeMoralesVolI
-   e adluciliumepistu02seneuoft).
-   Cartas usadas: 1, 2, 12, 47, 70.
-   Original latino: domínio público.
-   AVISO (Brasil): Gummere faleceu em 1969; direitos do tradutor
-   podem vigorar no Brasil até cerca de 2040 (vida+70). Nos EUA a
-   tradução circula como PD (Loeb antigo / espelhos).
-   Alternativa se quiser restrição estrita BR: adiar esta obra ou
-   substituir por tradução de tradutor falecido antes de ~1955.
+   Fonte EN: Thomas Morell, The Epistles of Lucius Annaeus Seneca
+   (Londres, 1786), 2 vols.
+   URL (scans): https://archive.org/details/epistlesluciusa00senegoog
+   e https://archive.org/details/bim_eighteenth-century_the-epistles-of-lucius-a_seneca-lucius-annaeus_1786_1
+   Cartas no app: 1, 2, 12, 47, 70.
+   Português no app: tradução própria fiel a partir de Morell.
+   Gummere (Loeb) NÃO é fonte: direitos do tradutor no Brasil
+   até cerca de 2040 — removido de texto, áudio e desta lista
+   como fonte ativa.
 
 4) Sêneca — Sobre a Brevidade da Vida
-   Tradutor: Aubrey Stewart (1889), “Of the Shortness of Life”,
-   em Minor Dialogues, Together With the Dialogue on Clemency.
-   Fonte: Project Gutenberg (arquivo local .sources/seneca-stewart.txt;
-   título PG: Minor Dialogues…).
-   Trechos: seções I em diante do tratado (cortadas em 3 partes).
+   Fonte EN: Aubrey Stewart (1889), “Of the Shortness of Life”,
+   em Minor Dialogues…
+   URL: Project Gutenberg (Minor Dialogues, Together With the
+   Dialogue on Clemency) — ver ebook no catálogo PG / ficheiro
+   histórico do projeto.
+   Português no app: tradução própria fiel a partir de Stewart.
 
 5) Cícero — Sobre a Amizade e Sobre a Velhice
-   Tradutor: E. S. Shuckburgh.
-   Fonte: Project Gutenberg — Treatises on Friendship and Old Age
-   (HTML local .sources/cicero-shuckburgh.html).
-   Trechos: On Friendship (2 partes) + On Old Age (2 partes).
+   Fonte EN: E. S. Shuckburgh, Treatises on Friendship and Old Age.
+   URL: Project Gutenberg (Treatises on Friendship and Old Age).
+   Português no app: tradução própria fiel a partir de Shuckburgh.
 
 6) Platão — Apologia de Sócrates
-   Tradutor: Benjamin Jowett.
-   Fonte: Project Gutenberg eBook 1656
-   https://www.gutenberg.org/ebooks/1656
-   (espelho usado: gutenberg.pglaf.org)
+   Fonte PT: Maria Lacerda de Moura (1936). Domínio público no
+   Brasil (autora †1945; vida+70).
+   Diálogo apenas — sem a introdução de Alceu Amoroso Lima
+   (†1983; direitos da introdução ainda protegidos no BR).
+   URL de referência do texto: https://www.consciencia.org/platao_apologia_de_socrates.shtml
+   (e espelhos públicos do mesmo texto, p.ex. netmundi.org).
 
 7) Platão — Críton
-   Tradutor: Benjamin Jowett.
-   Fonte: Project Gutenberg eBook 1657
-   https://www.gutenberg.org/ebooks/1657
+   Fonte EN: Benjamin Jowett. Project Gutenberg eBook 1657.
+   URL: https://www.gutenberg.org/ebooks/1657
+   Português no app: tradução própria fiel a partir de Jowett.
 
 8) Platão — Fédon
-   Tradutor: Benjamin Jowett.
-   Fonte: Project Gutenberg eBook 1658
-   https://www.gutenberg.org/ebooks/1658
-   Trechos: argumentos da imortalidade + cena final (cortes).
+   Fonte EN: Benjamin Jowett. Project Gutenberg eBook 1658.
+   URL: https://www.gutenberg.org/ebooks/1658
+   Português no app: tradução própria fiel a partir de Jowett.
 
 9) Platão — O Banquete
-   Tradutor: Benjamin Jowett.
-   Fonte: Project Gutenberg (Symposium; arquivo local
-   .sources/symposium-jowett.txt).
-   Trechos: discurso de Diotima (cortes).
+   Fonte EN: Benjamin Jowett (Symposium). Project Gutenberg.
+   URL: https://www.gutenberg.org/ebooks (Symposium / Jowett).
+   Português no app: tradução própria fiel a partir de Jowett.
 
 10) Aristóteles — Ética a Nicômaco
-    Tradutor: D. P. Chase.
-    Fonte: Project Gutenberg eBook 8438
-    https://www.gutenberg.org/ebooks/8438
-    Trechos: Book I, Book II, Book X (cortes).
+    Fonte EN: D. P. Chase. Project Gutenberg eBook 8438.
+    URL: https://www.gutenberg.org/ebooks/8438
+    Português no app: tradução própria fiel a partir de Chase.
 
 11) Epicuro — Carta a Meneceu
-    Tradutor: Charles Duke Yonge (Diogenes Laertius,
-    Lives and Opinions of Eminent Philosophers).
-    Fonte: Project Gutenberg eBook 57342
-    https://www.gutenberg.org/ebooks/57342
-    Trecho: “Epicurus to Menœceus, greeting” até o fim da carta
-    (antes da volta da narrativa de Diógenes).
+    Fonte EN: Charles Duke Yonge (Diogenes Laertius).
+    Project Gutenberg eBook 57342.
+    URL: https://www.gutenberg.org/ebooks/57342
+    Português no app: tradução própria fiel a partir de Yonge.
 
 12) Lucrécio — Da Natureza das Coisas
-    Tradutor: William Ellery Leonard (1916), metrical translation.
-    Fonte: Project Gutenberg eBook 785
-    https://www.gutenberg.org/ebooks/785
-    Trechos: física (Livro I, após o proêmio) + morte (Livro III).
-
-
-OBRAS SEM TRADUÇÃO PORTUGUESA LIVRE BOA NO APP
-----------------------------------------------
-Todas as doze, no estado atual, leem-se em inglês PD (exceto a
-tentativa documentada de Sousa para Epicteto, não incorporada).
-
-Não foram inventadas versões em português. Para PT no futuro:
-- Epicteto: texto limpo de Sousa 1785 (sem escolios misturados).
-- Demais: aguardar edição PT comprovadamente DP (tradutor falecido
-  há >70 anos no regime brasileiro) ou manter inglês PD.
-
-
-IMPACTO NOS DADOS JÁ SALVOS NO APARELHO
----------------------------------------
-- IDs de trechos (passageId) e de obras foram mantidos.
-- Progresso (estudo.v1.* / completedPassageIds / índice da trilha),
-  respostas do caderno e itens de revisão amarrados a esses IDs
-  continuam válidos.
-- O texto de cada trecho mudou (idioma e extensão). Posição de
-  rolagem relativa e cache de áudio por trecho ficam desatualizados:
-  o app regenera/baixa o .m4a novo; anotações antigas referem-se ao
-  mesmo ID, mas o parágrafo lido pode não coincidir com o texto
-  anterior.
+    Fonte EN: William Ellery Leonard (1916).
+    Project Gutenberg eBook 785.
+    URL: https://www.gutenberg.org/ebooks/785
+    Português no app: tradução própria fiel a partir de Leonard.
 
 
 ÁUDIO
 -----
-Regenerado em 2026-12-16 com:
-  ESTUDO_VOICE=Samantha npm run audio
-(Samantha = voz en_US do macOS; Luciana é pt_BR e lê mal o inglês.)
-Total: 35 arquivos · 87,53 MB (91 781 527 bytes) · AAC mono ~40 kbps.
-(Antes da correção: ~45,76 MB.)
+Regenerado: ESTUDO_VOICE=Luciana npm run audio
+Voz: Luciana (pt_BR), AAC mono ~40 kbps.
+35 ficheiros · 116,9 MB (122 582 828 bytes).
+Nenhum áudio em inglês permanece no repositório.
+
+
+DADOS NO APARELHO
+-----------------
+IDs de trecho (passageId) preservados: progresso, caderno e
+revisões continuam válidos. Só o texto/áudio mudam.

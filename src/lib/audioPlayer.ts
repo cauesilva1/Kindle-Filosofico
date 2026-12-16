@@ -31,6 +31,7 @@ export class PassageAudioPlayer {
   private mode: 'file' | 'speech' = 'file'
   private fileAvailable = false
   private playing = false
+  private completeListeners = new Set<() => void>()
   private sentences: string[] = []
   private sentenceIndex = 0
   private wakeLock: WakeLockSentinel | null = null
@@ -47,6 +48,7 @@ export class PassageAudioPlayer {
       this.playing = false
       this.releaseWakeLock()
       this.emit()
+      this.completeListeners.forEach((fn) => fn())
     })
     this.audio.addEventListener('pause', () => {
       this.playing = false
@@ -61,6 +63,12 @@ export class PassageAudioPlayer {
   subscribe(fn: Listener): () => void {
     this.listeners.add(fn)
     return () => this.listeners.delete(fn)
+  }
+
+  /** Dispara quando o áudio do trecho chega ao fim (arquivo ou fala). */
+  onComplete(fn: () => void): () => void {
+    this.completeListeners.add(fn)
+    return () => this.completeListeners.delete(fn)
   }
 
   private emit() {
@@ -259,6 +267,7 @@ export class PassageAudioPlayer {
       this.playing = false
       this.releaseWakeLock()
       this.emit()
+      this.completeListeners.forEach((fn) => fn())
       return
     }
     setSpeechSentence(this.meta.passageId, this.sentenceIndex)

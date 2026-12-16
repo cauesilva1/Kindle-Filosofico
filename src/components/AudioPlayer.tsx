@@ -6,6 +6,7 @@ import {
 } from '../content/trail'
 import { passagePlayer } from '../lib/audioPlayer'
 import { getAudioSpeed } from '../lib/storage'
+import { recordStudySession } from '../lib/streak'
 
 const RATES = [0.75, 1, 1.25, 1.5]
 
@@ -34,9 +35,13 @@ export function AudioPlayer({ passageId }: { passageId: string }) {
     })()
 
     const unsub = passagePlayer.subscribe(() => bump((n) => n + 1))
+    const unsubDone = passagePlayer.onComplete(() => {
+      recordStudySession()
+    })
     return () => {
       cancelled = true
       unsub()
+      unsubDone()
       passagePlayer.pause()
     }
   }, [passageId])
