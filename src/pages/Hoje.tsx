@@ -90,7 +90,7 @@ export function Hoje() {
   return (
     <div className="flex flex-col gap-8">
       <header className="space-y-2">
-        <p className="text-sm tracking-wide text-[var(--ink-muted)]">Estudo</p>
+        <p className="text-sm tracking-wide text-[var(--ink-muted)]">KindleFilosofico</p>
         <h1
           className="text-3xl leading-tight"
           style={{ fontFamily: 'var(--font-display)' }}

@@ -28,7 +28,7 @@ const root = join(__dirname, '..')
 const outDir = join(root, 'public', 'audio')
 const tmpDir = join(root, '.audio-tmp')
 const VOICE = process.env.ESTUDO_VOICE || 'Luciana'
-const BITRATE = 40000
+const BITRATE = Number(process.env.ESTUDO_BITRATE || 24000)
 
 mkdirSync(outDir, { recursive: true })
 mkdirSync(tmpDir, { recursive: true })

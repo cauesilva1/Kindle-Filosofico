@@ -242,7 +242,7 @@ export class PassageAudioPlayer {
     navigator.mediaSession.metadata = new MediaMetadata({
       title: this.meta.title,
       artist: this.meta.artist,
-      album: 'Estudo de Filosofia',
+      album: 'KindleFilosofico',
     })
     navigator.mediaSession.setActionHandler('play', () => void this.play())
     navigator.mediaSession.setActionHandler('pause', () => this.pause())

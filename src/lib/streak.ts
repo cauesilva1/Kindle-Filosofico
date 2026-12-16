@@ -286,7 +286,7 @@ export function exportStudyRemindersIcs(opts: {
       `DTEND:${end}`,
       `RRULE:FREQ=DAILY`,
       `SUMMARY:${summary}`,
-      'DESCRIPTION:Lembrete local do app Estudo (PWA). Sem push remoto.',
+      'DESCRIPTION:Lembrete local do app KindleFilosofico (PWA). Sem push remoto.',
       'END:VEVENT',
     ].join('\r\n')
   }
@@ -294,16 +294,16 @@ export function exportStudyRemindersIcs(opts: {
   return [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Estudo Filosofico//Lembretes//PT',
+    'PRODID:-//KindleFilosofico//Lembretes//PT',
     'CALSCALE:GREGORIAN',
     dailyEvent(
-      'Estudo — ouvir o trecho',
+      'KindleFilosofico — ouvir o trecho',
       opts.morningHour,
       opts.morningMinute,
       'estudo-manha',
     ),
     dailyEvent(
-      'Estudo — ler e revisar',
+      'KindleFilosofico — ler e revisar',
       opts.eveningHour,
       opts.eveningMinute,
       'estudo-noite',

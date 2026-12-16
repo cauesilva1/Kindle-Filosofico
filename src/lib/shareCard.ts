@@ -54,7 +54,7 @@ export async function shareNotebookCard(
 
   ctx.fillStyle = '#a89a86'
   ctx.font = '28px -apple-system, system-ui, sans-serif'
-  ctx.fillText('Estudo de Filosofia', 72, 140)
+  ctx.fillText('KindleFilosofico', 72, 140)
 
   ctx.fillStyle = '#e8dfd0'
   ctx.font = '600 44px Georgia, serif'

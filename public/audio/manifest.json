@@ -1,10 +1,10 @@
 {
   "voice": "Luciana",
-  "bitrateTarget": 40000,
+  "bitrateTarget": 24000,
   "count": 35,
-  "totalBytes": 128238002,
-  "totalMB": 122.3,
-  "generatedAt": "2026-12-16T03:18:15.655Z",
+  "totalBytes": 77893552,
+  "totalMB": 74.29,
+  "generatedAt": "2026-12-16T03:40:24.379Z",
   "files": [
     "aristoteles-etica-p01.m4a",
     "aristoteles-etica-p02.m4a",

@@ -15,8 +15,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
       manifest: {
-        name: 'Estudo de Filosofia',
-        short_name: 'Estudo',
+        name: 'KindleFilosofico',
+        short_name: 'KindleFilosofico',
         description: 'Trilha guiada de estudo de filosofia',
         theme_color: '#1a1612',
         background_color: '#1a1612',
@@ -56,7 +56,7 @@ export default defineConfig({
             options: {
               cacheName: 'estudo-audio-runtime',
               expiration: {
-                maxEntries: 8,
+                maxEntries: 40,
                 maxAgeSeconds: 60 * 60 * 24 * 90,
               },
             },

@@ -4,7 +4,7 @@ export function buildNotebookText(): string {
   const highlights = getHighlights()
   const answers = getAnswers()
   const lines: string[] = [
-    'Caderno — Estudo de Filosofia',
+    'Caderno — KindleFilosofico',
     `Exportado em ${new Date().toLocaleString('pt-BR')}`,
     '',
     '=== MARCAÇÕES ===',

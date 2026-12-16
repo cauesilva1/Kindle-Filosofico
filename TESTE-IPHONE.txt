@@ -1,4 +1,4 @@
-TESTE iPhone — Estudo (Kindle Filosófico)
+TESTE iPhone — KindleFilosofico
 =========================================
 Marca cada item: [ ] não  |  [x] sim
 Resultado esperado em cada linha.
@@ -6,7 +6,7 @@ Resultado esperado em cada linha.
 Instalação e abertura
 ---------------------
 [ ] Adicionar à Tela de Início (Safari → Compartilhar → Adicionar à Tela de Início)
-    Esperado: ícone “Estudo” na home; abre em modo app (sem barra do Safari).
+    Esperado: ícone “KindleFilosofico” (ou truncado) na home; abre em modo app (sem barra do Safari).
 
 [ ] Abrir pelo ícone (não pela aba do Safari)
     Esperado: ecrã Hoje; sequência/chama e sessão do dia visíveis.
