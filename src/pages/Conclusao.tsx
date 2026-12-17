@@ -5,19 +5,30 @@ import {
   getPassage,
   getWork,
   nextPassage,
-  WORKS,
 } from '../content/trail'
-import { BackHeader, BtnLink, ProgressBar } from '../components/ui'
-import { getTrailProgress, getStudyDayCount } from '../lib/storage'
+import { BtnLink } from '../components/ui'
+import {
+  getAnswer,
+  getStudyDayCount,
+  getTrailProgress,
+} from '../lib/storage'
 import { computeStreak } from '../lib/streak'
+
+function dayLabel(n: number): string {
+  if (n === 1) return '1 dia'
+  return `${n} dias`
+}
+
+function streakPhrase(n: number): string {
+  return n === 1 ? '1 dia seguido' : `${n} dias seguidos`
+}
 
 export function Conclusao() {
   const { passageId = '' } = useParams()
   const location = useLocation()
-  const from =
-    (location.state as { from?: string } | null)?.from === '/trilha'
-      ? '/trilha'
-      : '/'
+  const fromState = (location.state as { from?: string } | null)?.from
+  const backTo =
+    fromState === '/mapa' ? '/mapa' : '/trilha'
   const passage = getPassage(passageId)
   const work = passage ? getWork(passage.workId) : undefined
   const author = work ? getAuthor(work.authorId) : undefined
@@ -26,81 +37,105 @@ export function Conclusao() {
   const streak = computeStreak()
   const pages = progress.completedPassageIds.length
   const days = getStudyDayCount()
-  const trailWorks = WORKS.filter((w) => w.trail === (work?.trail ?? 1))
-  const trailPassages = trailWorks.flatMap((w) => w.passages)
-  const doneInTrail = trailPassages.filter((p) =>
-    progress.completedPassageIds.includes(p.id),
-  ).length
+  const streakDays = streak.current || days
+  const antes = passage ? getAnswer(passage.id, 'before') : undefined
+  const depois = passage ? getAnswer(passage.id, 'after') : undefined
 
   if (!passage || !work || !author) {
     return (
-      <div>
-        <BackHeader title="Conclusão" to="/" />
-        <p className="text-[var(--ink-muted)]">Trecho não encontrado.</p>
+      <div className="space-y-4 lesson-pad">
+        <Link to="/trilha" className="btn btn-ghost sticky-back">
+          ← Voltar
+        </Link>
+        <p className="text-[var(--ink-muted)]">Texto não encontrado.</p>
       </div>
     )
   }
 
   return (
-    <div className="space-y-5 lesson-pad">
-      <BackHeader title="Conclusão" to={from} />
-      <header className="space-y-2 text-center">
+    <div className="space-y-4 lesson-pad">
+      <Link to={backTo} className="btn btn-ghost sticky-back">
+        ← Voltar
+      </Link>
+
+      <header className="space-y-1">
         <p className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--ink-muted)]">
-          Trecho concluído
+          Concluído
         </p>
-        <h1 className="screen-title">{passage.title}</h1>
-        <p className="text-[var(--ink-muted)]">
+        <h1 className="screen-title" style={{ fontSize: '1.55rem' }}>
+          {passage.title}
+        </h1>
+        <p className="text-sm text-[var(--ink-muted)]">
           {passage.isContext || work.title.includes(author.name)
             ? work.title
             : `${author.name} — ${work.title}`}
         </p>
       </header>
 
-      <div className="card space-y-3 text-center">
-        <p className="text-sm text-[var(--ink-muted)]">Trechos feitos</p>
-        <p
-          className="text-3xl font-bold"
-          style={{ fontFamily: 'var(--font-display)' }}
-        >
-          {pages}
+      <div className="card space-y-3">
+        <p className="text-xs font-bold uppercase tracking-[0.1em] text-[var(--ink-muted)]">
+          Suas respostas
         </p>
-        <ProgressBar value={pages / ALL_PASSAGES.length} />
-        <p className="text-sm text-[var(--ink-muted)]">
-          Trilha {work.trail}: {doneInTrail}/{trailPassages.length} · Total:{' '}
-          {pages}/{ALL_PASSAGES.length}
-        </p>
-        <div className="flex justify-center gap-6 pt-2">
-          <div>
-            <p className="text-2xl font-bold">{streak.current || days}</p>
-            <p className="text-xs text-[var(--ink-muted)]">sequência</p>
-          </div>
-          <div>
-            <p className="text-2xl font-bold">{days}</p>
-            <p className="text-xs text-[var(--ink-muted)]">dias de estudo</p>
-          </div>
+        <div className="space-y-1">
+          <p className="text-sm font-semibold">Antes</p>
+          <p className="text-sm text-[var(--ink-muted)]">
+            {passage.questionBefore}
+          </p>
+          <p className="text-[0.95rem] leading-snug">
+            {antes?.text?.trim()
+              ? antes.text
+              : 'Você pulou esta pergunta.'}
+          </p>
+        </div>
+        <hr className="border-[var(--border)]" />
+        <div className="space-y-1">
+          <p className="text-sm font-semibold">Depois</p>
+          <p className="text-sm text-[var(--ink-muted)]">
+            {passage.questionAfter}
+          </p>
+          <p className="text-[0.95rem] leading-snug">
+            {depois?.text?.trim()
+              ? depois.text
+              : 'Você pulou esta pergunta.'}
+          </p>
         </div>
       </div>
 
-      <p className="text-center text-sm text-[var(--ink-muted)]">
-        Sem confete — só o próximo nó do caminho.
-      </p>
+      <div className="card flex justify-between gap-4 text-center">
+        <div>
+          <p className="text-2xl font-bold">{pages}</p>
+          <p className="text-xs text-[var(--ink-muted)]">
+            de {ALL_PASSAGES.length} textos
+          </p>
+        </div>
+        <div>
+          <p className="text-2xl font-bold">{streakDays}</p>
+          <p className="text-xs text-[var(--ink-muted)]">
+            {streakPhrase(streakDays)}
+          </p>
+        </div>
+        <div>
+          <p className="text-2xl font-bold">{days}</p>
+          <p className="text-xs text-[var(--ink-muted)]">
+            {dayLabel(days)} de estudo
+          </p>
+        </div>
+      </div>
 
-      {next ? (
-        <div className="btn-fixed-wrap btn-fixed-alone">
+      <div className="btn-fixed-wrap btn-fixed-alone space-y-2">
+        {next ? (
           <BtnLink
             to={`/leitura/${next.id}`}
             variant="primary"
+            className="w-full"
           >
-            Próximo nó
+            Próximo texto
           </BtnLink>
-        </div>
-      ) : (
-        <div className="btn-fixed-wrap btn-fixed-alone">
-          <Link to="/" className="btn btn-primary">
-            Voltar ao caminho
-          </Link>
-        </div>
-      )}
+        ) : null}
+        <BtnLink to="/trilha" variant={next ? 'secondary' : 'primary'}>
+          Voltar para a trilha
+        </BtnLink>
+      </div>
     </div>
   )
 }

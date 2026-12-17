@@ -112,11 +112,14 @@ export function Mapa() {
           </p>
           {mainSchools.map((s) => {
             const st = schoolStatus(s.id)
+            const mapOnly = st === 'map-only'
             return (
               <button
                 key={s.id}
                 type="button"
-                className={`btn btn-secondary mapa-school-card w-full justify-between text-left ${st === 'reading' ? 'marker-major' : ''}`}
+                className={`mapa-school-card w-full justify-between text-left ${
+                  mapOnly ? 'mapa-school-quiet' : 'btn btn-secondary'
+                } ${st === 'reading' ? 'marker-major' : ''}`}
                 onClick={() => setSchoolId(s.id)}
               >
                 <span className="mapa-school-line">
@@ -132,24 +135,30 @@ export function Mapa() {
             )
           })}
           <p className="mapa-era">Outro lado do mapa</p>
-          {otherSchools.map((s) => (
-            <button
-              key={s.id}
-              type="button"
-              className="btn btn-secondary mapa-school-card w-full justify-between text-left"
-              onClick={() => setSchoolId(s.id)}
-            >
-              <span className="mapa-school-line">
-                <span className="font-bold">{s.name}</span>
-                <span className="text-xs font-semibold text-[var(--ink-muted)]">
-                  {s.yearLabel}
+          {otherSchools.map((s) => {
+            const st = schoolStatus(s.id)
+            const mapOnly = st === 'map-only'
+            return (
+              <button
+                key={s.id}
+                type="button"
+                className={`mapa-school-card w-full justify-between text-left ${
+                  mapOnly ? 'mapa-school-quiet' : 'btn btn-secondary'
+                }`}
+                onClick={() => setSchoolId(s.id)}
+              >
+                <span className="mapa-school-line">
+                  <span className="font-bold">{s.name}</span>
+                  <span className="text-xs font-semibold text-[var(--ink-muted)]">
+                    {s.yearLabel}
+                  </span>
                 </span>
-              </span>
-              <span className="text-xs font-semibold text-[var(--ink-muted)] shrink-0">
-                {statusLabel(schoolStatus(s.id))}
-              </span>
-            </button>
-          ))}
+                <span className="text-xs font-semibold text-[var(--ink-muted)] shrink-0">
+                  {statusLabel(st)}
+                </span>
+              </button>
+            )
+          })}
         </div>
       )}
 
@@ -162,7 +171,11 @@ export function Mapa() {
                 <button
                   key={m.id}
                   type="button"
-                  className={`btn btn-secondary w-full justify-between text-left mb-2 ${m.major ? 'marker-major' : ''}`}
+                  className={`w-full justify-between text-left mb-2 ${
+                    m.workId
+                      ? `btn btn-secondary ${m.major ? 'marker-major' : ''}`
+                      : 'mapa-school-quiet'
+                  }`}
                   onClick={() => setMarker(m)}
                 >
                   <span>
@@ -171,10 +184,12 @@ export function Mapa() {
                       {m.yearLabel}
                     </span>
                     {m.workId ? (
-                      <span className="badge-in-app">No app</span>
-                    ) : null}
+                      <span className="badge-in-app">No caminho</span>
+                    ) : (
+                      <span className="badge-map-only">Só no mapa</span>
+                    )}
                   </span>
-                  <span aria-hidden>→</span>
+                  {m.workId ? <span aria-hidden>→</span> : null}
                 </button>
               ))}
             </div>
@@ -191,7 +206,11 @@ export function Mapa() {
                 <button
                   key={m.id}
                   type="button"
-                  className={`btn btn-secondary w-full justify-between text-left mb-2 ${m.major ? 'marker-major' : ''}`}
+                  className={`w-full justify-between text-left mb-2 ${
+                    m.workId
+                      ? `btn btn-secondary ${m.major ? 'marker-major' : ''}`
+                      : 'mapa-school-quiet'
+                  }`}
                   onClick={() => setMarker(m)}
                 >
                   <span>
@@ -199,8 +218,11 @@ export function Mapa() {
                     <span className="mt-0.5 block text-xs font-semibold text-[var(--ink-muted)]">
                       {m.yearLabel}
                     </span>
+                    {!m.workId && (
+                      <span className="badge-map-only">Só no mapa</span>
+                    )}
                   </span>
-                  <span aria-hidden>→</span>
+                  {m.workId ? <span aria-hidden>→</span> : null}
                 </button>
               ))}
             </div>
@@ -211,7 +233,7 @@ export function Mapa() {
       {aba === 'conceitos' && (
         <div className="space-y-2">
           <p className="text-xs text-[var(--ink-muted)]">
-            Só trilhas 1 e 2 nesta fase
+            Só o caminho grego e romano nesta fase
           </p>
           {CONCEPTS.map((c) => (
             <button

@@ -308,7 +308,7 @@ export function getSchool(id: string): School | undefined {
 
 export function statusLabel(status: SchoolStatus): string {
   if (status === 'reading') return 'Lendo agora'
-  if (status === 'has-text') return 'Já tem trecho'
+  if (status === 'has-text') return 'No caminho'
   return 'Só no mapa'
 }
 

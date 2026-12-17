@@ -1,15 +1,46 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { getWorkContext } from '../content/workContext'
 
-export function OndeEstou({ workId }: { workId: string }) {
+export function OndeEstou({
+  workId,
+  collapsed = false,
+}: {
+  workId: string
+  collapsed?: boolean
+}) {
   const ctx = getWorkContext(workId)
+  const [open, setOpen] = useState(!collapsed)
+
   if (!ctx) return null
 
+  if (collapsed && !open) {
+    return (
+      <button
+        type="button"
+        className="onde-collapsed"
+        onClick={() => setOpen(true)}
+        aria-expanded={false}
+      >
+        <span>Onde estou · {ctx.schoolName}</span>
+        <span aria-hidden>▾</span>
+      </button>
+    )
+  }
+
   return (
-    <aside className="card mb-4 space-y-2">
-      <p className="text-xs font-bold uppercase tracking-[0.12em] text-[var(--ink-muted)]">
-        Onde estou
-      </p>
+    <aside className="card space-y-2">
+      <button
+        type="button"
+        className="onde-header"
+        onClick={() => collapsed && setOpen(false)}
+        aria-expanded={true}
+      >
+        <span className="text-xs font-bold uppercase tracking-[0.12em] text-[var(--ink-muted)]">
+          Onde estou
+        </span>
+        {collapsed && <span aria-hidden>▴</span>}
+      </button>
       <p className="text-lg font-bold" style={{ fontFamily: 'var(--font-display)' }}>
         {ctx.schoolName}
       </p>

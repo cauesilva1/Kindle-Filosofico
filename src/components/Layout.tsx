@@ -93,43 +93,60 @@ const links: NavItem[] = [
   { to: '/caderno', label: 'Caderno', icon: IconCaderno },
 ]
 
+function streakLabel(n: number): string {
+  return n === 1 ? 'dia seguido' : 'dias seguidos'
+}
+
 function TopBar() {
   const streak = computeStreak()
   const debt = dueReviewDebt()
   const progress = getTrailProgress()
   const pages = progress.completedPassageIds.length
   const studyDays = getStudyDayCount()
+  const streakDays = streak.current || studyDays
 
   return (
     <header className="app-topbar">
-      <Link to="/" className="app-topbar-stat" title="Sequência de dias">
+      <Link to="/" className="app-topbar-stat" title="Dias seguidos">
         <span className="app-topbar-stat-row">
           <span aria-hidden>🔥</span>
-          <span>{streak.current || studyDays}</span>
+          <span>{streakDays}</span>
         </span>
-        <span className="app-topbar-stat-label">sequência</span>
+        <span className="app-topbar-stat-label">
+          {streakLabel(streakDays)}
+        </span>
       </Link>
-      <div className="app-topbar-stat" title="Trechos feitos">
+      <div className="app-topbar-stat" title="Textos feitos">
         <span className="app-topbar-stat-row">
           <span aria-hidden>●</span>
           <span>
             {pages}/{ALL_PASSAGES.length}
           </span>
         </span>
-        <span className="app-topbar-stat-label">trechos</span>
+        <span className="app-topbar-stat-label">textos</span>
       </div>
-      <Link
-        to="/revisao"
-        className="app-topbar-stat"
-        title="Revisões vencidas"
-        style={debt > 0 ? { borderColor: 'var(--accent-deep)' } : undefined}
-      >
-        <span className="app-topbar-stat-row">
-          <span aria-hidden>↻</span>
-          <span>{debt}</span>
-        </span>
-        <span className="app-topbar-stat-label">revisões</span>
-      </Link>
+      {debt > 0 ? (
+        <Link
+          to="/revisao"
+          className="app-topbar-stat app-topbar-stat-link"
+          title="Revisões pendentes"
+          style={{ borderColor: 'var(--accent-deep)' }}
+        >
+          <span className="app-topbar-stat-row">
+            <span aria-hidden>↻</span>
+            <span>{debt}</span>
+          </span>
+          <span className="app-topbar-stat-label">revisar</span>
+        </Link>
+      ) : (
+        <div className="app-topbar-stat app-topbar-stat-quiet" title="Sem revisões">
+          <span className="app-topbar-stat-row">
+            <span aria-hidden>↻</span>
+            <span>0</span>
+          </span>
+          <span className="app-topbar-stat-label">em dia</span>
+        </div>
+      )}
     </header>
   )
 }
