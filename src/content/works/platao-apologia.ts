@@ -8,7 +8,7 @@ export const plataoApologia: Work = {
   authorId: 'platao',
   title: 'Apologia de Sócrates',
   trail: 1,
-  order: 1,
+  order: 3,
   sourceNote: SOURCE,
   passages: [
     {

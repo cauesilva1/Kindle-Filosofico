@@ -445,10 +445,15 @@ a {
 }
 
 .path-node-label strong {
-  display: block;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
   font-size: 0.78rem;
   font-weight: 800;
   line-height: 1.15;
+  word-break: normal;
+  overflow-wrap: anywhere;
 }
 
 .path-node-label span {

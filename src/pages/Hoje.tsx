@@ -60,9 +60,23 @@ type PathNode = {
   trail: 1 | 2
   passageId?: string
   icon: 'book' | 'flame' | 'question' | 'review'
+  isContext?: boolean
 }
 
-function shortPassageLabel(authorName: string, title: string): string {
+function truncateWords(text: string, max: number): string {
+  if (text.length <= max) return text
+  const cut = text.slice(0, max - 1)
+  const sp = cut.lastIndexOf(' ')
+  const base = sp > max * 0.45 ? cut.slice(0, sp) : cut
+  return `${base.trimEnd()}…`
+}
+
+function shortPassageLabel(
+  authorName: string,
+  title: string,
+  preset?: string,
+): string {
+  if (preset) return preset
   const first = authorName.split(' ')[0] ?? authorName
   // Manter parte após o travessão para diferenciar "Amizade — o que une" vs "limites"
   let compact = title
@@ -71,13 +85,14 @@ function shortPassageLabel(authorName: string, title: string): string {
     .replace(/^Carta\s+/i, 'C.')
     .replace(/^Sobre a\s+/i, '')
     .replace(/^Excertos:\s*/i, '')
+    .replace(/^Contexto\s*[—–-]\s*/i, '')
     .trim()
   if (compact.includes('—')) {
     const [left, right] = compact.split('—').map((s) => s.trim())
     const rightShort = (right ?? '').split(/\s+/).slice(0, 3).join(' ')
     compact = `${left} · ${rightShort}`
   }
-  return `${first} ${compact}`.slice(0, 36)
+  return truncateWords(`${first} ${compact}`, 40)
 }
 
 function NodeGlyph({
@@ -130,6 +145,14 @@ export function Hoje() {
   const doneTotal = progress.completedPassageIds.length
   const trailRatio =
     trailPassages.length === 0 ? 0 : doneInTrail / trailPassages.length
+  const t1Passages = WORKS.filter((w) => w.trail === 1).flatMap((w) => w.passages)
+  const t2Passages = WORKS.filter((w) => w.trail === 2).flatMap((w) => w.passages)
+  const doneT1 = t1Passages.filter((p) =>
+    progress.completedPassageIds.includes(p.id),
+  ).length
+  const doneT2 = t2Passages.filter((p) =>
+    progress.completedPassageIds.includes(p.id),
+  ).length
 
   const nodes: PathNode[] = useMemo(() => {
     const list: PathNode[] = ALL_PASSAGES.map((p, i) => {
@@ -154,15 +177,19 @@ export function Hoje() {
         id: p.id,
         kind,
         title: p.title,
-        shortLabel: shortPassageLabel(author.name, p.title),
+        shortLabel: shortPassageLabel(author.name, p.title, p.shortLabel),
         workTitle: work.title,
         authorName: author.name,
-        schoolHint:
-          work.trail === 1 ? 'Gregos' : 'Roma e estoicos',
+        schoolHint: p.isContext
+          ? 'Contexto'
+          : work.trail === 1
+            ? 'Gregos'
+            : 'Roma e estoicos',
         workId: work.id,
         trail: work.trail,
         passageId: p.id,
         icon: kind === 'current' ? 'flame' : icon,
+        isContext: !!p.isContext,
       }
     })
 
@@ -351,12 +378,14 @@ export function Hoje() {
           {currentWork?.trail === 2 ? 'Roma e estoicos' : 'Gregos'}
         </p>
         <h1 className="screen-title" style={{ fontSize: '1.55rem' }}>
-          {currentAuthor?.name} — {currentWork?.title}
+          {currentPassage?.isContext
+            ? currentWork?.title
+            : `${currentAuthor?.name} — ${currentWork?.title}`}
         </h1>
         <ProgressBar value={trailRatio} />
         <p className="text-xs text-[var(--ink-muted)]">
-          Trilha atual: {doneInTrail}/{trailPassages.length} · Total geral:{' '}
-          {doneTotal}/{ALL_PASSAGES.length}
+          T1 {doneT1}/{t1Passages.length} · T2 {doneT2}/{t2Passages.length} ·
+          Total {doneTotal}/{ALL_PASSAGES.length}
         </p>
       </header>
 
@@ -428,6 +457,7 @@ export function Hoje() {
               >
                 <strong>{node.shortLabel}</strong>
                 <span>
+                  {node.isContext ? 'Contexto · ' : ''}
                   {node.kind === 'done'
                     ? 'Feito'
                     : node.kind === 'current'
@@ -446,7 +476,7 @@ export function Hoje() {
         {selected && (
           <div className="space-y-3">
             <p className="text-xs font-bold uppercase tracking-[0.12em] text-[var(--ink-muted)]">
-              {selected.schoolHint}
+              {selected.isContext ? 'Contexto' : selected.schoolHint}
             </p>
             <h2
               className="text-xl leading-snug"
@@ -458,6 +488,11 @@ export function Hoje() {
               {selected.authorName}
             </p>
             <p className="text-[0.95rem]">{selected.title}</p>
+            {selected.isContext && (
+              <p className="text-xs text-[var(--ink-muted)]">
+                Não é obra original completa — contexto da cadeia.
+              </p>
+            )}
             {selected.kind === 'locked' ? (
               <p className="text-sm text-[var(--ink-muted)]">
                 Bloqueado — termine o nó atual antes.

@@ -1,4 +1,6 @@
 export type AuthorId =
+  | "pre-socraticos"
+  | "sofistas"
   | "epicteto"
   | "marco-aurelio"
   | "seneca"
@@ -32,6 +34,10 @@ export type Passage = {
   contextBefore?: string;
   /** Notas do tradutor/editor fora do texto de leitura e do áudio. */
   translatorNotes?: string;
+  /** Nó de contexto (não obra original completa). */
+  isContext?: boolean;
+  /** Rótulo curto no caminho (evita cortar palavra). */
+  shortLabel?: string;
 };
 
 export type Work = {

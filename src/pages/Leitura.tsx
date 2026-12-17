@@ -254,6 +254,11 @@ export function Leitura() {
   return (
     <div className="space-y-4 lesson-pad">
       <BackHeader title={passage.title} to={from} />
+      {passage.isContext && (
+        <p className="text-xs font-bold uppercase tracking-[0.12em] text-[var(--ink-muted)]">
+          Contexto · não é obra original completa
+        </p>
+      )}
       <ProgressBar value={barValue} />
 
       <div className="lesson-steps" role="list">

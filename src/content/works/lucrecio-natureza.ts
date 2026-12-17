@@ -8,7 +8,7 @@ export const lucrecioNatureza: Work = {
   authorId: "lucrecio",
   title: "Da Natureza das Coisas",
   trail: 1,
-  order: 7,
+  order: 9,
   sourceNote: SOURCE,
   passages: [
     {

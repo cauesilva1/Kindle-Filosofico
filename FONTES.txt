@@ -84,12 +84,22 @@ encontra a mesma frase/sentido.
     URL: https://www.gutenberg.org/ebooks/785
     Português no app: tradução própria fiel a partir de Leonard.
 
+13) Pré-socráticos — contexto (nó introdutório)
+    Texto próprio do app. Fragmentos citados com autor/fonte
+    nomeados na tela (doxografia; Platão Crátilo; Parmênides via
+    tradição DK / Simplicius). Obras completas não sobreviveram.
+
+14) Sofistas — contexto (nó introdutório)
+    Texto próprio do app. Citações curtas: Platão, Teeteto 152a
+    (Protágoras); Platão, Górgias. Retrato clássico passa em
+    grande parte pelo adversário Platão.
+
 
 ÁUDIO
 -----
 Regenerado: ESTUDO_VOICE=Luciana npm run audio
 Voz: Luciana (pt_BR), AAC mono ~40 kbps.
-35 ficheiros · 116,9 MB (122 582 828 bytes).
+37 ficheiros (inclui os dois nós de contexto).
 Nenhum áudio em inglês permanece no repositório.
 
 

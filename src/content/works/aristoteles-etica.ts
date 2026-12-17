@@ -8,7 +8,7 @@ export const aristotelesEtica: Work = {
   authorId: "aristoteles",
   title: "Ética a Nicômaco",
   trail: 1,
-  order: 5,
+  order: 7,
   sourceNote: SOURCE,
   passages: [
     {

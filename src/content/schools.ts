@@ -22,7 +22,7 @@ export const SCHOOLS: School[] = [
     guideQuestion: 'Do que o mundo é feito — e o que muda de verdade?',
     names: 'Tales, Heráclito, Parmênides, Demócrito',
     reactedAgainst: 'Explicações só míticas do cosmos',
-    status: 'map-only',
+    status: 'has-text',
     yearLabel: 'séc. VI–V a.C.',
   },
   {
@@ -31,7 +31,7 @@ export const SCHOOLS: School[] = [
     guideQuestion: 'A verdade é convencimento — ou há algo além do discurso?',
     names: 'Protágoras, Górgias',
     reactedAgainst: 'Certezas naturais pré-socráticas na cidade',
-    status: 'map-only',
+    status: 'has-text',
     yearLabel: 'séc. V a.C.',
   },
   {
@@ -40,7 +40,7 @@ export const SCHOOLS: School[] = [
     guideQuestion: 'Há formas estáveis por trás das aparências?',
     names: 'Sócrates (via Platão), Platão',
     reactedAgainst: 'Sofistas e relativismo do convencimento',
-    status: 'reading',
+    status: 'has-text',
     yearLabel: 'séc. IV a.C.',
   },
   {
@@ -310,4 +310,16 @@ export function statusLabel(status: SchoolStatus): string {
   if (status === 'reading') return 'Lendo agora'
   if (status === 'has-text') return 'Já tem trecho'
   return 'Só no mapa'
+}
+
+/** «Lendo agora» segue o nó atual; escolas com texto ficam «Já tem trecho». */
+export function effectiveSchoolStatus(
+  schoolId: string,
+  currentSchoolId: string | null | undefined,
+): SchoolStatus {
+  const school = getSchool(schoolId)
+  if (!school) return 'map-only'
+  if (school.status === 'map-only') return 'map-only'
+  if (currentSchoolId && schoolId === currentSchoolId) return 'reading'
+  return 'has-text'
 }

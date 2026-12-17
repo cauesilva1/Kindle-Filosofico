@@ -1,4 +1,4 @@
-/** Cartão «Onde estou» — ordem pela cadeia (Gregos → Roma/estoicos). */
+/** Cartão «Onde estou» — ordem pela cadeia (Pré-socráticos → … → Roma/estoicos). */
 
 export type WorkContext = {
   workId: string
@@ -12,11 +12,30 @@ export type WorkContext = {
 
 export const WORK_CONTEXTS: WorkContext[] = [
   {
+    workId: 'pre-socraticos-contexto',
+    schoolId: 'pre-socraticos',
+    schoolName: 'Pré-socráticos',
+    guideQuestion: 'Do que o mundo é feito — e o que muda de verdade?',
+    cameAfter: 'Explicações míticas do cosmos',
+    disagreedWith: 'Aceitar o mito sem pedir argumento',
+    nextWork: 'Sofistas — contexto',
+  },
+  {
+    workId: 'sofistas-contexto',
+    schoolId: 'sofistas',
+    schoolName: 'Sofistas',
+    guideQuestion: 'Verdade ou vencer o debate — o que vale na cidade?',
+    cameAfter: 'Pré-socráticos e a pergunta da natureza',
+    disagreedWith: 'Certeza natural sem o poder do discurso na pólis',
+    nextWork: 'Apologia de Sócrates — Platão',
+  },
+  {
     workId: 'platao-apologia',
     schoolId: 'platonismo',
     schoolName: 'Platonismo',
     guideQuestion: 'Vale a pena viver sem examinar a vida?',
-    cameAfter: 'Sofistas e a opinião da cidade ateniense',
+    cameAfter:
+      'Sofistas (e o contexto pré-socrático): persuasão na cidade após a briga sobre o que muda',
     disagreedWith:
       'Retórica que vence sem cuidar da alma — Sócrates questionando definições',
     nextWork: 'Críton — Platão',
@@ -74,14 +93,15 @@ export const WORK_CONTEXTS: WorkContext[] = [
     guideQuestion: 'Átomos e vazio — o medo da morte é racional?',
     cameAfter: 'Carta a Meneceu (prática epicurista)',
     disagreedWith: 'Superstição e terror do além',
-    nextWork: 'Amizade e Velhice — Cícero (trilha 2)',
+    nextWork: 'Amizade e Velhice — Cícero (trilha 2; contemporâneo de Lucrécio)',
   },
   {
     workId: 'cicero-amizade-velhice',
     schoolId: 'estoicismo',
     schoolName: 'Roma e tradição estoica/platônica',
     guideQuestion: 'O que une a amizade — e como envelhecer com dignidade?',
-    cameAfter: 'Lucrécio e a ponte helenística para Roma',
+    cameAfter:
+      'Lucrécio (contemporâneo: mesma geração romana; ordem da trilha, não ranking perfeito)',
     disagreedWith: 'Amizade por interesse e desprezo à velhice',
     nextWork: 'Cartas a Lucílio — Sêneca',
   },

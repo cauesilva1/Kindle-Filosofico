@@ -8,7 +8,7 @@ export const ciceroAmizadeVelhice: Work = {
   authorId: "cicero",
   title: "Sobre a Amizade e Sobre a Velhice",
   trail: 2,
-  order: 8,
+  order: 10,
   sourceNote: SOURCE,
   passages: [
     {

@@ -10,10 +10,14 @@ import { plataoApologia } from './works/platao-apologia'
 import { plataoBanquete } from './works/platao-banquete'
 import { plataoCriton } from './works/platao-criton'
 import { plataoFedon } from './works/platao-fedon'
+import { preSocraticosContexto } from './works/pre-socraticos-contexto'
 import { senecaBrevidade } from './works/seneca-brevidade'
 import { senecaCartas } from './works/seneca-cartas'
+import { sofistasContexto } from './works/sofistas-contexto'
 
 const worksUnsorted: Work[] = [
+  preSocraticosContexto,
+  sofistasContexto,
   epictetoManual,
   marcoAurelioMeditacoes,
   senecaCartas,

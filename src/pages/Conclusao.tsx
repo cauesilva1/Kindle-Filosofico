@@ -64,7 +64,7 @@ export function Conclusao() {
         </p>
         <ProgressBar value={pages / ALL_PASSAGES.length} />
         <p className="text-sm text-[var(--ink-muted)]">
-          Trilha atual: {doneInTrail}/{trailPassages.length} · Total geral:{' '}
+          Trilha {work.trail}: {doneInTrail}/{trailPassages.length} · Total:{' '}
           {pages}/{ALL_PASSAGES.length}
         </p>
         <div className="flex justify-center gap-6 pt-2">

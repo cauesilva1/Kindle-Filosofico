@@ -2,6 +2,28 @@ import type { Author, AuthorId } from './types'
 
 export const AUTHORS: Author[] = [
   {
+    id: 'pre-socraticos',
+    name: 'Pré-socráticos',
+    lived: 'séc. VI–V a.C.',
+    question: 'Do que o mundo é feito — e o que muda de verdade?',
+    before: 'Primeiras explicações argumentativas da natureza, ainda fora de Atenas.',
+    after: 'A discordância sobre fluxo e ser prepara o terreno que Sócrates herda.',
+    influencedBy: [],
+    disagreedWith: [],
+    yearApprox: -550,
+  },
+  {
+    id: 'sofistas',
+    name: 'Sofistas',
+    lived: 'séc. V a.C.',
+    question: 'Verdade ou vencer o debate — o que vale na cidade?',
+    before: 'Atenas democrática: falar bem vira poder e ofício pago.',
+    after: 'Sócrates e Platão respondem perguntando definições e justiça.',
+    influencedBy: [],
+    disagreedWith: ['pre-socraticos'],
+    yearApprox: -450,
+  },
+  {
     id: 'epicteto',
     name: 'Epicteto',
     lived: 'c. 50–135 d.C.',
@@ -65,7 +87,7 @@ export const AUTHORS: Author[] = [
     after:
       'Moldou Aristóteles, o neoplatonismo, a teologia cristã e grande parte da metafísica ocidental.',
     influencedBy: [],
-    disagreedWith: [],
+    disagreedWith: ['sofistas'],
     yearApprox: -380,
   },
   {

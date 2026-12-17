@@ -8,7 +8,7 @@ export const epictetoManual: Work = {
   authorId: "epicteto",
   title: "Manual (Enchirídion)",
   trail: 2,
-  order: 11,
+  order: 13,
   sourceNote: SOURCE,
   passages: [
     {

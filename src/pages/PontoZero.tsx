@@ -1,11 +1,17 @@
 import { useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
-import { SCHOOLS, statusLabel } from '../content/schools'
+import {
+  SCHOOLS,
+  effectiveSchoolStatus,
+  statusLabel,
+} from '../content/schools'
 import { Sheet } from '../components/Sheet'
 import { Btn, ProgressBar } from '../components/ui'
 import { setOnboardingDone } from '../lib/storage'
 
 const SCREENS = 5
+/** No ponto zero ainda não há progresso: «lendo» = início da cadeia. */
+const ONBOARDING_CURRENT_SCHOOL = 'pre-socraticos'
 
 export function PontoZero() {
   const navigate = useNavigate()
@@ -30,6 +36,10 @@ export function PontoZero() {
   const school = SCHOOLS.find((s) => s.id === schoolId)
   const mainSchools = SCHOOLS.filter((s) => s.side !== 'other')
   const otherSchools = SCHOOLS.filter((s) => s.side === 'other')
+
+  function schoolStatus(id: string) {
+    return effectiveSchoolStatus(id, ONBOARDING_CURRENT_SCHOOL)
+  }
 
   return (
     <div className="space-y-2.5 pb-4">
@@ -82,11 +92,12 @@ export function PontoZero() {
 
       {i === 2 && (
         <section className="space-y-2">
-          <h1 className="screen-title">Por que Sócrates</h1>
+          <h1 className="screen-title">Por que os pré-socráticos</h1>
           <p>
-            A Apologia é um julgamento. Lê como história — e é onde a cadeia
-            começa a discordar em voz alta: Sócrates contra os sofistas e
-            contra a cidade que o condenou.
+            A cadeia começa com a primeira discordância: do que tudo é feito —
+            e o que muda de verdade. Pré-socráticos abrem o argumento; sofistas
+            levam a disputa para a cidade; Sócrates muda a pergunta da natureza
+            para a vida humana.
           </p>
           <div className="card space-y-1.5 text-sm">
             <p>
@@ -103,7 +114,8 @@ export function PontoZero() {
           <div className="card space-y-1.5">
             <p className="font-bold">Trilha 1 — Gregos</p>
             <p className="text-sm text-[var(--ink-muted)]">
-              Platão → Aristóteles → Epicuro → Lucrécio
+              Pré-socráticos → Sofistas → Platão → Aristóteles → Epicuro →
+              Lucrécio
             </p>
           </div>
           <div className="card space-y-1.5">
@@ -139,7 +151,7 @@ export function PontoZero() {
                   </span>
                 </span>
                 <span className="text-xs font-semibold text-[var(--ink-muted)]">
-                  {statusLabel(s.status)}
+                  {statusLabel(schoolStatus(s.id))}
                 </span>
               </button>
             ))}
@@ -162,7 +174,7 @@ export function PontoZero() {
                   </span>
                 </span>
                 <span className="text-xs font-semibold text-[var(--ink-muted)]">
-                  {statusLabel(s.status)}
+                  {statusLabel(schoolStatus(s.id))}
                 </span>
               </button>
             ))}
@@ -180,7 +192,9 @@ export function PontoZero() {
             <p className="text-sm">
               <strong>Reagiu a:</strong> {school.reactedAgainst}
             </p>
-            <p className="text-sm font-semibold">{statusLabel(school.status)}</p>
+            <p className="text-sm font-semibold">
+              {statusLabel(schoolStatus(school.id))}
+            </p>
           </div>
         )}
       </Sheet>
@@ -192,7 +206,7 @@ export function PontoZero() {
           </Btn>
         ) : (
           <Btn variant="primary" onClick={finish}>
-            Começar pela Apologia
+            Começar pelos pré-socráticos
           </Btn>
         )}
         {i > 0 && (

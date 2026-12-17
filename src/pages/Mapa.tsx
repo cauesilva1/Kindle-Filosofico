@@ -8,8 +8,15 @@ import {
   sortByYear,
   type MapMarker,
 } from '../content/mapMarkers'
-import { SCHOOLS, statusLabel, getSchool } from '../content/schools'
-import { getWork } from '../content/trail'
+import {
+  SCHOOLS,
+  statusLabel,
+  getSchool,
+  effectiveSchoolStatus,
+} from '../content/schools'
+import { getWork, getWorkForPassage } from '../content/trail'
+import { getWorkContext } from '../content/workContext'
+import { getTrailProgress } from '../lib/storage'
 import { Sheet } from '../components/Sheet'
 
 type Aba = 'escolas' | 'autores' | 'filosofas' | 'conceitos'
@@ -20,6 +27,11 @@ export function Mapa() {
   const [marker, setMarker] = useState<MapMarker | null>(null)
   const [schoolId, setSchoolId] = useState<string | null>(null)
 
+  const progress = getTrailProgress()
+  const currentWork = getWorkForPassage(progress.currentPassageId)
+  const currentSchoolId =
+    (currentWork && getWorkContext(currentWork.id)?.schoolId) ?? null
+
   const school = schoolId ? getSchool(schoolId) : null
   const mainSchools = useMemo(
     () => SCHOOLS.filter((s) => s.side !== 'other'),
@@ -29,6 +41,10 @@ export function Mapa() {
     () => SCHOOLS.filter((s) => s.side === 'other'),
     [],
   )
+
+  function schoolStatus(id: string) {
+    return effectiveSchoolStatus(id, currentSchoolId)
+  }
 
   const authorsByEra = useMemo(() => {
     const sorted = sortByYear(AUTHOR_MARKERS)
@@ -94,24 +110,27 @@ export function Mapa() {
           <p className="text-xs text-[var(--ink-muted)]">
             Ordem Filosofatos (cadeia de discordância). Anos no cartão.
           </p>
-          {mainSchools.map((s) => (
-            <button
-              key={s.id}
-              type="button"
-              className={`btn btn-secondary mapa-school-card w-full justify-between text-left ${s.status === 'reading' ? 'marker-major' : ''}`}
-              onClick={() => setSchoolId(s.id)}
-            >
-              <span className="mapa-school-line">
-                <span className="font-bold">{s.name}</span>
-                <span className="text-xs font-semibold text-[var(--ink-muted)]">
-                  {s.yearLabel}
+          {mainSchools.map((s) => {
+            const st = schoolStatus(s.id)
+            return (
+              <button
+                key={s.id}
+                type="button"
+                className={`btn btn-secondary mapa-school-card w-full justify-between text-left ${st === 'reading' ? 'marker-major' : ''}`}
+                onClick={() => setSchoolId(s.id)}
+              >
+                <span className="mapa-school-line">
+                  <span className="font-bold">{s.name}</span>
+                  <span className="text-xs font-semibold text-[var(--ink-muted)]">
+                    {s.yearLabel}
+                  </span>
                 </span>
-              </span>
-              <span className="text-xs font-semibold text-[var(--ink-muted)] shrink-0">
-                {statusLabel(s.status)}
-              </span>
-            </button>
-          ))}
+                <span className="text-xs font-semibold text-[var(--ink-muted)] shrink-0">
+                  {statusLabel(st)}
+                </span>
+              </button>
+            )
+          })}
           <p className="mapa-era">Outro lado do mapa</p>
           {otherSchools.map((s) => (
             <button
@@ -127,7 +146,7 @@ export function Mapa() {
                 </span>
               </span>
               <span className="text-xs font-semibold text-[var(--ink-muted)] shrink-0">
-                {statusLabel(s.status)}
+                {statusLabel(schoolStatus(s.id))}
               </span>
             </button>
           ))}
@@ -231,7 +250,9 @@ export function Mapa() {
             <p className="text-sm">
               <strong>Reagiu a:</strong> {school.reactedAgainst}
             </p>
-            <p className="text-sm font-semibold">{statusLabel(school.status)}</p>
+            <p className="text-sm font-semibold">
+              {statusLabel(schoolStatus(school.id))}
+            </p>
           </div>
         )}
       </Sheet>
@@ -242,6 +263,13 @@ export function Mapa() {
             <p className="font-bold text-lg">{marker.name}</p>
             <p className="text-sm text-[var(--ink-muted)]">{marker.yearLabel}</p>
             <p>{marker.blurb}</p>
+            {(marker.id === 'lucrecio' || marker.id === 'cicero') && (
+              <p className="text-sm text-[var(--ink-muted)]">
+                Contemporâneos (séc. I a.C.). Na trilha Lucrécio fecha os
+                gregos e Cícero abre Roma — ordem da cadeia, sem afirmar
+                cronologia perfeita entre os dois.
+              </p>
+            )}
             {marker.schoolId && (
               <p className="text-sm">
                 Escola: {getSchool(marker.schoolId)?.name ?? marker.schoolId}
