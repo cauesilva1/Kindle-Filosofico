@@ -25,7 +25,36 @@ export const storageKeys = {
   audioSpeed: `${PREFIX}.audioSpeed`,
   streak: `${PREFIX}.streak`,
   reminderHours: `${PREFIX}.reminderHours`,
+  /** Onboarding ponto zero — não apaga progresso ao mudar. */
+  onboardingDone: `${PREFIX}.onboardingDone`,
+  lessonStep: `${PREFIX}.lessonStep`,
 } as const
+
+export function isOnboardingDone(): boolean {
+  return loadJson<boolean>(storageKeys.onboardingDone, false)
+}
+
+export function setOnboardingDone(done = true): void {
+  saveJson(storageKeys.onboardingDone, done)
+}
+
+export type LessonStepId =
+  | 'antes'
+  | 'ouvir'
+  | 'ler'
+  | 'depois'
+  | 'conclusao'
+
+export function getLessonStep(passageId: string): LessonStepId {
+  const all = loadJson<Record<string, LessonStepId>>(storageKeys.lessonStep, {})
+  return all[passageId] ?? 'antes'
+}
+
+export function setLessonStep(passageId: string, step: LessonStepId): void {
+  const all = loadJson<Record<string, LessonStepId>>(storageKeys.lessonStep, {})
+  all[passageId] = step
+  saveJson(storageKeys.lessonStep, all)
+}
 
 export function loadJson<T>(key: string, fallback: T): T {
   try {

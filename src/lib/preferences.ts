@@ -10,7 +10,7 @@ const FONT_SCALE: Record<FontSize, string> = {
 }
 
 export function getTheme(): Theme {
-  return loadJson<Theme>(storageKeys.theme, 'dark')
+  return loadJson<Theme>(storageKeys.theme, 'light')
 }
 
 export function setTheme(theme: Theme): void {

@@ -1,6 +1,12 @@
 import type { ReactElement } from 'react'
-import { NavLink, Outlet } from 'react-router-dom'
-import { dueReviewDebt } from '../lib/streak'
+import { NavLink, Outlet, useLocation, Navigate, Link } from 'react-router-dom'
+import { dueReviewDebt, computeStreak } from '../lib/streak'
+import {
+  getTrailProgress,
+  isOnboardingDone,
+  getStudyDayCount,
+} from '../lib/storage'
+import { ALL_PASSAGES } from '../content/trail'
 
 type NavItem = {
   to: string
@@ -9,20 +15,28 @@ type NavItem = {
   icon: (props: { className?: string }) => ReactElement
 }
 
-const links: NavItem[] = [
-  { to: '/', label: 'Hoje', end: true, icon: IconHoje },
-  { to: '/leitura', label: 'Leitura', icon: IconLeitura },
-  { to: '/caderno', label: 'Caderno', icon: IconCaderno },
-  { to: '/revisao', label: 'Revisão', icon: IconRevisao },
-  { to: '/trilha', label: 'Trilha', icon: IconTrilha },
-]
-
 function IconHoje({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden>
-      <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="1.75" />
       <path
-        d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.05 5.05l1.55 1.55M17.4 17.4l1.55 1.55M5.05 18.95l1.55-1.55M17.4 6.6l1.55-1.55"
+        d="M12 3.2 13.2 8.5 18.5 9.7 13.2 10.9 12 16.2 10.8 10.9 5.5 9.7 10.8 8.5 12 3.2Z"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinejoin="round"
+      />
+      <circle cx="12" cy="12" r="3.2" stroke="currentColor" strokeWidth="1.7" />
+    </svg>
+  )
+}
+
+function IconTrilha({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden>
+      <circle cx="7" cy="6" r="2" stroke="currentColor" strokeWidth="1.75" />
+      <circle cx="17" cy="12" r="2" stroke="currentColor" strokeWidth="1.75" />
+      <circle cx="7" cy="18" r="2" stroke="currentColor" strokeWidth="1.75" />
+      <path
+        d="M9 6.8 15 11.2M15 12.8 9 17.2"
         stroke="currentColor"
         strokeWidth="1.75"
         strokeLinecap="round"
@@ -31,16 +45,20 @@ function IconHoje({ className }: { className?: string }) {
   )
 }
 
-function IconLeitura({ className }: { className?: string }) {
+function IconMapa({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden>
       <path
-        d="M4 5.5c2.2-1 4.5-1.3 8-1.3s5.8.3 8 1.3v13c-2.2-1-4.5-1.3-8-1.3s-5.8.3-8 1.3v-13Z"
+        d="M4 7.5 9.5 5l5 2.5L20 5v13.5L14.5 21l-5-2.5L4 21V7.5Z"
         stroke="currentColor"
         strokeWidth="1.75"
         strokeLinejoin="round"
       />
-      <path d="M12 4.2v13" stroke="currentColor" strokeWidth="1.75" />
+      <path
+        d="M9.5 5v13.5M14.5 7.5V21"
+        stroke="currentColor"
+        strokeWidth="1.75"
+      />
     </svg>
   )
 }
@@ -67,86 +85,86 @@ function IconCaderno({ className }: { className?: string }) {
   )
 }
 
-function IconRevisao({ className }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden>
-      <rect
-        x="5"
-        y="6"
-        width="11"
-        height="14"
-        rx="1.5"
-        stroke="currentColor"
-        strokeWidth="1.75"
-      />
-      <path
-        d="M8 3.5h9.5A1.5 1.5 0 0 1 19 5v12.5"
-        stroke="currentColor"
-        strokeWidth="1.75"
-        strokeLinecap="round"
-      />
-      <path
-        d="M8 11h5M8 14.5h3.5"
-        stroke="currentColor"
-        strokeWidth="1.75"
-        strokeLinecap="round"
-      />
-    </svg>
-  )
-}
+const links: NavItem[] = [
+  { to: '/', label: 'Hoje', end: true, icon: IconHoje },
+  { to: '/trilha', label: 'Trilha', icon: IconTrilha },
+  { to: '/mapa', label: 'Mapa', icon: IconMapa },
+  { to: '/caderno', label: 'Caderno', icon: IconCaderno },
+]
 
-function IconTrilha({ className }: { className?: string }) {
+function TopBar() {
+  const streak = computeStreak()
+  const debt = dueReviewDebt()
+  const progress = getTrailProgress()
+  const pages = progress.completedPassageIds.length
+  const studyDays = getStudyDayCount()
+
   return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden>
-      <circle cx="7" cy="6" r="2" stroke="currentColor" strokeWidth="1.75" />
-      <circle cx="17" cy="12" r="2" stroke="currentColor" strokeWidth="1.75" />
-      <circle cx="7" cy="18" r="2" stroke="currentColor" strokeWidth="1.75" />
-      <path
-        d="M9 6.8 15 11.2M15 12.8 9 17.2"
-        stroke="currentColor"
-        strokeWidth="1.75"
-        strokeLinecap="round"
-      />
-    </svg>
+    <header className="app-topbar">
+      <Link to="/" className="app-topbar-stat" title="Sequência">
+        <span aria-hidden>🔥</span>
+        <span>{streak.current || studyDays}</span>
+      </Link>
+      <div className="app-topbar-stat" title="Trechos feitos">
+        <span aria-hidden>●</span>
+        <span>
+          {pages}/{ALL_PASSAGES.length}
+        </span>
+      </div>
+      <Link
+        to="/revisao"
+        className="app-topbar-stat"
+        title="Revisões vencidas"
+        style={debt > 0 ? { borderColor: 'var(--accent-deep)' } : undefined}
+      >
+        <span aria-hidden>↻</span>
+        <span>{debt}</span>
+      </Link>
+    </header>
   )
 }
 
 export function Layout() {
-  const debt = dueReviewDebt()
+  const location = useLocation()
+  const onboarding = isOnboardingDone()
+  const hideChrome =
+    location.pathname.startsWith('/ponto-zero') ||
+    location.pathname.startsWith('/perguntas') ||
+    location.pathname.startsWith('/leitura') ||
+    location.pathname.startsWith('/conclusao')
+
+  if (!onboarding && !location.pathname.startsWith('/ponto-zero')) {
+    return <Navigate to="/ponto-zero" replace />
+  }
 
   return (
-    <div className="mx-auto flex min-h-dvh max-w-lg flex-col">
-      <main className="app-main flex-1 px-5">
+    <div className={`app-shell ${hideChrome ? 'app-shell-focus' : ''}`}>
+      {!hideChrome && <TopBar />}
+      <main className="app-main">
         <Outlet />
       </main>
-
-      <nav className="app-nav" aria-label="Navegação principal">
-        <div className="app-nav-inner mx-auto flex max-w-lg">
-          {links.map((l) => {
-            const Icon = l.icon
-            return (
-              <NavLink
-                key={l.to}
-                to={l.to}
-                end={l.end}
-                className={({ isActive }) =>
-                  `app-nav-item ${isActive ? 'app-nav-item-active' : 'app-nav-item-idle'}`
-                }
-              >
-                <span className="relative inline-flex">
-                  <Icon className="h-5 w-5 shrink-0" />
-                  {l.to === '/revisao' && debt > 0 && (
-                    <span className="app-nav-badge" aria-label={`${debt} vencidas`}>
-                      {debt > 99 ? '99+' : debt}
-                    </span>
-                  )}
-                </span>
-                <span className="leading-none">{l.label}</span>
-              </NavLink>
-            )
-          })}
-        </div>
-      </nav>
+      {!hideChrome && (
+        <nav className="app-nav" aria-label="Navegação principal">
+          <div className="app-nav-inner">
+            {links.map((l) => {
+              const Icon = l.icon
+              return (
+                <NavLink
+                  key={l.to}
+                  to={l.to}
+                  end={l.end}
+                  className={({ isActive }) =>
+                    `app-nav-item ${isActive ? 'app-nav-item-active' : ''}`
+                  }
+                >
+                  <Icon className="h-5 w-5" />
+                  <span>{l.label}</span>
+                </NavLink>
+              )
+            })}
+          </div>
+        </nav>
+      )}
     </div>
   )
 }

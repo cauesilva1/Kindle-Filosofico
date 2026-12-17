@@ -1,36 +1,21 @@
-import { useMemo, useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
-import { AUTHORS, getAuthor } from '../content/authors'
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import { getAuthor } from '../content/authors'
 import { ALL_PASSAGES, WORKS, getPassageIndex } from '../content/trail'
-import type { AuthorId } from '../content/types'
+import { ProgressBar } from '../components/ui'
 import { getTrailProgress, setCurrentPassage } from '../lib/storage'
 
 export function Trilha() {
-  const [params, setParams] = useSearchParams()
-  const selectedId = params.get('autor') as AuthorId | null
-  const selected = selectedId ? getAuthor(selectedId) : null
   const progress = getTrailProgress()
   const currentIndex = getPassageIndex(progress.currentPassageId)
-  const [tab, setTab] = useState<'obras' | 'mapa'>(
-    selected ? 'mapa' : 'obras',
-  )
-
-  const timeline = useMemo(
-    () => [...AUTHORS].sort((a, b) => a.yearApprox - b.yearApprox),
-    [],
-  )
+  const [tab, setTab] = useState<'obras' | 'info'>('obras')
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5 pb-4">
       <header className="space-y-2">
-        <h1
-          className="text-3xl"
-          style={{ fontFamily: 'var(--font-display)' }}
-        >
-          Trilha e mapa
-        </h1>
-        <p className="text-[var(--ink-muted)]">
-          Trilhas 1 e 2 do catálogo · {ALL_PASSAGES.length} trechos · posição{' '}
+        <h1 className="screen-title">Trilha</h1>
+        <p className="text-sm text-[var(--ink-muted)]">
+          {ALL_PASSAGES.length} trechos · nó{' '}
           {Math.max(1, currentIndex + 1)}/{ALL_PASSAGES.length}
         </p>
       </header>
@@ -38,143 +23,97 @@ export function Trilha() {
       <div className="flex gap-2">
         <button
           type="button"
+          className={`btn flex-1 ${tab === 'obras' ? 'btn-primary' : 'btn-secondary'}`}
           onClick={() => setTab('obras')}
-          className={`rounded-lg px-4 py-2 text-sm ${tab === 'obras' ? 'bg-[var(--accent)] text-[var(--bg)]' : 'border border-[var(--border)]'}`}
         >
           Obras
         </button>
-        <button
-          type="button"
-          onClick={() => setTab('mapa')}
-          className={`rounded-lg px-4 py-2 text-sm ${tab === 'mapa' ? 'bg-[var(--accent)] text-[var(--bg)]' : 'border border-[var(--border)]'}`}
-        >
+        <Link to="/mapa" className="btn btn-secondary flex-1">
           Mapa
-        </button>
+        </Link>
       </div>
 
       {tab === 'obras' && (
         <div className="space-y-6">
-          {[1, 2].map((trail) => (
-            <section key={trail} className="space-y-3">
-              <h2 className="text-sm uppercase tracking-[0.14em] text-[var(--ink-muted)]">
-                Trilha {trail}
-              </h2>
-              {WORKS.filter((w) => w.trail === trail).map((work) => {
-                const author = getAuthor(work.authorId)
-                const done = work.passages.filter((p) =>
-                  progress.completedPassageIds.includes(p.id),
-                ).length
-                return (
-                  <article
-                    key={work.id}
-                    className="space-y-2 border-t border-[var(--border)] pt-4"
-                  >
-                    <h3 style={{ fontFamily: 'var(--font-display)' }}>
-                      {author.name} — {work.title}
-                    </h3>
-                    <p className="text-sm text-[var(--ink-muted)]">
-                      {done}/{work.passages.length} trechos · {author.lived}
-                    </p>
-                    <p className="text-sm">{author.question}</p>
-                    <ul className="space-y-1 text-sm">
-                      {work.passages.map((p) => {
-                        const active = p.id === progress.currentPassageId
-                        return (
-                          <li key={p.id}>
-                            <Link
-                              to={`/leitura/${p.id}`}
-                              onClick={() => setCurrentPassage(p.id)}
-                              className={
-                                active
-                                  ? 'text-[var(--accent)]'
-                                  : 'text-[var(--ink-muted)]'
-                              }
-                            >
-                              {active ? '▶ ' : ''}
-                              {p.title}
-                            </Link>
-                          </li>
-                        )
-                      })}
-                    </ul>
-                  </article>
-                )
-              })}
-            </section>
-          ))}
+          {[1, 2].map((trail) => {
+            const works = WORKS.filter((w) => w.trail === trail)
+            return (
+              <section key={trail} className="space-y-3">
+                <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--ink-muted)]">
+                  Trilha {trail} · {trail === 1 ? 'Estoicos' : 'Gregos'}
+                </h2>
+                {works.map((work) => {
+                  const author = getAuthor(work.authorId)
+                  const done = work.passages.filter((p) =>
+                    progress.completedPassageIds.includes(p.id),
+                  ).length
+                  const ratio = done / work.passages.length
+                  return (
+                    <article key={work.id} className="card space-y-3">
+                      <div className="flex items-start justify-between gap-2">
+                        <div>
+                          <h3
+                            className="text-lg leading-snug"
+                            style={{ fontFamily: 'var(--font-display)' }}
+                          >
+                            {work.title}
+                          </h3>
+                          <p className="text-sm text-[var(--ink-muted)]">
+                            {author.name}
+                          </p>
+                        </div>
+                        <span className="text-xl text-[var(--ink-muted)]" aria-hidden>
+                          →
+                        </span>
+                      </div>
+                      <ProgressBar value={ratio} />
+                      <p className="text-xs text-[var(--ink-muted)]">
+                        {done}/{work.passages.length} trechos
+                      </p>
+                      <ul className="space-y-2">
+                        {work.passages.map((p, idx) => {
+                          const pIndex = getPassageIndex(p.id)
+                          const isDone = progress.completedPassageIds.includes(p.id)
+                          const isCurrent = p.id === progress.currentPassageId
+                          const isNext = pIndex === currentIndex + 1
+                          const locked =
+                            !isDone && !isCurrent && pIndex > currentIndex + 1
+                          return (
+                            <li key={p.id}>
+                              {locked ? (
+                                <div className="btn btn-secondary w-full justify-start opacity-60">
+                                  🔒 {p.title}
+                                </div>
+                              ) : (
+                                <Link
+                                  to={`/leitura/${p.id}`}
+                                  onClick={() => setCurrentPassage(p.id)}
+                                  className={`btn w-full justify-start text-left ${
+                                    isCurrent ? 'btn-primary' : 'btn-secondary'
+                                  }`}
+                                >
+                                  {isDone ? '✓ ' : isCurrent ? '▶ ' : isNext ? '○ ' : ''}
+                                  {isCurrent ? 'Continuar aqui — ' : ''}
+                                  {p.title}
+                                  {idx === 0 && !isCurrent && !isDone ? '' : ''}
+                                </Link>
+                              )}
+                            </li>
+                          )
+                        })}
+                      </ul>
+                    </article>
+                  )
+                })}
+              </section>
+            )
+          })}
         </div>
       )}
 
-      {tab === 'mapa' && (
-        <div className="space-y-4">
-          <p className="text-sm text-[var(--ink-muted)]">
-            Linha do tempo dos autores das trilhas 1 e 2. Toque para o contexto.
-          </p>
-          {timeline.map((a) => (
-            <button
-              key={a.id}
-              type="button"
-              onClick={() => {
-                setParams({ autor: a.id })
-              }}
-              className="block w-full border-t border-[var(--border)] py-4 text-left"
-            >
-              <p className="text-xs text-[var(--ink-muted)]">{a.lived}</p>
-              <p
-                className="text-lg"
-                style={{ fontFamily: 'var(--font-display)' }}
-              >
-                {a.name}
-              </p>
-            </button>
-          ))}
-
-          {selected && (
-            <section className="space-y-3 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-4">
-              <h3
-                className="text-xl"
-                style={{ fontFamily: 'var(--font-display)' }}
-              >
-                {selected.name}
-              </h3>
-              <p className="text-sm text-[var(--ink-muted)]">{selected.lived}</p>
-              <p>{selected.question}</p>
-              <p className="text-sm">
-                <span className="text-[var(--ink-muted)]">Antes:</span>{' '}
-                {selected.before}
-              </p>
-              <p className="text-sm">
-                <span className="text-[var(--ink-muted)]">Depois:</span>{' '}
-                {selected.after}
-              </p>
-              {selected.influencedBy.length > 0 && (
-                <p className="text-sm">
-                  Influenciado por:{' '}
-                  {selected.influencedBy.map((id) => getAuthor(id).name).join(', ')}
-                </p>
-              )}
-              {selected.disagreedWith.length > 0 && (
-                <p className="text-sm">
-                  Em tensão com:{' '}
-                  {selected.disagreedWith.map((id) => getAuthor(id).name).join(', ')}
-                </p>
-              )}
-              <div className="space-y-1 text-sm">
-                <p className="text-[var(--ink-muted)]">Na trilha:</p>
-                {WORKS.filter((w) => w.authorId === selected.id).map((w) => (
-                  <Link
-                    key={w.id}
-                    to={`/leitura/${w.passages[0]?.id}`}
-                    className="block text-[var(--accent)]"
-                  >
-                    {w.title}
-                  </Link>
-                ))}
-              </div>
-            </section>
-          )}
-        </div>
-      )}
+      <Link to="/ponto-zero?rever=1" className="btn btn-ghost w-full">
+        Rever ponto zero
+      </Link>
     </div>
   )
 }

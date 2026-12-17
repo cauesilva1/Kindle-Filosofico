@@ -7,10 +7,17 @@ import {
 import { passagePlayer } from '../lib/audioPlayer'
 import { getAudioSpeed } from '../lib/storage'
 import { recordStudySession } from '../lib/streak'
+import { Btn } from './ui'
 
 const RATES = [0.75, 1, 1.25, 1.5]
 
-export function AudioPlayer({ passageId }: { passageId: string }) {
+export function AudioPlayer({
+  passageId,
+  lessonMode = false,
+}: {
+  passageId: string
+  lessonMode?: boolean
+}) {
   const [, bump] = useState(0)
   const [ready, setReady] = useState(false)
   const [rate, setRate] = useState(getAudioSpeed)
@@ -63,58 +70,55 @@ export function AudioPlayer({ passageId }: { passageId: string }) {
   }
 
   return (
-    <section className="mt-6 space-y-3 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-4">
+    <section className="card space-y-4">
       <div className="flex items-center justify-between gap-2">
-        <p className="text-sm text-[var(--ink-muted)]">Áudio do trecho</p>
+        <p className="text-sm font-semibold text-[var(--ink-muted)]">Áudio</p>
         <p className="text-xs text-[var(--ink-muted)]">
           {!ready
             ? 'Carregando…'
             : state.fileAvailable
               ? 'Arquivo'
-              : 'Voz do sistema (reserva)'}
+              : 'Voz do sistema'}
         </p>
       </div>
 
       {state.mode === 'file' && state.fileAvailable ? (
-        <p className="text-xs text-[var(--ink-muted)]">
+        <p className="text-sm text-[var(--ink-muted)]">
           {format(state.currentTime)} / {format(state.duration)}
         </p>
       ) : (
         <p className="text-xs text-[var(--ink-muted)]">
           Frase {Math.min(state.sentenceIndex + 1, state.sentenceCount)} /{' '}
-          {state.sentenceCount} · tela permanece acesa enquanto toca
+          {state.sentenceCount}
         </p>
       )}
 
-      <div className="flex flex-wrap items-center gap-2">
-        <button
-          type="button"
-          className="rounded-lg border border-[var(--border)] px-3 py-2 text-sm"
+      <div className="flex flex-wrap items-center justify-center gap-3">
+        <Btn
+          variant="round"
           onClick={() => passagePlayer.skip(-15)}
+          aria-label="Voltar 15 segundos"
         >
-          −15s
-        </button>
-        <button
-          type="button"
-          className="rounded-lg bg-[var(--accent)] px-5 py-2 text-sm text-[var(--bg)]"
+          −15
+        </Btn>
+        <Btn
+          variant="primary"
+          className={lessonMode ? 'max-w-[12rem]' : 'w-auto'}
+          style={{ width: lessonMode ? '12rem' : 'auto', minWidth: '8rem' }}
           onClick={() => passagePlayer.toggle()}
         >
-          {state.playing ? 'Pausar' : 'Ouvir'}
-        </button>
-        <button
-          type="button"
-          className="rounded-lg border border-[var(--border)] px-3 py-2 text-sm"
+          {state.playing ? '❚❚ Pausar' : '▶ Ouvir'}
+        </Btn>
+        <Btn
+          variant="round"
           onClick={() => passagePlayer.skip(15)}
+          aria-label="Avançar 15 segundos"
         >
-          +15s
-        </button>
-        <button
-          type="button"
-          className="rounded-lg border border-[var(--border)] px-3 py-2 text-sm"
-          onClick={onRate}
-        >
+          +15
+        </Btn>
+        <Btn variant="round" onClick={onRate} aria-label="Velocidade">
           {rate}x
-        </button>
+        </Btn>
       </div>
     </section>
   )

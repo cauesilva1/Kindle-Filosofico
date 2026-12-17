@@ -1,11 +1,13 @@
 import { useMemo, useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { getAuthor, getPassage, getWork, nextPassage } from '../content/trail'
+import { BackHeader, Btn, FixedPrimary } from '../components/ui'
 import {
   ensureReviewCardForSource,
   getAnswer,
   markPassageCompleted,
   setCurrentPassage,
+  setLessonStep,
   upsertAnswer,
 } from '../lib/storage'
 import { recordStudySession } from '../lib/streak'
@@ -34,7 +36,7 @@ export function Perguntas() {
     return (
       <p>
         Trecho não encontrado.{' '}
-        <Link to="/" className="text-[var(--accent)]">
+        <Link to="/" className="btn btn-ghost">
           Voltar
         </Link>
       </p>
@@ -67,71 +69,47 @@ export function Perguntas() {
       recordStudySession()
       const n = nextPassage(passage.id)
       if (n) setCurrentPassage(n.id)
+      setLessonStep(passage.id, 'conclusao')
+      navigate(`/conclusao/${passage.id}`)
+    } else {
+      setLessonStep(passage.id, 'ouvir')
+      navigate(`/leitura/${passage.id}`)
     }
   }
 
   return (
-    <div className="space-y-6">
-      <header className="space-y-2">
-        <p className="text-sm text-[var(--ink-muted)]">
-          {momento === 'antes' ? 'Antes de ler' : 'Depois de ler'}
-        </p>
-        <h1
-          className="text-2xl leading-snug"
-          style={{ fontFamily: 'var(--font-display)' }}
-        >
-          {author.name}
-        </h1>
-        <p className="text-[var(--ink-muted)]">
-          {work.title} · {passage.title}
-        </p>
-      </header>
-
-      <p className="text-lg leading-relaxed" style={{ fontFamily: 'var(--font-display)' }}>
+    <div className="space-y-5 pb-28">
+      <BackHeader
+        title={momento === 'antes' ? 'Pergunta antes' : 'Pergunta depois'}
+        to={`/leitura/${passage.id}`}
+      />
+      <p className="text-sm text-[var(--ink-muted)]">
+        {author.name} · {passage.title}
+      </p>
+      <p
+        className="text-xl leading-snug"
+        style={{ fontFamily: 'var(--font-display)' }}
+      >
         {question}
       </p>
-
       <textarea
         value={text}
         onChange={(e) => {
           setText(e.target.value)
           setSaved(false)
         }}
-        rows={8}
+        rows={7}
         placeholder="Responda com as próprias palavras…"
-        className="w-full resize-y rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-4 leading-relaxed outline-none focus:border-[var(--accent)]"
+        className="w-full resize-y rounded-xl border-2 border-[var(--border)] bg-[var(--bg-elevated)] p-4 leading-relaxed outline-none focus:border-[var(--accent)]"
       />
-
-      <div className="flex flex-wrap gap-2">
-        <button
-          type="button"
-          onClick={save}
-          className="rounded-lg bg-[var(--accent)] px-5 py-3 text-[var(--bg)]"
-        >
-          Salvar no caderno
-        </button>
-        {momento === 'antes' ? (
-          <button
-            type="button"
-            onClick={() => navigate(`/leitura/${passage.id}`)}
-            className="rounded-lg border border-[var(--border)] px-5 py-3"
-          >
-            Ir para a leitura
-          </button>
-        ) : (
-          <Link
-            to="/caderno"
-            className="rounded-lg border border-[var(--border)] px-5 py-3"
-          >
-            Ver caderno
-          </Link>
-        )}
-      </div>
       {saved && (
-        <p className="text-sm text-[var(--accent)]">
-          Salvo. Entra na revisão espaçada (1, 3, 7, 30 dias).
-        </p>
+        <p className="text-sm text-[var(--success)]">Salvo no caderno e na revisão.</p>
       )}
+      <FixedPrimary>
+        <Btn variant="primary" onClick={save} disabled={!text.trim()}>
+          Responder
+        </Btn>
+      </FixedPrimary>
     </div>
   )
 }

@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { downloadNotebook } from '../lib/exportNotebook'
 import { shareNotebookCard } from '../lib/shareCard'
 import { getAnswers, getHighlights } from '../lib/storage'
+import { Btn } from '../components/ui'
 
 export function Caderno() {
   const [q, setQ] = useState('')
@@ -51,55 +52,44 @@ export function Caderno() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5 pb-4">
       <header className="space-y-2">
-        <h1
-          className="text-3xl"
-          style={{ fontFamily: 'var(--font-display)' }}
-        >
-          Caderno
-        </h1>
-        <p className="text-[var(--ink-muted)]">
-          Marcações e respostas. Nada é apagado sem você pedir.
+        <h1 className="screen-title">Caderno</h1>
+        <p className="text-sm text-[var(--ink-muted)]">
+          Marcações e respostas. Nada some sozinho.
         </p>
       </header>
 
       <input
         value={q}
         onChange={(e) => setQ(e.target.value)}
-        placeholder="Buscar por palavra…"
-        className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] px-4 py-3 outline-none focus:border-[var(--accent)]"
+        placeholder="Buscar…"
+        className="w-full rounded-xl border-2 border-[var(--border)] bg-[var(--bg-elevated)] px-4 py-3 outline-none focus:border-[var(--accent)]"
+        style={{ minHeight: 48 }}
       />
 
-      <button
-        type="button"
-        onClick={() => downloadNotebook()}
-        className="rounded-lg border border-[var(--border)] px-4 py-3 text-sm"
-      >
+      <Btn variant="secondary" className="w-full" onClick={() => downloadNotebook()}>
         Exportar caderno (.txt)
-      </button>
-      {msg && <p className="text-sm text-[var(--accent)]">{msg}</p>}
+      </Btn>
+      {msg && <p className="text-sm text-[var(--success)]">{msg}</p>}
 
-      <section className="space-y-4 border-t border-[var(--border)] pt-6">
-        <h2 className="text-sm uppercase tracking-[0.14em] text-[var(--ink-muted)]">
+      <section className="space-y-3">
+        <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--ink-muted)]">
           Marcações ({filteredHighlights.length})
         </h2>
         {filteredHighlights.length === 0 && (
           <p className="text-[var(--ink-muted)]">Nenhuma marcação.</p>
         )}
         {filteredHighlights.map((h) => (
-          <article
-            key={h.id}
-            className="space-y-2 border-b border-[var(--border)] pb-4"
-          >
+          <article key={h.id} className="card space-y-2">
             <p className="text-sm text-[var(--ink-muted)]">
               {h.author} — {h.workTitle}
             </p>
             <p style={{ fontFamily: 'var(--font-display)' }}>“{h.excerpt}”</p>
             {h.note && <p className="text-sm">{h.note}</p>}
-            <button
-              type="button"
-              className="text-sm text-[var(--accent)]"
+            <Btn
+              variant="secondary"
+              className="w-full"
               onClick={() =>
                 void share({
                   author: h.author,
@@ -110,32 +100,29 @@ export function Caderno() {
               }
             >
               Compartilhar
-            </button>
+            </Btn>
           </article>
         ))}
       </section>
 
-      <section className="space-y-4 border-t border-[var(--border)] pt-6">
-        <h2 className="text-sm uppercase tracking-[0.14em] text-[var(--ink-muted)]">
+      <section className="space-y-3">
+        <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--ink-muted)]">
           Respostas ({filteredAnswers.length})
         </h2>
         {filteredAnswers.length === 0 && (
           <p className="text-[var(--ink-muted)]">Nenhuma resposta.</p>
         )}
         {filteredAnswers.map((a) => (
-          <article
-            key={a.id}
-            className="space-y-2 border-b border-[var(--border)] pb-4"
-          >
+          <article key={a.id} className="card space-y-2">
             <p className="text-sm text-[var(--ink-muted)]">
               {a.author} — {a.workTitle} ·{' '}
               {a.kind === 'before' ? 'antes' : 'depois'}
             </p>
             <p className="text-sm text-[var(--ink-muted)]">{a.question}</p>
             <p style={{ fontFamily: 'var(--font-display)' }}>{a.text}</p>
-            <button
-              type="button"
-              className="text-sm text-[var(--accent)]"
+            <Btn
+              variant="secondary"
+              className="w-full"
               onClick={() =>
                 void share({
                   author: a.author,
@@ -146,7 +133,7 @@ export function Caderno() {
               }
             >
               Compartilhar
-            </button>
+            </Btn>
           </article>
         ))}
       </section>
