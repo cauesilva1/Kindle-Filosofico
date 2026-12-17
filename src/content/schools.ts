@@ -40,7 +40,7 @@ export const SCHOOLS: School[] = [
     guideQuestion: 'Há formas estáveis por trás das aparências?',
     names: 'Sócrates (via Platão), Platão',
     reactedAgainst: 'Sofistas e relativismo do convencimento',
-    status: 'has-text',
+    status: 'reading',
     yearLabel: 'séc. IV a.C.',
   },
   {
@@ -76,7 +76,7 @@ export const SCHOOLS: School[] = [
     guideQuestion: 'O que depende de mim — e como viver o resto?',
     names: 'Zenão, Epicteto, Sêneca, Marco Aurélio',
     reactedAgainst: 'Medo do acaso e prazer como medida (após cinismo/epicurismo)',
-    status: 'reading',
+    status: 'has-text',
     yearLabel: 'séc. III a.C.–II d.C.',
   },
   {

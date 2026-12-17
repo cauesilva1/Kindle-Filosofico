@@ -7,8 +7,8 @@ export const plataoBanquete: Work = {
   id: "platao-banquete",
   authorId: "platao",
   title: "O Banquete",
-  trail: 2,
-  order: 9,
+  trail: 1,
+  order: 4,
   sourceNote: SOURCE,
   passages: [
     {

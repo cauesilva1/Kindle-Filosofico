@@ -7,8 +7,8 @@ export const epicuroMeneceu: Work = {
   id: "epicuro-meneceu",
   authorId: "epicuro",
   title: "Carta a Meneceu",
-  trail: 2,
-  order: 11,
+  trail: 1,
+  order: 6,
   sourceNote: SOURCE,
   passages: [
     {

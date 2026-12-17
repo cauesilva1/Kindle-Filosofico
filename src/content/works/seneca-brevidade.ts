@@ -7,8 +7,8 @@ export const senecaBrevidade: Work = {
   id: "seneca-brevidade",
   authorId: "seneca",
   title: "Sobre a Brevidade da Vida",
-  trail: 1,
-  order: 4,
+  trail: 2,
+  order: 10,
   sourceNote: SOURCE,
   passages: [
     {

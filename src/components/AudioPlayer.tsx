@@ -92,14 +92,19 @@ export function AudioPlayer({
       await passagePlayer.toggle()
       setTick((n) => n + 1)
     } catch (err) {
-      const msg =
-        err instanceof Error
-          ? err.message
-          : 'Falha ao tocar. Toque em Tentar de novo.'
+      const raw = err instanceof Error ? err.message : ''
+      const blocked =
+        /NotAllowedError|user didn't interact|play\(\)|NotAllowed/i.test(raw)
+      const missing =
+        /no supported source|MEDIA_ERR|decode|network|404|Failed to load/i.test(
+          raw,
+        )
       setError(
-        /NotAllowedError|user didn't interact|play\(\)/i.test(msg)
+        blocked
           ? 'O iPhone bloqueou o áudio. Toque em Tentar de novo.'
-          : `Áudio: ${msg}`,
+          : missing
+            ? 'Não foi possível carregar o áudio. Toque em Tentar de novo.'
+            : 'Não deu para tocar agora. Toque em Tentar de novo.',
       )
     } finally {
       setBusy(false)
@@ -109,7 +114,7 @@ export function AudioPlayer({
 
   return (
     <section
-      className="card space-y-4"
+      className="card space-y-2.5"
       style={{ marginBottom: lessonMode ? '0.5rem' : 0 }}
     >
       <div className="flex items-center justify-between gap-2">

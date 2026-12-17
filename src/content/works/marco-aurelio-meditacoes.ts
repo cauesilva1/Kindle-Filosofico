@@ -7,8 +7,8 @@ export const marcoAurelioMeditacoes: Work = {
   id: "marco-aurelio-meditacoes",
   authorId: "marco-aurelio",
   title: "Meditações",
-  trail: 1,
-  order: 2,
+  trail: 2,
+  order: 12,
   sourceNote: SOURCE,
   passages: [
     {

@@ -59,10 +59,10 @@ export function Mapa() {
   }
 
   return (
-    <div className="space-y-4 pb-4">
-      <header className="space-y-1">
+    <div className="space-y-3 pb-4">
+      <header className="space-y-0.5">
         <h1 className="screen-title">Mapa</h1>
-        <p className="text-sm text-[var(--ink-muted)]">
+        <p className="text-xs text-[var(--ink-muted)]">
           Escolas na ordem do panorama; autores e filósofas por ano
         </p>
       </header>
@@ -98,12 +98,17 @@ export function Mapa() {
             <button
               key={s.id}
               type="button"
-              className={`btn btn-secondary w-full flex-col items-start gap-1 text-left ${s.status === 'reading' ? 'marker-major' : ''}`}
+              className={`btn btn-secondary mapa-school-card w-full justify-between text-left ${s.status === 'reading' ? 'marker-major' : ''}`}
               onClick={() => setSchoolId(s.id)}
             >
-              <span className="text-base">{s.name}</span>
-              <span className="text-xs font-semibold text-[var(--ink-muted)]">
-                {s.yearLabel} · {statusLabel(s.status)}
+              <span className="mapa-school-line">
+                <span className="font-bold">{s.name}</span>
+                <span className="text-xs font-semibold text-[var(--ink-muted)]">
+                  {s.yearLabel}
+                </span>
+              </span>
+              <span className="text-xs font-semibold text-[var(--ink-muted)] shrink-0">
+                {statusLabel(s.status)}
               </span>
             </button>
           ))}
@@ -112,12 +117,17 @@ export function Mapa() {
             <button
               key={s.id}
               type="button"
-              className="btn btn-secondary w-full flex-col items-start gap-1 text-left"
+              className="btn btn-secondary mapa-school-card w-full justify-between text-left"
               onClick={() => setSchoolId(s.id)}
             >
-              <span className="text-base">{s.name}</span>
-              <span className="text-xs font-semibold text-[var(--ink-muted)]">
-                {s.yearLabel} · {statusLabel(s.status)}
+              <span className="mapa-school-line">
+                <span className="font-bold">{s.name}</span>
+                <span className="text-xs font-semibold text-[var(--ink-muted)]">
+                  {s.yearLabel}
+                </span>
+              </span>
+              <span className="text-xs font-semibold text-[var(--ink-muted)] shrink-0">
+                {statusLabel(s.status)}
               </span>
             </button>
           ))}

@@ -153,9 +153,11 @@ export class PassageAudioPlayer {
       } catch (err) {
         this.playing = false
         this.emit()
-        const msg =
-          err instanceof Error ? err.message : 'Não foi possível tocar o áudio'
-        throw new Error(msg)
+        const raw = err instanceof Error ? err.message : ''
+        if (/NotAllowedError|user didn't interact|play\(\)|NotAllowed/i.test(raw)) {
+          throw new Error('O iPhone bloqueou o áudio. Toque em Tentar de novo.')
+        }
+        throw new Error('Não deu para tocar agora. Toque em Tentar de novo.')
       }
       void cacheAudioForPassage(this.meta.passageId, this.meta.fileUrl)
       this.playing = true

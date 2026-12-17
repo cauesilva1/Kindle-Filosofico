@@ -7,8 +7,8 @@ export const plataoFedon: Work = {
   id: "platao-fedon",
   authorId: "platao",
   title: "Fédon",
-  trail: 2,
-  order: 8,
+  trail: 1,
+  order: 3,
   sourceNote: SOURCE,
   passages: [
     {

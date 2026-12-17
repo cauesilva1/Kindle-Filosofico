@@ -7,8 +7,8 @@ export const senecaCartas: Work = {
   id: "seneca-cartas",
   authorId: "seneca",
   title: "Cartas a Lucílio",
-  trail: 1,
-  order: 3,
+  trail: 2,
+  order: 9,
   sourceNote: SOURCE,
   passages: [
     {

@@ -356,7 +356,7 @@ export type TrailProgress = {
   completedPassageIds: string[]
 }
 
-const DEFAULT_FIRST_PASSAGE = 'epicteto-enchiridion-i-v'
+const DEFAULT_FIRST_PASSAGE = 'platao-apologia-p01'
 
 /**
  * Regra dura: atual = primeiro trecho incompleto na ordem da trilha.

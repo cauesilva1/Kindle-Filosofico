@@ -74,28 +74,29 @@ export function Caderno() {
   }
 
   return (
-    <div className="space-y-5 pb-4">
-      <header className="space-y-2">
+    <div className="space-y-3 pb-4">
+      <header className="space-y-0.5">
         <h1 className="screen-title">Caderno</h1>
-        <p className="text-sm text-[var(--ink-muted)]">
+        <p className="text-xs text-[var(--ink-muted)]">
           Marcações e respostas. Nada some sozinho.
         </p>
       </header>
 
-      <input
-        value={q}
-        onChange={(e) => setQ(e.target.value)}
-        placeholder="Buscar…"
-        className="w-full rounded-xl border-2 border-[var(--border)] bg-[var(--bg-elevated)] px-4 py-3 outline-none focus:border-[var(--accent)]"
-        style={{ minHeight: 48 }}
-      />
-
-      <Btn variant="secondary" className="w-full" onClick={() => downloadNotebook()}>
-        Exportar caderno (.txt)
-      </Btn>
-      <Btn variant="ghost" className="w-full" onClick={() => setResetOpen(true)}>
-        Recomeçar progresso…
-      </Btn>
+      <div className="space-y-2">
+        <input
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+          placeholder="Buscar…"
+          className="w-full rounded-xl border-2 border-[var(--border)] bg-[var(--bg-elevated)] px-4 py-3 outline-none focus:border-[var(--accent)]"
+          style={{ minHeight: 48 }}
+        />
+        <Btn variant="secondary" className="w-full" onClick={() => downloadNotebook()}>
+          Exportar caderno (.txt)
+        </Btn>
+        <Btn variant="ghost" className="w-full" onClick={() => setResetOpen(true)}>
+          Recomeçar progresso…
+        </Btn>
+      </div>
       {msg && <p className="text-sm text-[var(--success)]">{msg}</p>}
 
       <Sheet open={resetOpen} onClose={() => setResetOpen(false)}>
@@ -140,7 +141,9 @@ export function Caderno() {
           Marcações ({filteredHighlights.length})
         </h2>
         {filteredHighlights.length === 0 && (
-          <p className="text-[var(--ink-muted)]">Nenhuma marcação.</p>
+          <p className="empty-compact card text-sm text-[var(--ink-muted)]">
+            Nenhuma marcação ainda.
+          </p>
         )}
         {filteredHighlights.map((h) => (
           <article key={h.id} className="card space-y-2">
@@ -172,7 +175,9 @@ export function Caderno() {
           Respostas ({filteredAnswers.length})
         </h2>
         {filteredAnswers.length === 0 && (
-          <p className="text-[var(--ink-muted)]">Nenhuma resposta.</p>
+          <p className="empty-compact card text-sm text-[var(--ink-muted)]">
+            Nenhuma resposta ainda.
+          </p>
         )}
         {filteredAnswers.map((a) => (
           <article key={a.id} className="card space-y-2">

@@ -32,24 +32,24 @@ export function PontoZero() {
   const otherSchools = SCHOOLS.filter((s) => s.side === 'other')
 
   return (
-    <div className="space-y-4 pb-28">
-      <header className="space-y-2">
-        <p className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--ink-muted)]">
+    <div className="space-y-2.5 pb-4">
+      <header className="space-y-1">
+        <p className="text-[0.65rem] font-bold uppercase tracking-[0.12em] text-[var(--ink-muted)]">
           Ponto zero · {i + 1}/{SCREENS}
         </p>
         <ProgressBar value={(i + 1) / SCREENS} />
       </header>
 
       {i === 0 && (
-        <section className="space-y-3">
+        <section className="space-y-2">
           <h1 className="screen-title">Bem-vindo</h1>
           <p>
             Aqui você lê autores clássicos em trechos curtos — cerca de 30
             minutos por dia, um nó por vez, na ordem da trilha.
           </p>
-          <div className="card space-y-2 text-sm">
+          <div className="card space-y-1.5 text-sm">
             <p className="font-bold">O dia:</p>
-            <ol className="list-decimal space-y-1 pl-5">
+            <ol className="list-decimal space-y-0.5 pl-5">
               <li>Pergunta antes</li>
               <li>Ouvir</li>
               <li>Ler</li>
@@ -61,18 +61,18 @@ export function PontoZero() {
       )}
 
       {i === 1 && (
-        <section className="space-y-3">
+        <section className="space-y-2">
           <h1 className="screen-title">O que é filosofia</h1>
           <p>
             Fazer perguntas sobre como viver — e responder com argumento, não
             com opinião solta.
           </p>
-          <div className="card space-y-2">
+          <div className="card space-y-1.5">
             <p className="font-bold">Vídeo de opinião</p>
             <p className="text-sm text-[var(--ink-muted)]">
               Alguém diz o que pensa. Pode ajudar, mas não é o texto.
             </p>
-            <p className="font-bold pt-2">Ler o autor</p>
+            <p className="font-bold pt-1">Ler o autor</p>
             <p className="text-sm text-[var(--ink-muted)]">
               Você encontra as razões no próprio argumento — e anota as suas.
             </p>
@@ -81,38 +81,35 @@ export function PontoZero() {
       )}
 
       {i === 2 && (
-        <section className="space-y-3">
-          <h1 className="screen-title">Por que Epicteto</h1>
+        <section className="space-y-2">
+          <h1 className="screen-title">Por que Sócrates</h1>
           <p>
-            Curto, prático, sobre o que depende de você. Bom primeiro passo se
-            você nunca estudou filosofia.
+            A Apologia é um julgamento. Lê como história — e é onde a cadeia
+            começa a discordar em voz alta: Sócrates contra os sofistas e
+            contra a cidade que o condenou.
           </p>
-          <div className="card space-y-2 text-sm">
+          <div className="card space-y-1.5 text-sm">
             <p>
-              <strong>Quem foi:</strong> escravo liberto, professor em Nicópolis.
-              Ensinava a distinguir o que controlamos do que não.
-            </p>
-            <p>
-              <strong>O Manual:</strong> máximas densas. Espere frases curtas,
-              não romance. Cada trecho pede prática, não só concordância.
+              <strong>Mapa e Trilha</strong> seguem a mesma ordem, por ano:
+              cada escola responde à anterior. Começamos pelo começo.
             </p>
           </div>
         </section>
       )}
 
       {i === 3 && (
-        <section className="space-y-3">
+        <section className="space-y-2">
           <h1 className="screen-title">Mapa das trilhas</h1>
-          <div className="card space-y-2">
-            <p className="font-bold">Trilha 1 — Estoicos</p>
-            <p className="text-sm text-[var(--ink-muted)]">
-              Epicteto → Marco Aurélio → Sêneca → Cícero
-            </p>
-          </div>
-          <div className="card space-y-2">
-            <p className="font-bold">Trilha 2 — Gregos</p>
+          <div className="card space-y-1.5">
+            <p className="font-bold">Trilha 1 — Gregos</p>
             <p className="text-sm text-[var(--ink-muted)]">
               Platão → Aristóteles → Epicuro → Lucrécio
+            </p>
+          </div>
+          <div className="card space-y-1.5">
+            <p className="font-bold">Trilha 2 — Roma e estoicos</p>
+            <p className="text-sm text-[var(--ink-muted)]">
+              Cícero → Sêneca → Epicteto → Marco Aurélio
             </p>
           </div>
           <p className="text-sm text-[var(--ink-muted)]">
@@ -122,12 +119,12 @@ export function PontoZero() {
       )}
 
       {i === 4 && (
-        <section className="space-y-3">
+        <section className="space-y-2">
           <h1 className="screen-title">Mapa das escolas</h1>
           <p className="text-sm text-[var(--ink-muted)]">
             Ordem do panorama. Toque abre o cartão na hora.
           </p>
-          <div className="space-y-2">
+          <div className="space-y-1.5">
             {mainSchools.map((s) => (
               <button
                 key={s.id}
@@ -147,10 +144,10 @@ export function PontoZero() {
               </button>
             ))}
           </div>
-          <p className="pt-2 text-xs font-bold uppercase tracking-[0.12em] text-[var(--ink-muted)]">
+          <p className="pt-1 text-xs font-bold uppercase tracking-[0.12em] text-[var(--ink-muted)]">
             Outro lado do mapa
           </p>
-          <div className="space-y-2">
+          <div className="space-y-1.5">
             {otherSchools.map((s) => (
               <button
                 key={s.id}
@@ -188,15 +185,14 @@ export function PontoZero() {
         )}
       </Sheet>
 
-      {/* Continuar logo após o conteúdo — sem vazio enorme */}
-      <div className="space-y-2 pt-1">
+      <div className="space-y-1.5 pt-0.5">
         {i < SCREENS - 1 ? (
           <Btn variant="primary" onClick={next}>
             Continuar
           </Btn>
         ) : (
           <Btn variant="primary" onClick={finish}>
-            Começar pelo Epicteto
+            Começar pela Apologia
           </Btn>
         )}
         {i > 0 && (

@@ -1,4 +1,4 @@
-/** Cartão «Onde estou» — trilhas 1 e 2. Texto próprio. */
+/** Cartão «Onde estou» — ordem pela cadeia (Gregos → Roma/estoicos). */
 
 export type WorkContext = {
   workId: string
@@ -12,57 +12,13 @@ export type WorkContext = {
 
 export const WORK_CONTEXTS: WorkContext[] = [
   {
-    workId: 'epicteto-enchiridion',
-    schoolId: 'estoicismo',
-    schoolName: 'Estoicismo',
-    guideQuestion: 'O que depende de mim — e como viver o resto?',
-    cameAfter: 'Cinismo e epicurismo (serenidade sem luxo nem medo)',
-    disagreedWith: 'Medo do acaso e viver à mercê do externo',
-    nextWork: 'Meditações — Marco Aurélio',
-  },
-  {
-    workId: 'marco-aurelio-meditacoes',
-    schoolId: 'estoicismo',
-    schoolName: 'Estoicismo',
-    guideQuestion: 'Como governar a si mesmo sem perder a humanidade?',
-    cameAfter: 'Manual de Epicteto (prática do que depende de ti)',
-    disagreedWith: 'Vaidade do poder e queixas inúteis',
-    nextWork: 'Cartas a Lucílio — Sêneca',
-  },
-  {
-    workId: 'seneca-cartas',
-    schoolId: 'estoicismo',
-    schoolName: 'Estoicismo',
-    guideQuestion: 'Como usar o tempo sem desperdiçar a vida?',
-    cameAfter: 'Prática estoica romana (Epicteto / Marco)',
-    disagreedWith: 'Dispersão e adiar a vida',
-    nextWork: 'Sobre a Brevidade da Vida — Sêneca',
-  },
-  {
-    workId: 'seneca-brevidade',
-    schoolId: 'estoicismo',
-    schoolName: 'Estoicismo',
-    guideQuestion: 'A vida é curta — ou nós a tornamos curta?',
-    cameAfter: 'Cartas sobre o tempo e o hábito',
-    disagreedWith: 'Ocupação vazia disfarçada de importância',
-    nextWork: 'Amizade e Velhice — Cícero',
-  },
-  {
-    workId: 'cicero-amizade-velhice',
-    schoolId: 'estoicismo',
-    schoolName: 'Roma e tradição estoica/platônica',
-    guideQuestion: 'O que une a amizade — e como envelhecer com dignidade?',
-    cameAfter: 'Ética romana prática dos estoicos',
-    disagreedWith: 'Amizade por interesse e desprezo à velhice',
-    nextWork: 'Apologia — Platão (trilha 2)',
-  },
-  {
     workId: 'platao-apologia',
     schoolId: 'platonismo',
     schoolName: 'Platonismo',
     guideQuestion: 'Vale a pena viver sem examinar a vida?',
-    cameAfter: 'Sofistas e opinião da cidade',
-    disagreedWith: 'Retórica que vence sem cuidar da alma',
+    cameAfter: 'Sofistas e a opinião da cidade ateniense',
+    disagreedWith:
+      'Retórica que vence sem cuidar da alma — Sócrates questionando definições',
     nextWork: 'Críton — Platão',
   },
   {
@@ -70,7 +26,7 @@ export const WORK_CONTEXTS: WorkContext[] = [
     schoolId: 'platonismo',
     schoolName: 'Platonismo',
     guideQuestion: 'Devo obedecer às leis mesmo quando me prejudicam?',
-    cameAfter: 'Defesa de Sócrates na Apologia',
+    cameAfter: 'A defesa de Sócrates na Apologia',
     disagreedWith: 'Fuga por opinião da maioria',
     nextWork: 'Fédon — Platão',
   },
@@ -96,7 +52,8 @@ export const WORK_CONTEXTS: WorkContext[] = [
     workId: 'aristoteles-etica',
     schoolId: 'aristotelismo',
     schoolName: 'Aristotelismo',
-    guideQuestion: 'Em que consiste a felicidade — e como o hábito forma o caráter?',
+    guideQuestion:
+      'Em que consiste a felicidade — e como o hábito forma o caráter?',
     cameAfter: 'Platão e a Academia',
     disagreedWith: 'Formas separadas sem ética do hábito no mundo',
     nextWork: 'Carta a Meneceu — Epicuro',
@@ -117,6 +74,52 @@ export const WORK_CONTEXTS: WorkContext[] = [
     guideQuestion: 'Átomos e vazio — o medo da morte é racional?',
     cameAfter: 'Carta a Meneceu (prática epicurista)',
     disagreedWith: 'Superstição e terror do além',
+    nextWork: 'Amizade e Velhice — Cícero (trilha 2)',
+  },
+  {
+    workId: 'cicero-amizade-velhice',
+    schoolId: 'estoicismo',
+    schoolName: 'Roma e tradição estoica/platônica',
+    guideQuestion: 'O que une a amizade — e como envelhecer com dignidade?',
+    cameAfter: 'Lucrécio e a ponte helenística para Roma',
+    disagreedWith: 'Amizade por interesse e desprezo à velhice',
+    nextWork: 'Cartas a Lucílio — Sêneca',
+  },
+  {
+    workId: 'seneca-cartas',
+    schoolId: 'estoicismo',
+    schoolName: 'Estoicismo',
+    guideQuestion: 'Como usar o tempo sem desperdiçar a vida?',
+    cameAfter: 'Ética romana prática (Cícero) e a resposta ao acaso',
+    disagreedWith: 'Dispersão e adiar a vida',
+    nextWork: 'Sobre a Brevidade da Vida — Sêneca',
+  },
+  {
+    workId: 'seneca-brevidade',
+    schoolId: 'estoicismo',
+    schoolName: 'Estoicismo',
+    guideQuestion: 'A vida é curta — ou nós a tornamos curta?',
+    cameAfter: 'Cartas sobre o tempo e o hábito',
+    disagreedWith: 'Ocupação vazia disfarçada de importância',
+    nextWork: 'Manual — Epicteto',
+  },
+  {
+    workId: 'epicteto-enchiridion',
+    schoolId: 'estoicismo',
+    schoolName: 'Estoicismo',
+    guideQuestion: 'O que depende de mim — e como viver o resto?',
+    cameAfter:
+      'Epicurismo e cinismo: serenidade sem luxo; resposta ao medo e ao acaso',
+    disagreedWith: 'Medo do acaso e viver à mercê do externo',
+    nextWork: 'Meditações — Marco Aurélio',
+  },
+  {
+    workId: 'marco-aurelio-meditacoes',
+    schoolId: 'estoicismo',
+    schoolName: 'Estoicismo',
+    guideQuestion: 'Como governar a si mesmo sem perder a humanidade?',
+    cameAfter: 'Manual de Epicteto (prática do que depende de ti)',
+    disagreedWith: 'Vaidade do poder e queixas inúteis',
     nextWork: 'Fim da trilha 2 — mapa das escolas',
   },
 ]

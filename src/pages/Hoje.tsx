@@ -157,7 +157,8 @@ export function Hoje() {
         shortLabel: shortPassageLabel(author.name, p.title),
         workTitle: work.title,
         authorName: author.name,
-        schoolHint: work.trail === 1 ? 'Estoicismo' : 'Trilha grega',
+        schoolHint:
+          work.trail === 1 ? 'Gregos' : 'Roma e estoicos',
         workId: work.id,
         trail: work.trail,
         passageId: p.id,
@@ -343,19 +344,19 @@ export function Hoje() {
   void svgPath
 
   return (
-    <div className="space-y-3 pb-4">
-      <header className="space-y-2">
-        <p className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--ink-muted)]">
+    <div className="space-y-2 pb-4">
+      <header className="space-y-1">
+        <p className="text-[0.65rem] font-bold uppercase tracking-[0.12em] text-[var(--ink-muted)]">
           Trilha {currentWork?.trail ?? 1} ·{' '}
-          {currentWork?.trail === 2 ? 'Gregos' : 'Estoicos'}
+          {currentWork?.trail === 2 ? 'Roma e estoicos' : 'Gregos'}
         </p>
-        <h1 className="screen-title" style={{ fontSize: '1.45rem' }}>
+        <h1 className="screen-title" style={{ fontSize: '1.55rem' }}>
           {currentAuthor?.name} — {currentWork?.title}
         </h1>
         <ProgressBar value={trailRatio} />
-        <p className="text-sm text-[var(--ink-muted)]">
-          Trilha atual: {doneInTrail}/{trailPassages.length} trechos · Total
-          geral: {doneTotal}/{ALL_PASSAGES.length}
+        <p className="text-xs text-[var(--ink-muted)]">
+          Trilha atual: {doneInTrail}/{trailPassages.length} · Total geral:{' '}
+          {doneTotal}/{ALL_PASSAGES.length}
         </p>
       </header>
 

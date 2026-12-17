@@ -25,11 +25,11 @@
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --safe-top: env(safe-area-inset-top, 0px);
   --reader-font-size: 1.25rem;
-  --nav-bar-height: 3.75rem;
-  --top-bar-height: 3.35rem;
-  --content-pad-top: calc(var(--safe-top) + 0.5rem);
+  --nav-bar-height: 3.4rem;
+  --top-bar-height: 2.65rem;
+  --content-pad-top: calc(var(--safe-top) + 0.35rem);
   --content-pad-bottom: calc(
-    var(--nav-bar-height) + var(--safe-bottom) + 5.5rem
+    var(--nav-bar-height) + var(--safe-bottom) + 5rem
   );
   --btn-shadow: 0 4px 0 var(--border-strong);
   --btn-shadow-accent: 0 4px 0 var(--accent-deep);
@@ -103,7 +103,7 @@ a {
 
 .app-main {
   flex: 1;
-  padding: var(--content-pad-top) 1.1rem var(--content-pad-bottom);
+  padding: var(--content-pad-top) 0.95rem var(--content-pad-bottom);
 }
 
 .app-topbar {
@@ -113,9 +113,9 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
+  gap: 0.35rem;
   min-height: var(--top-bar-height);
-  padding: calc(var(--safe-top) + 0.35rem) 1.1rem 0.35rem;
+  padding: calc(var(--safe-top) + 0.2rem) 0.95rem 0.25rem;
   background: var(--bg);
   border-bottom: 1px solid var(--border);
 }
@@ -125,29 +125,29 @@ a {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.05rem;
-  min-height: 2.4rem;
-  min-width: 4.2rem;
-  padding: 0.2rem 0.45rem;
-  border-radius: 0.85rem;
+  gap: 0;
+  min-height: 2.15rem;
+  min-width: 3.6rem;
+  padding: 0.12rem 0.35rem;
+  border-radius: 0.7rem;
   background: var(--bg-elevated);
   border: 1.5px solid var(--border);
-  border-bottom-width: 3px;
-  font-size: 0.9rem;
+  border-bottom-width: 2.5px;
+  font-size: 0.8rem;
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1.05;
 }
 
 .app-topbar-stat-row {
   display: inline-flex;
   align-items: center;
-  gap: 0.25rem;
+  gap: 0.2rem;
 }
 
 .app-topbar-stat-label {
-  font-size: 0.58rem;
+  font-size: 0.52rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
   color: var(--ink-muted);
 }
@@ -295,15 +295,15 @@ a {
 .card {
   background: var(--bg-elevated);
   border: 1.5px solid var(--border);
-  border-radius: 1.15rem;
-  padding: 1rem 1.1rem;
+  border-radius: 1rem;
+  padding: 0.85rem 0.95rem;
 }
 
 .card-paper {
   background: #fffdf8;
   border: 1.5px solid var(--border);
-  border-radius: 1.15rem;
-  padding: 1.15rem 1.2rem;
+  border-radius: 1rem;
+  padding: 0.95rem 1rem;
 }
 
 [data-theme='dark'] .card-paper {
@@ -312,7 +312,7 @@ a {
 
 .path {
   position: relative;
-  padding: 0.25rem 0 0.5rem;
+  padding: 0.15rem 0 0.35rem;
 }
 
 .path-svg {
@@ -328,15 +328,15 @@ a {
 .path-section {
   position: relative;
   z-index: 1;
-  margin: 0.45rem 0 0.15rem;
-  padding: 0.45rem 0.7rem;
-  border-radius: 0.85rem;
+  margin: 0.3rem 0 0.08rem;
+  padding: 0.32rem 0.55rem;
+  border-radius: 0.7rem;
   border: 1.5px solid var(--border);
   background: var(--trail1);
 }
 
 .path-section + .path-node-row {
-  margin-top: 1.15rem;
+  margin-top: 0.75rem;
 }
 
 .path-section.trail-2 {
@@ -345,15 +345,15 @@ a {
 
 .path-section-title {
   font-family: var(--font-display);
-  font-size: 0.95rem;
+  font-size: 0.86rem;
   font-weight: 700;
   margin: 0;
-  line-height: 1.2;
+  line-height: 1.12;
 }
 
 .path-section-meta {
-  margin: 0.15rem 0 0;
-  font-size: 0.72rem;
+  margin: 0.08rem 0 0;
+  font-size: 0.66rem;
   font-weight: 600;
   color: var(--ink-muted);
 }
@@ -363,9 +363,9 @@ a {
   z-index: 1;
   display: flex;
   align-items: center;
-  gap: 0.65rem;
-  min-height: 72px;
-  margin-bottom: 0.35rem;
+  gap: 0.5rem;
+  min-height: 54px;
+  margin-bottom: 0.12rem;
 }
 
 .path-node-row.side-left {
@@ -383,8 +383,8 @@ a {
 .path-node {
   position: relative;
   flex: 0 0 auto;
-  width: 56px;
-  height: 56px;
+  width: 48px;
+  height: 48px;
   border-radius: 999px;
   border: 2.5px solid var(--border-strong);
   border-bottom-width: 4px;
@@ -397,8 +397,8 @@ a {
 }
 
 .path-node svg {
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
 }
 
 .path-node-done {
@@ -409,14 +409,14 @@ a {
 }
 
 .path-node-current {
-  width: 68px;
-  height: 68px;
+  width: 56px;
+  height: 56px;
   background: var(--accent);
   border-color: var(--accent-deep);
   color: var(--accent-ink);
   box-shadow:
-    0 0 0 4px color-mix(in srgb, var(--accent) 35%, transparent),
-    0 4px 0 var(--accent-deep);
+    0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent),
+    0 3px 0 var(--accent-deep);
   animation: pulse-soft 2.2s ease-in-out infinite;
 }
 
@@ -446,35 +446,40 @@ a {
 
 .path-node-label strong {
   display: block;
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   font-weight: 800;
-  line-height: 1.2;
+  line-height: 1.15;
 }
 
 .path-node-label span {
   display: block;
-  font-size: 0.7rem;
+  font-size: 0.65rem;
   color: var(--ink-muted);
-  line-height: 1.25;
-  margin-top: 0.1rem;
+  line-height: 1.2;
+  margin-top: 0.05rem;
 }
 
 .path-balloon {
   position: absolute;
   left: 50%;
-  bottom: calc(100% + 0.35rem);
+  top: calc(100% + 0.28rem);
+  bottom: auto;
   transform: translateX(-50%);
   white-space: nowrap;
   background: var(--accent);
   color: var(--accent-ink);
   font-weight: 800;
-  font-size: 0.68rem;
+  font-size: 0.62rem;
   letter-spacing: 0.04em;
-  padding: 0.28rem 0.55rem;
-  border-radius: 0.65rem;
+  padding: 0.22rem 0.45rem;
+  border-radius: 0.55rem;
   border: 2px solid var(--accent-deep);
   border-bottom-width: 3px;
   z-index: 2;
+}
+
+.path-node-row:has(.path-node-current) {
+  margin-bottom: 1.35rem;
 }
 
 @keyframes pulse-soft {
@@ -570,10 +575,25 @@ a {
   font-size: 0.85rem;
 }
 
+.mapa-school-card {
+  min-height: 48px;
+  padding: 0.45rem 0.75rem;
+  gap: 0.5rem;
+}
+
+.mapa-school-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.55rem;
+  min-width: 0;
+  text-align: left;
+}
+
 .mapa-era {
-  margin: 0.85rem 0 0.4rem;
-  padding: 0.35rem 0.65rem;
-  border-radius: 0.65rem;
+  margin: 0.55rem 0 0.3rem;
+  padding: 0.28rem 0.55rem;
+  border-radius: 0.55rem;
   background: var(--bg-muted);
   border: 1px solid var(--border);
   font-size: 0.68rem;
@@ -643,14 +663,25 @@ a {
 
 .screen-title {
   font-family: var(--font-display);
-  font-size: 1.75rem;
-  line-height: 1.15;
+  font-size: 1.85rem;
+  line-height: 1.12;
   margin: 0;
+}
+
+@media (max-width: 430px) {
+  .screen-title {
+    font-size: 1.75rem; /* ~28px */
+  }
 }
 
 .back-row {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  margin-bottom: 0.85rem;
+  gap: 0.45rem;
+  margin-bottom: 0.55rem;
+}
+
+.empty-compact {
+  padding: 0.65rem 0.85rem;
+  margin-top: 0.35rem;
 }

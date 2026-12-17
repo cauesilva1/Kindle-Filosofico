@@ -14,10 +14,10 @@ export function Trilha() {
   const currentIndex = getPassageIndex(progress.currentPassageId)
 
   return (
-    <div className="space-y-5 pb-4">
-      <header className="space-y-2">
+    <div className="space-y-3 pb-4">
+      <header className="space-y-1">
         <h1 className="screen-title">Trilha</h1>
-        <p className="text-sm text-[var(--ink-muted)]">
+        <p className="text-xs text-[var(--ink-muted)]">
           {ALL_PASSAGES.length} trechos · nó{' '}
           {Math.max(1, currentIndex + 1)}/{ALL_PASSAGES.length}
         </p>
@@ -32,13 +32,14 @@ export function Trilha() {
         </Link>
       </div>
 
-      <div className="space-y-6">
+      <div className="space-y-4">
         {[1, 2].map((trail) => {
           const works = WORKS.filter((w) => w.trail === trail)
           return (
-            <section key={trail} className="space-y-3">
-              <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--ink-muted)]">
-                Trilha {trail} · {trail === 1 ? 'Estoicos' : 'Gregos'}
+            <section key={trail} className="space-y-2">
+              <h2 className="text-[0.65rem] font-bold uppercase tracking-[0.12em] text-[var(--ink-muted)]">
+                Trilha {trail} ·{' '}
+                {trail === 1 ? 'Gregos' : 'Roma e estoicos'}
               </h2>
               {works.map((work) => {
                 const author = getAuthor(work.authorId)
@@ -47,20 +48,20 @@ export function Trilha() {
                 ).length
                 const ratio = done / work.passages.length
                 return (
-                  <article key={work.id} className="card space-y-3">
+                  <article key={work.id} className="card space-y-2">
                     <div className="flex items-start justify-between gap-2">
                       <div>
                         <h3
-                          className="text-lg leading-snug"
+                          className="text-base leading-snug"
                           style={{ fontFamily: 'var(--font-display)' }}
                         >
                           {work.title}
                         </h3>
-                        <p className="text-sm text-[var(--ink-muted)]">
+                        <p className="text-xs text-[var(--ink-muted)]">
                           {author.name}
                         </p>
                       </div>
-                      <span className="text-xl text-[var(--ink-muted)]" aria-hidden>
+                      <span className="text-lg text-[var(--ink-muted)]" aria-hidden>
                         →
                       </span>
                     </div>
@@ -68,7 +69,7 @@ export function Trilha() {
                     <p className="text-xs text-[var(--ink-muted)]">
                       {done}/{work.passages.length} trechos
                     </p>
-                    <ul className="space-y-2">
+                    <ul className="space-y-1.5">
                       {work.passages.map((p) => {
                         const isDone = progress.completedPassageIds.includes(p.id)
                         const isCurrent = p.id === progress.currentPassageId
