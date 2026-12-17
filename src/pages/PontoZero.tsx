@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { SCHOOLS, statusLabel } from '../content/schools'
+import { Sheet } from '../components/Sheet'
 import { Btn, ProgressBar } from '../components/ui'
 import { setOnboardingDone } from '../lib/storage'
 
@@ -20,7 +21,10 @@ export function PontoZero() {
 
   function next() {
     if (i >= SCREENS - 1) finish()
-    else setI((n) => n + 1)
+    else {
+      setI((n) => n + 1)
+      window.scrollTo({ top: 0, behavior: 'auto' })
+    }
   }
 
   const school = SCHOOLS.find((s) => s.id === schoolId)
@@ -28,7 +32,7 @@ export function PontoZero() {
   const otherSchools = SCHOOLS.filter((s) => s.side === 'other')
 
   return (
-    <div className="space-y-5 pb-28">
+    <div className="space-y-4 pb-28">
       <header className="space-y-2">
         <p className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--ink-muted)]">
           Ponto zero · {i + 1}/{SCREENS}
@@ -121,7 +125,7 @@ export function PontoZero() {
         <section className="space-y-3">
           <h1 className="screen-title">Mapa das escolas</h1>
           <p className="text-sm text-[var(--ink-muted)]">
-            Ordem de referência do panorama. Toque para ver a pergunta-guia.
+            Ordem do panorama. Toque abre o cartão na hora.
           </p>
           <div className="space-y-2">
             {mainSchools.map((s) => (
@@ -131,7 +135,12 @@ export function PontoZero() {
                 className="btn btn-secondary w-full justify-between text-left"
                 onClick={() => setSchoolId(s.id)}
               >
-                <span>{s.name}</span>
+                <span>
+                  {s.name}
+                  <span className="mt-0.5 block text-xs font-semibold text-[var(--ink-muted)]">
+                    {s.yearLabel}
+                  </span>
+                </span>
                 <span className="text-xs font-semibold text-[var(--ink-muted)]">
                   {statusLabel(s.status)}
                 </span>
@@ -149,31 +158,38 @@ export function PontoZero() {
                 className="btn btn-secondary w-full justify-between text-left"
                 onClick={() => setSchoolId(s.id)}
               >
-                <span>{s.name}</span>
+                <span>
+                  {s.name}
+                  <span className="mt-0.5 block text-xs font-semibold text-[var(--ink-muted)]">
+                    {s.yearLabel}
+                  </span>
+                </span>
                 <span className="text-xs font-semibold text-[var(--ink-muted)]">
                   {statusLabel(s.status)}
                 </span>
               </button>
             ))}
           </div>
-          {school && (
-            <div className="card space-y-2">
-              <p className="font-bold">{school.name}</p>
-              <p>{school.guideQuestion}</p>
-              <p className="text-sm text-[var(--ink-muted)]">{school.names}</p>
-              <p className="text-sm">
-                <strong>Reagiu a:</strong> {school.reactedAgainst}
-              </p>
-              <p className="text-sm font-semibold">{statusLabel(school.status)}</p>
-              <Btn variant="ghost" className="w-full" onClick={() => setSchoolId(null)}>
-                Fechar
-              </Btn>
-            </div>
-          )}
         </section>
       )}
 
-      <div className="btn-fixed-wrap btn-fixed-alone">
+      <Sheet open={!!school} onClose={() => setSchoolId(null)}>
+        {school && (
+          <div className="space-y-2">
+            <p className="font-bold">{school.name}</p>
+            <p className="text-sm text-[var(--ink-muted)]">{school.yearLabel}</p>
+            <p>{school.guideQuestion}</p>
+            <p className="text-sm text-[var(--ink-muted)]">{school.names}</p>
+            <p className="text-sm">
+              <strong>Reagiu a:</strong> {school.reactedAgainst}
+            </p>
+            <p className="text-sm font-semibold">{statusLabel(school.status)}</p>
+          </div>
+        )}
+      </Sheet>
+
+      {/* Continuar logo após o conteúdo — sem vazio enorme */}
+      <div className="space-y-2 pt-1">
         {i < SCREENS - 1 ? (
           <Btn variant="primary" onClick={next}>
             Continuar
@@ -183,15 +199,22 @@ export function PontoZero() {
             Começar pelo Epicteto
           </Btn>
         )}
-        {rever && i > 0 && (
-          <Btn variant="ghost" className="mt-2 w-full" onClick={() => setI((n) => n - 1)}>
+        {i > 0 && (
+          <Btn
+            variant="ghost"
+            className="w-full"
+            onClick={() => {
+              setI((n) => n - 1)
+              window.scrollTo({ top: 0, behavior: 'auto' })
+            }}
+          >
             ← Voltar
           </Btn>
         )}
-        {!rever && i > 0 && (
-          <Btn variant="ghost" className="mt-2 w-full" onClick={() => setI((n) => n - 1)}>
-            ← Voltar
-          </Btn>
+        {rever && (
+          <p className="text-center text-xs text-[var(--ink-muted)]">
+            Revisão do ponto zero
+          </p>
         )}
       </div>
     </div>

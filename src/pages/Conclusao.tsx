@@ -1,10 +1,11 @@
-import { Link, useParams } from 'react-router-dom'
+import { Link, useLocation, useParams } from 'react-router-dom'
 import {
   ALL_PASSAGES,
   getAuthor,
   getPassage,
   getWork,
   nextPassage,
+  WORKS,
 } from '../content/trail'
 import { BackHeader, BtnLink, ProgressBar } from '../components/ui'
 import { getTrailProgress, getStudyDayCount } from '../lib/storage'
@@ -12,6 +13,11 @@ import { computeStreak } from '../lib/streak'
 
 export function Conclusao() {
   const { passageId = '' } = useParams()
+  const location = useLocation()
+  const from =
+    (location.state as { from?: string } | null)?.from === '/trilha'
+      ? '/trilha'
+      : '/'
   const passage = getPassage(passageId)
   const work = passage ? getWork(passage.workId) : undefined
   const author = work ? getAuthor(work.authorId) : undefined
@@ -20,6 +26,11 @@ export function Conclusao() {
   const streak = computeStreak()
   const pages = progress.completedPassageIds.length
   const days = getStudyDayCount()
+  const trailWorks = WORKS.filter((w) => w.trail === (work?.trail ?? 1))
+  const trailPassages = trailWorks.flatMap((w) => w.passages)
+  const doneInTrail = trailPassages.filter((p) =>
+    progress.completedPassageIds.includes(p.id),
+  ).length
 
   if (!passage || !work || !author) {
     return (
@@ -31,8 +42,8 @@ export function Conclusao() {
   }
 
   return (
-    <div className="space-y-5 pb-28">
-      <BackHeader title="Conclusão" to="/" />
+    <div className="space-y-5 lesson-pad">
+      <BackHeader title="Conclusão" to={from} />
       <header className="space-y-2 text-center">
         <p className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--ink-muted)]">
           Trecho concluído
@@ -44,15 +55,22 @@ export function Conclusao() {
       </header>
 
       <div className="card space-y-3 text-center">
-        <p className="text-sm text-[var(--ink-muted)]">Páginas / trechos feitos</p>
-        <p className="text-3xl font-bold" style={{ fontFamily: 'var(--font-display)' }}>
+        <p className="text-sm text-[var(--ink-muted)]">Trechos feitos</p>
+        <p
+          className="text-3xl font-bold"
+          style={{ fontFamily: 'var(--font-display)' }}
+        >
           {pages}
         </p>
         <ProgressBar value={pages / ALL_PASSAGES.length} />
+        <p className="text-sm text-[var(--ink-muted)]">
+          Trilha atual: {doneInTrail}/{trailPassages.length} · Total geral:{' '}
+          {pages}/{ALL_PASSAGES.length}
+        </p>
         <div className="flex justify-center gap-6 pt-2">
           <div>
             <p className="text-2xl font-bold">{streak.current || days}</p>
-            <p className="text-xs text-[var(--ink-muted)]">dias seguidos</p>
+            <p className="text-xs text-[var(--ink-muted)]">sequência</p>
           </div>
           <div>
             <p className="text-2xl font-bold">{days}</p>
@@ -67,7 +85,10 @@ export function Conclusao() {
 
       {next ? (
         <div className="btn-fixed-wrap btn-fixed-alone">
-          <BtnLink to={`/leitura/${next.id}`} variant="primary">
+          <BtnLink
+            to={`/leitura/${next.id}`}
+            variant="primary"
+          >
             Próximo nó
           </BtnLink>
         </div>

@@ -71,13 +71,10 @@ export function Trilha() {
                         {done}/{work.passages.length} trechos
                       </p>
                       <ul className="space-y-2">
-                        {work.passages.map((p, idx) => {
-                          const pIndex = getPassageIndex(p.id)
-                          const isDone = progress.completedPassageIds.includes(p.id)
-                          const isCurrent = p.id === progress.currentPassageId
-                          const isNext = pIndex === currentIndex + 1
-                          const locked =
-                            !isDone && !isCurrent && pIndex > currentIndex + 1
+                      {work.passages.map((p) => {
+                        const isDone = progress.completedPassageIds.includes(p.id)
+                        const isCurrent = p.id === progress.currentPassageId
+                        const locked = !isDone && !isCurrent
                           return (
                             <li key={p.id}>
                               {locked ? (
@@ -87,15 +84,15 @@ export function Trilha() {
                               ) : (
                                 <Link
                                   to={`/leitura/${p.id}`}
+                                  state={{ from: '/trilha' }}
                                   onClick={() => setCurrentPassage(p.id)}
                                   className={`btn w-full justify-start text-left ${
                                     isCurrent ? 'btn-primary' : 'btn-secondary'
                                   }`}
                                 >
-                                  {isDone ? '✓ ' : isCurrent ? '▶ ' : isNext ? '○ ' : ''}
+                                  {isDone ? '✓ ' : '▶ '}
                                   {isCurrent ? 'Continuar aqui — ' : ''}
                                   {p.title}
-                                  {idx === 0 && !isCurrent && !isDone ? '' : ''}
                                 </Link>
                               )}
                             </li>

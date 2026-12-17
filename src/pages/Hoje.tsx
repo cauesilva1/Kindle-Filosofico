@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import {
   ALL_PASSAGES,
@@ -8,6 +8,16 @@ import {
   getWork,
   WORKS,
 } from '../content/trail'
+import { Sheet } from '../components/Sheet'
+import {
+  IconBook,
+  IconCheck,
+  IconFlame,
+  IconLock,
+  IconPlay,
+  IconQuestion,
+  IconReview,
+} from '../components/PathIcons'
 import { Btn, ProgressBar } from '../components/ui'
 import {
   getDueReviewCards,
@@ -36,28 +46,67 @@ function getReminderHours(): ReminderHours {
   })
 }
 
-type NodeKind = 'done' | 'current' | 'next' | 'locked' | 'review'
+type NodeKind = 'done' | 'current' | 'locked' | 'review'
 
 type PathNode = {
   id: string
   kind: NodeKind
   title: string
+  shortLabel: string
   workTitle: string
   authorName: string
   schoolHint: string
+  workId: string
+  trail: 1 | 2
   passageId?: string
+  icon: 'book' | 'flame' | 'question' | 'review'
 }
+
+function shortPassageLabel(authorName: string, title: string): string {
+  const compact = title
+    .replace(/^Capítulos?\s+/i, '')
+    .replace(/^Livro\s+/i, 'L.')
+    .replace(/^Carta\s+/i, 'C.')
+    .replace(/^Sobre a\s+/i, '')
+    .replace(/\s*—.*$/, '')
+    .trim()
+  const first = authorName.split(' ')[0] ?? authorName
+  return `${first} ${compact}`.slice(0, 28)
+}
+
+function NodeGlyph({
+  kind,
+  icon,
+}: {
+  kind: NodeKind
+  icon: PathNode['icon']
+}) {
+  if (kind === 'done') return <IconCheck />
+  if (kind === 'locked') return <IconLock />
+  if (kind === 'review') return <IconReview />
+  if (icon === 'flame') return <IconFlame />
+  if (icon === 'question') return <IconQuestion />
+  if (kind === 'current') return <IconPlay />
+  return <IconBook />
+}
+
+type PathItem =
+  | { type: 'section'; key: string; workId: string; trail: 1 | 2; title: string; author: string; school: string; done: number; total: number }
+  | { type: 'node'; key: string; node: PathNode; side: 'left' | 'right'; nodeIndex: number }
 
 export function Hoje() {
   const navigate = useNavigate()
   const progress = getTrailProgress()
   const currentId = progress.currentPassageId || ALL_PASSAGES[0]?.id
-  const currentIndex = getPassageIndex(currentId)
+  const currentIndex = Math.max(0, getPassageIndex(currentId))
   const debt = dueReviewDebt()
   const dueCards = getDueReviewCards()
   const [selected, setSelected] = useState<PathNode | null>(null)
   const [showSettings, setShowSettings] = useState(false)
   const [hours, setHours] = useState(getReminderHours)
+  const [pathHeight, setPathHeight] = useState(400)
+  const pathRef = useRef<HTMLDivElement>(null)
+  const currentRef = useRef<HTMLDivElement>(null)
 
   const currentPassage = getPassage(currentId) ?? ALL_PASSAGES[0]
   const currentWork = currentPassage
@@ -72,6 +121,7 @@ export function Hoje() {
   const doneInTrail = trailPassages.filter((p) =>
     progress.completedPassageIds.includes(p.id),
   ).length
+  const doneTotal = progress.completedPassageIds.length
   const trailRatio =
     trailPassages.length === 0 ? 0 : doneInTrail / trailPassages.length
 
@@ -82,40 +132,173 @@ export function Hoje() {
       const done = progress.completedPassageIds.includes(p.id)
       let kind: NodeKind = 'locked'
       if (done) kind = 'done'
-      else if (p.id === currentId) kind = 'current'
-      else if (i === currentIndex + 1) kind = 'next'
-      else if (i < currentIndex) kind = 'done'
+      else if (p.id === currentId || (i === currentIndex && !done))
+        kind = 'current'
+      // só atual + feitos liberados — próximo fica bloqueado
       else kind = 'locked'
+
+      const icon: PathNode['icon'] =
+        i === 0
+          ? 'flame'
+          : p.questionBefore
+            ? 'book'
+            : 'book'
 
       return {
         id: p.id,
         kind,
         title: p.title,
+        shortLabel: shortPassageLabel(author.name, p.title),
         workTitle: work.title,
         authorName: author.name,
-        schoolHint: work.trail === 1 ? 'Estoicos' : 'Gregos',
+        schoolHint: work.trail === 1 ? 'Estoicismo' : 'Trilha grega',
+        workId: work.id,
+        trail: work.trail,
         passageId: p.id,
+        icon: kind === 'current' ? 'flame' : icon,
       }
     })
 
+    // garantir um único current: primeiro não-feito
+    let seenCurrent = false
+    for (const n of list) {
+      if (n.kind === 'current') {
+        if (seenCurrent) n.kind = 'locked'
+        else seenCurrent = true
+      }
+    }
+    if (!seenCurrent) {
+      const firstOpen = list.find((n) => n.kind !== 'done')
+      if (firstOpen) firstOpen.kind = 'current'
+    }
+
     if (debt > 0 && dueCards[0]) {
-      list.splice(Math.max(0, currentIndex), 0, {
+      const insertAt = list.findIndex((n) => n.kind === 'current')
+      list.splice(insertAt < 0 ? 0 : insertAt, 0, {
         id: `review-${dueCards[0].id}`,
         kind: 'review',
         title: 'Revisão vencida',
+        shortLabel: `Revisão · ${debt}`,
         workTitle: dueCards[0].title,
         authorName: `${debt} na fila`,
         schoolHint: 'Revisão',
+        workId: 'review',
+        trail: currentWork?.trail ?? 1,
+        icon: 'review',
       })
     }
     return list
-  }, [progress.completedPassageIds, currentId, currentIndex, debt, dueCards])
+  }, [
+    progress.completedPassageIds,
+    currentId,
+    currentIndex,
+    debt,
+    dueCards,
+    currentWork?.trail,
+  ])
 
-  function openNode(node: PathNode) {
-    if (node.kind === 'locked') {
-      setSelected(node)
+  const items: PathItem[] = useMemo(() => {
+    const out: PathItem[] = []
+    let lastWork = ''
+    let nodeIndex = 0
+    for (const node of nodes) {
+      if (node.workId !== lastWork && node.kind !== 'review') {
+        lastWork = node.workId
+        const work = getWork(node.workId)
+        const author = work ? getAuthor(work.authorId) : undefined
+        const total = work?.passages.length ?? 0
+        const done =
+          work?.passages.filter((p) =>
+            progress.completedPassageIds.includes(p.id),
+          ).length ?? 0
+        out.push({
+          type: 'section',
+          key: `sec-${node.workId}`,
+          workId: node.workId,
+          trail: node.trail,
+          title: node.workTitle,
+          author: author?.name ?? node.authorName,
+          school: node.schoolHint,
+          done,
+          total,
+        })
+      }
+      out.push({
+        type: 'node',
+        key: node.id,
+        node,
+        side: nodeIndex % 2 === 0 ? 'left' : 'right',
+        nodeIndex,
+      })
+      nodeIndex += 1
+    }
+    return out
+  }, [nodes, progress.completedPassageIds])
+
+  const svgPath = useMemo(() => {
+    const nodeItems = items.filter((i) => i.type === 'node') as Extract<
+      PathItem,
+      { type: 'node' }
+    >[]
+    if (nodeItems.length === 0 || pathHeight < 40) return ''
+    // aproximar centros: rows ~72px + sections ~48px — usamos refs reais depois
+    return ''
+  }, [items, pathHeight])
+
+  useLayoutEffect(() => {
+    const el = pathRef.current
+    if (!el) return
+    setPathHeight(el.scrollHeight)
+  }, [items])
+
+  // Curva SVG a partir das posições reais dos nós
+  const [curve, setCurve] = useState('')
+  useLayoutEffect(() => {
+    const root = pathRef.current
+    if (!root) return
+    const buttons = root.querySelectorAll<HTMLElement>('[data-path-node]')
+    if (buttons.length < 2) {
+      setCurve('')
       return
     }
+    const rootBox = root.getBoundingClientRect()
+    const pts: { x: number; y: number }[] = []
+    buttons.forEach((btn) => {
+      const b = btn.getBoundingClientRect()
+      pts.push({
+        x: b.left + b.width / 2 - rootBox.left,
+        y: b.top + b.height / 2 - rootBox.top,
+      })
+    })
+    let d = `M ${pts[0].x} ${pts[0].y}`
+    for (let i = 1; i < pts.length; i++) {
+      const prev = pts[i - 1]
+      const cur = pts[i]
+      const midY = (prev.y + cur.y) / 2
+      d += ` C ${prev.x} ${midY}, ${cur.x} ${midY}, ${cur.x} ${cur.y}`
+    }
+    setCurve(d)
+    setPathHeight(root.scrollHeight)
+  }, [items])
+
+  useEffect(() => {
+    // título + nó atual visíveis sem rolar (ou leve scroll até o atual)
+    const t = window.setTimeout(() => {
+      if (currentRef.current) {
+        const idx = nodes.findIndex((n) => n.kind === 'current')
+        if (idx <= 1) {
+          window.scrollTo(0, 0)
+        } else {
+          currentRef.current.scrollIntoView({ block: 'center' })
+        }
+      } else {
+        window.scrollTo(0, 0)
+      }
+    }, 40)
+    return () => window.clearTimeout(t)
+  }, [nodes])
+
+  function openNode(node: PathNode) {
     if (node.kind === 'review') {
       navigate('/revisao')
       return
@@ -125,8 +308,9 @@ export function Hoje() {
 
   function startNode(node: PathNode) {
     if (!node.passageId) return
+    if (node.kind === 'locked') return
     setCurrentPassage(node.passageId)
-    navigate(`/leitura/${node.passageId}`)
+    navigate(`/leitura/${node.passageId}`, { state: { from: '/' } })
   }
 
   function updateHours(patch: Partial<ReminderHours>) {
@@ -149,98 +333,136 @@ export function Hoje() {
   const pos = currentPassage ? getReadingPosition(currentPassage.id) : null
   const hasProgress = pos != null && pos.scrollRatio > 0.02
 
+  // silenciar unused
+  void svgPath
+
   return (
-    <div className="space-y-4 pb-4">
+    <div className="space-y-3 pb-4">
       <header className="space-y-2">
         <p className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--ink-muted)]">
-          Trilha {currentWork?.trail ?? 1} · {currentWork?.trail === 2 ? 'Gregos' : 'Estoicos'}
+          Trilha {currentWork?.trail ?? 1} ·{' '}
+          {currentWork?.trail === 2 ? 'Gregos' : 'Estoicos'}
         </p>
-        <h1 className="screen-title">
+        <h1 className="screen-title" style={{ fontSize: '1.45rem' }}>
           {currentAuthor?.name} — {currentWork?.title}
         </h1>
         <ProgressBar value={trailRatio} />
         <p className="text-sm text-[var(--ink-muted)]">
-          {doneInTrail}/{trailPassages.length} trechos nesta trilha
+          Trilha atual: {doneInTrail}/{trailPassages.length} trechos · Total
+          geral: {doneTotal}/{ALL_PASSAGES.length}
         </p>
       </header>
 
-      <div className="path">
-        <div className="path-line" aria-hidden />
-        {nodes.map((node) => {
+      <div className="path" ref={pathRef}>
+        <svg
+          className="path-svg"
+          width="100%"
+          height={pathHeight}
+          aria-hidden
+        >
+          {curve && (
+            <path
+              d={curve}
+              fill="none"
+              stroke="var(--border-strong)"
+              strokeWidth="3.5"
+              strokeLinecap="round"
+              opacity="0.55"
+            />
+          )}
+        </svg>
+
+        {items.map((item) => {
+          if (item.type === 'section') {
+            return (
+              <div
+                key={item.key}
+                className={`path-section ${item.trail === 2 ? 'trail-2' : ''}`}
+              >
+                <p className="path-section-title">{item.title}</p>
+                <p className="path-section-meta">
+                  {item.author} · {item.school} · {item.done}/{item.total}
+                </p>
+              </div>
+            )
+          }
+          const { node, side } = item
           const cls =
             node.kind === 'done'
               ? 'path-node path-node-done'
               : node.kind === 'current'
                 ? 'path-node path-node-current'
-                : node.kind === 'next'
-                  ? 'path-node path-node-next'
-                  : node.kind === 'review'
-                    ? 'path-node path-node-review'
-                    : 'path-node path-node-locked'
-
-          const icon =
-            node.kind === 'done'
-              ? '✓'
-              : node.kind === 'review'
-                ? '↻'
-                : node.kind === 'locked'
-                  ? '🔒'
-                  : node.kind === 'current'
-                    ? '▶'
-                    : '○'
+                : node.kind === 'review'
+                  ? 'path-node path-node-review'
+                  : 'path-node path-node-locked'
 
           return (
-            <div key={node.id} className="path-node-row">
+            <div
+              key={item.key}
+              className={`path-node-row side-${side}`}
+              ref={node.kind === 'current' ? currentRef : undefined}
+            >
               <button
                 type="button"
                 className={cls}
+                data-path-node
                 onClick={() => openNode(node)}
-                aria-label={node.title}
+                aria-label={node.shortLabel}
               >
                 {node.kind === 'current' && (
                   <span className="path-balloon">COMEÇAR</span>
                 )}
-                {node.kind === 'review' && debt > 0 && (
-                  <span className="path-balloon">{debt}</span>
-                )}
-                <span aria-hidden>{icon}</span>
+                <NodeGlyph kind={node.kind} icon={node.icon} />
+              </button>
+              <button
+                type="button"
+                className="path-node-label"
+                onClick={() => openNode(node)}
+              >
+                <strong>{node.shortLabel}</strong>
+                <span>
+                  {node.kind === 'done'
+                    ? 'Feito'
+                    : node.kind === 'current'
+                      ? 'Atual'
+                      : node.kind === 'review'
+                        ? 'Revisão'
+                        : 'Bloqueado'}
+                </span>
               </button>
             </div>
           )
         })}
       </div>
 
-      {selected && (
-        <div className="card space-y-3">
-          <p className="text-xs font-bold uppercase tracking-[0.12em] text-[var(--ink-muted)]">
-            {selected.schoolHint}
-          </p>
-          <h2
-            className="text-xl leading-snug"
-            style={{ fontFamily: 'var(--font-display)' }}
-          >
-            {selected.workTitle}
-          </h2>
-          <p className="text-sm text-[var(--ink-muted)]">{selected.authorName}</p>
-          <p className="text-[0.95rem]">{selected.title}</p>
-          {selected.kind === 'locked' ? (
-            <p className="text-sm text-[var(--ink-muted)]">
-              Ainda bloqueado — siga a ordem do caminho.
+      <Sheet open={!!selected} onClose={() => setSelected(null)}>
+        {selected && (
+          <div className="space-y-3">
+            <p className="text-xs font-bold uppercase tracking-[0.12em] text-[var(--ink-muted)]">
+              {selected.schoolHint}
             </p>
-          ) : selected.kind === 'review' ? (
-            <Btn variant="primary" onClick={() => navigate('/revisao')}>
-              Abrir revisões
-            </Btn>
-          ) : (
-            <Btn variant="primary" onClick={() => startNode(selected)}>
-              {selected.kind === 'done' || hasProgress ? 'Rever' : 'Começar'}
-            </Btn>
-          )}
-          <Btn variant="ghost" className="w-full" onClick={() => setSelected(null)}>
-            Fechar
-          </Btn>
-        </div>
-      )}
+            <h2
+              className="text-xl leading-snug"
+              style={{ fontFamily: 'var(--font-display)' }}
+            >
+              {selected.workTitle}
+            </h2>
+            <p className="text-sm text-[var(--ink-muted)]">
+              {selected.authorName}
+            </p>
+            <p className="text-[0.95rem]">{selected.title}</p>
+            {selected.kind === 'locked' ? (
+              <p className="text-sm text-[var(--ink-muted)]">
+                Bloqueado — termine o nó atual antes.
+              </p>
+            ) : (
+              <Btn variant="primary" onClick={() => startNode(selected)}>
+                {selected.kind === 'done' || hasProgress ? 'Rever' : 'Começar'}
+              </Btn>
+            )}
+          </div>
+        )}
+      </Sheet>
 
       <div className="card space-y-3">
         <Btn

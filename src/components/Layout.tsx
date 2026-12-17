@@ -7,6 +7,7 @@ import {
   getStudyDayCount,
 } from '../lib/storage'
 import { ALL_PASSAGES } from '../content/trail'
+import { ScrollReset } from './ScrollReset'
 
 type NavItem = {
   to: string
@@ -101,15 +102,21 @@ function TopBar() {
 
   return (
     <header className="app-topbar">
-      <Link to="/" className="app-topbar-stat" title="Sequência">
-        <span aria-hidden>🔥</span>
-        <span>{streak.current || studyDays}</span>
+      <Link to="/" className="app-topbar-stat" title="Sequência de dias">
+        <span className="app-topbar-stat-row">
+          <span aria-hidden>🔥</span>
+          <span>{streak.current || studyDays}</span>
+        </span>
+        <span className="app-topbar-stat-label">sequência</span>
       </Link>
       <div className="app-topbar-stat" title="Trechos feitos">
-        <span aria-hidden>●</span>
-        <span>
-          {pages}/{ALL_PASSAGES.length}
+        <span className="app-topbar-stat-row">
+          <span aria-hidden>●</span>
+          <span>
+            {pages}/{ALL_PASSAGES.length}
+          </span>
         </span>
+        <span className="app-topbar-stat-label">trechos</span>
       </div>
       <Link
         to="/revisao"
@@ -117,8 +124,11 @@ function TopBar() {
         title="Revisões vencidas"
         style={debt > 0 ? { borderColor: 'var(--accent-deep)' } : undefined}
       >
-        <span aria-hidden>↻</span>
-        <span>{debt}</span>
+        <span className="app-topbar-stat-row">
+          <span aria-hidden>↻</span>
+          <span>{debt}</span>
+        </span>
+        <span className="app-topbar-stat-label">revisões</span>
       </Link>
     </header>
   )
@@ -139,6 +149,7 @@ export function Layout() {
 
   return (
     <div className={`app-shell ${hideChrome ? 'app-shell-focus' : ''}`}>
+      <ScrollReset />
       {!hideChrome && <TopBar />}
       <main className="app-main">
         <Outlet />

@@ -18,7 +18,7 @@ export function AudioPlayer({
   passageId: string
   lessonMode?: boolean
 }) {
-  const [, bump] = useState(0)
+  const [tick, setTick] = useState(0)
   const [ready, setReady] = useState(false)
   const [rate, setRate] = useState(getAudioSpeed)
 
@@ -27,6 +27,7 @@ export function AudioPlayer({
     if (!passage || !work || !author) return
 
     let cancelled = false
+    setReady(false)
     void (async () => {
       await passagePlayer.load({
         passageId,
@@ -37,11 +38,11 @@ export function AudioPlayer({
       })
       if (!cancelled) {
         setReady(true)
-        bump((n) => n + 1)
+        setTick((n) => n + 1)
       }
     })()
 
-    const unsub = passagePlayer.subscribe(() => bump((n) => n + 1))
+    const unsub = passagePlayer.subscribe(() => setTick((n) => n + 1))
     const unsubDone = passagePlayer.onComplete(() => {
       recordStudySession()
     })
@@ -54,6 +55,7 @@ export function AudioPlayer({
   }, [passageId])
 
   const state = passagePlayer.getState()
+  void tick
 
   function format(t: number) {
     if (!Number.isFinite(t) || t < 0) return '0:00'
@@ -70,7 +72,7 @@ export function AudioPlayer({
   }
 
   return (
-    <section className="card space-y-4">
+    <section className="card space-y-4" style={{ marginBottom: lessonMode ? '0.5rem' : 0 }}>
       <div className="flex items-center justify-between gap-2">
         <p className="text-sm font-semibold text-[var(--ink-muted)]">Áudio</p>
         <p className="text-xs text-[var(--ink-muted)]">
@@ -93,7 +95,7 @@ export function AudioPlayer({
         </p>
       )}
 
-      <div className="flex flex-wrap items-center justify-center gap-3">
+      <div className="flex flex-wrap items-center justify-center gap-3 pb-2">
         <Btn
           variant="round"
           onClick={() => passagePlayer.skip(-15)}
@@ -103,9 +105,11 @@ export function AudioPlayer({
         </Btn>
         <Btn
           variant="primary"
-          className={lessonMode ? 'max-w-[12rem]' : 'w-auto'}
-          style={{ width: lessonMode ? '12rem' : 'auto', minWidth: '8rem' }}
-          onClick={() => passagePlayer.toggle()}
+          style={{ width: '11rem', minWidth: '11rem' }}
+          onClick={() => {
+            void passagePlayer.toggle()
+            setTick((n) => n + 1)
+          }}
         >
           {state.playing ? '❚❚ Pausar' : '▶ Ouvir'}
         </Btn>

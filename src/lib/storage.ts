@@ -56,6 +56,35 @@ export function setLessonStep(passageId: string, step: LessonStepId): void {
   saveJson(storageKeys.lessonStep, all)
 }
 
+/** Etapas realmente concluídas (não só visitadas). */
+export type LessonDoneFlags = {
+  antes?: boolean
+  ouvir?: boolean
+  ler?: boolean
+  depois?: boolean
+  /** depois pulada sem resposta */
+  depoisSkipped?: boolean
+  conclusao?: boolean
+}
+
+const LESSON_DONE_KEY = `${PREFIX}.lessonDone`
+
+export function getLessonDone(passageId: string): LessonDoneFlags {
+  const all = loadJson<Record<string, LessonDoneFlags>>(LESSON_DONE_KEY, {})
+  return all[passageId] ?? {}
+}
+
+export function patchLessonDone(
+  passageId: string,
+  patch: Partial<LessonDoneFlags>,
+): LessonDoneFlags {
+  const all = loadJson<Record<string, LessonDoneFlags>>(LESSON_DONE_KEY, {})
+  const next = { ...(all[passageId] ?? {}), ...patch }
+  all[passageId] = next
+  saveJson(LESSON_DONE_KEY, all)
+  return next
+}
+
 export function loadJson<T>(key: string, fallback: T): T {
   try {
     const raw = localStorage.getItem(key)

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { AudioPlayer } from '../components/AudioPlayer'
 import { OndeEstou } from '../components/OndeEstou'
 import { BackHeader, Btn, FixedPrimary, ProgressBar } from '../components/ui'
@@ -15,10 +15,12 @@ import {
 import {
   addHighlight,
   ensureReviewCardForSource,
+  getLessonDone,
   getLessonStep,
   getReadingPosition,
   getTrailProgress,
   markStudiedToday,
+  patchLessonDone,
   setCurrentPassage,
   setLessonStep,
   setReadingPosition,
@@ -35,11 +37,13 @@ const STEPS: { id: LessonStepId; label: string }[] = [
   { id: 'conclusao', label: 'Fim' },
 ]
 
-const STEP_ORDER: LessonStepId[] = STEPS.map((s) => s.id)
-
 export function Leitura() {
   const { passageId: paramId } = useParams()
   const navigate = useNavigate()
+  const location = useLocation()
+  const fromRaw = (location.state as { from?: string } | null)?.from
+  const from =
+    fromRaw === '/trilha' || fromRaw === '/mapa' ? fromRaw : '/'
   const progress = getTrailProgress()
   const passageId = paramId ?? progress.currentPassageId ?? ALL_PASSAGES[0]?.id
   const passage = getPassage(passageId)
@@ -54,12 +58,17 @@ export function Leitura() {
   const [step, setStep] = useState<LessonStepId>(() =>
     passageId ? getLessonStep(passageId) : 'antes',
   )
+  const [done, setDone] = useState(() =>
+    passageId ? getLessonDone(passageId) : {},
+  )
   const [listenProgress, setListenProgress] = useState(0)
 
   useEffect(() => {
     if (!passageId) return
     setStep(getLessonStep(passageId))
+    setDone(getLessonDone(passageId))
     restoredRef.current = false
+    window.scrollTo({ top: 0, behavior: 'auto' })
   }, [passageId])
 
   useEffect(() => {
@@ -86,7 +95,10 @@ export function Leitura() {
         const max = document.documentElement.scrollHeight - window.innerHeight
         const ratio = max <= 0 ? 0 : window.scrollY / max
         setReadingPosition(passage!.id, ratio)
-        if (ratio >= 0.95) recordStudySession()
+        if (ratio >= 0.95) {
+          recordStudySession()
+          setDone(patchLessonDone(passage!.id, { ler: true }))
+        }
       }, 120)
     }
     window.addEventListener('scroll', onScroll, { passive: true })
@@ -103,8 +115,17 @@ export function Leitura() {
       if (s.duration > 0) setListenProgress(s.currentTime / s.duration)
       else if (s.sentenceCount > 0)
         setListenProgress((s.sentenceIndex + 1) / s.sentenceCount)
+      if (s.playing || s.currentTime > 2 || s.sentenceIndex > 0) {
+        setDone(patchLessonDone(passageId!, { ouvir: true }))
+      }
     })
-    return unsub
+    const unsubDone = passagePlayer.onComplete(() => {
+      setDone(patchLessonDone(passageId!, { ouvir: true }))
+    })
+    return () => {
+      unsub()
+      unsubDone()
+    }
   }, [step, passageId])
 
   if (!passage || !work || !author) {
@@ -125,17 +146,40 @@ export function Leitura() {
   function goStep(next: LessonStepId) {
     setLessonStep(p.id, next)
     setStep(next)
+    window.scrollTo({ top: 0, behavior: 'auto' })
     if (next === 'antes') {
-      navigate(`/perguntas/${p.id}?momento=antes`)
+      navigate(`/perguntas/${p.id}?momento=antes`, { state: { from } })
     } else if (next === 'depois') {
-      navigate(`/perguntas/${p.id}?momento=depois`)
+      navigate(`/perguntas/${p.id}?momento=depois`, { state: { from } })
     } else if (next === 'conclusao') {
-      navigate(`/conclusao/${p.id}`)
+      navigate(`/conclusao/${p.id}`, { state: { from } })
     }
   }
 
-  function stepIndex(id: LessonStepId) {
-    return STEP_ORDER.indexOf(id)
+  function isStepDone(id: LessonStepId): boolean {
+    if (id === 'antes') return !!done.antes
+    if (id === 'ouvir') return !!done.ouvir
+    if (id === 'ler') return !!done.ler
+    if (id === 'depois') return !!done.depois || !!done.depoisSkipped
+    if (id === 'conclusao') return !!done.conclusao
+    return false
+  }
+
+  function canOpenStep(id: LessonStepId): boolean {
+    if (id === step) return true
+    if (isStepDone(id)) return true
+    // só avança um a um se a anterior estiver feita (exceto ir à atual)
+    const order: LessonStepId[] = [
+      'antes',
+      'ouvir',
+      'ler',
+      'depois',
+      'conclusao',
+    ]
+    const idx = order.indexOf(id)
+    if (idx <= 0) return true
+    const prev = order[idx - 1]
+    return isStepDone(prev) || step === prev
   }
 
   function toggleTheme() {
@@ -178,39 +222,53 @@ export function Leitura() {
     window.setTimeout(() => setMarkMsg(''), 2500)
   }
 
+  function finishReadAndAsk() {
+    setDone(patchLessonDone(p.id, { ler: true }))
+    goStep('depois')
+  }
+
+  function continueAfterListen() {
+    setDone(patchLessonDone(p.id, { ouvir: true }))
+    goStep('ler')
+  }
+
   const readPos = getReadingPosition(p.id)
   const barValue =
     step === 'ouvir'
       ? listenProgress
       : step === 'ler'
         ? (readPos?.scrollRatio ?? 0)
-        : stepIndex(step) / (STEP_ORDER.length - 1)
+        : STEPS.findIndex((s) => s.id === step) / (STEPS.length - 1)
 
   const fontLabel =
     fontSize === 'base' ? 'A' : fontSize === 'medium' ? 'A+' : 'A++'
 
+  const depoisReady = !!done.depois || !!done.depoisSkipped
+
   return (
-    <div className="space-y-4 pb-28">
-      <BackHeader title={passage.title} to="/trilha" />
+    <div className="space-y-4 lesson-pad">
+      <BackHeader title={passage.title} to={from} />
       <ProgressBar value={barValue} />
 
       <div className="lesson-steps" role="list">
         {STEPS.map((s) => {
-          const idx = stepIndex(s.id)
-          const cur = stepIndex(step)
-          const done = idx < cur
+          const finished = isStepDone(s.id)
           const active = s.id === step
+          // Fim só ativo se depois feita/pulada
+          const blockedFim =
+            s.id === 'conclusao' && !depoisReady && !active
           return (
             <button
               key={s.id}
               type="button"
               role="listitem"
-              className={`lesson-step ${active ? 'lesson-step-active' : ''} ${done ? 'lesson-step-done' : ''}`}
+              className={`lesson-step ${active ? 'lesson-step-active' : ''} ${finished ? 'lesson-step-done' : ''}`}
               onClick={() => {
-                if (done || active || idx === cur + 1) goStep(s.id)
+                if (blockedFim) return
+                if (canOpenStep(s.id)) goStep(s.id)
               }}
             >
-              {done ? '✓ ' : ''}
+              {finished ? '✓ ' : ''}
               {s.label}
             </button>
           )
@@ -249,7 +307,7 @@ export function Leitura() {
           </h2>
           <AudioPlayer passageId={passage.id} lessonMode />
           <FixedPrimary>
-            <Btn variant="primary" onClick={() => goStep('ler')}>
+            <Btn variant="primary" onClick={continueAfterListen}>
               Continuar para ler
             </Btn>
           </FixedPrimary>
@@ -267,7 +325,9 @@ export function Leitura() {
             <p className="text-sm text-[var(--success)]">{markMsg}</p>
           )}
           {passage.contextBefore && (
-            <p className="text-sm text-[var(--ink-muted)]">{passage.contextBefore}</p>
+            <p className="text-sm text-[var(--ink-muted)]">
+              {passage.contextBefore}
+            </p>
           )}
           <article
             ref={articleRef}
@@ -279,7 +339,7 @@ export function Leitura() {
             ))}
           </article>
           <FixedPrimary>
-            <Btn variant="primary" onClick={() => goStep('depois')}>
+            <Btn variant="primary" onClick={finishReadAndAsk}>
               Responder
             </Btn>
           </FixedPrimary>
@@ -300,9 +360,13 @@ export function Leitura() {
         </div>
       )}
 
-      {step !== 'antes' && step !== 'ouvir' && step !== 'ler' && step !== 'depois' && (
+      {step === 'conclusao' && (
         <FixedPrimary>
-          <Btn variant="primary" onClick={() => goStep('conclusao')}>
+          <Btn
+            variant="primary"
+            disabled={!depoisReady}
+            onClick={() => goStep('conclusao')}
+          >
             Continuar
           </Btn>
         </FixedPrimary>

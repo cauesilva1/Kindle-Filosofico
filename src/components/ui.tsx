@@ -10,6 +10,7 @@ export function Btn({
   variant = 'secondary',
   className = '',
   children,
+  disabled,
   ...rest
 }: BtnProps) {
   const v =
@@ -21,7 +22,13 @@ export function Btn({
           ? 'btn btn-round'
           : 'btn btn-secondary'
   return (
-    <button type="button" className={`${v} ${className}`.trim()} {...rest}>
+    <button
+      type="button"
+      className={`${v} ${disabled ? 'btn-disabled' : ''} ${className}`.trim()}
+      disabled={disabled}
+      aria-disabled={disabled || undefined}
+      {...rest}
+    >
       {children}
     </button>
   )

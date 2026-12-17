@@ -3,19 +3,21 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { CONCEPTS } from '../content/concepts'
 import {
   AUTHOR_MARKERS,
+  ERA_LABELS,
   PHILOSOPHER_MARKERS,
+  sortByYear,
   type MapMarker,
 } from '../content/mapMarkers'
 import { SCHOOLS, statusLabel, getSchool } from '../content/schools'
 import { getWork } from '../content/trail'
-import { Btn } from '../components/ui'
+import { Sheet } from '../components/Sheet'
 
 type Aba = 'escolas' | 'autores' | 'filosofas' | 'conceitos'
 
 export function Mapa() {
   const [params, setParams] = useSearchParams()
   const aba = (params.get('aba') as Aba) || 'escolas'
-  const [selected, setSelected] = useState<MapMarker | null>(null)
+  const [marker, setMarker] = useState<MapMarker | null>(null)
   const [schoolId, setSchoolId] = useState<string | null>(null)
 
   const school = schoolId ? getSchool(schoolId) : null
@@ -28,9 +30,31 @@ export function Mapa() {
     [],
   )
 
+  const authorsByEra = useMemo(() => {
+    const sorted = sortByYear(AUTHOR_MARKERS)
+    const groups: { era: MapMarker['era']; items: MapMarker[] }[] = []
+    for (const m of sorted) {
+      const last = groups[groups.length - 1]
+      if (!last || last.era !== m.era) groups.push({ era: m.era, items: [m] })
+      else last.items.push(m)
+    }
+    return groups
+  }, [])
+
+  const philosophersByEra = useMemo(() => {
+    const sorted = sortByYear(PHILOSOPHER_MARKERS)
+    const groups: { era: MapMarker['era']; items: MapMarker[] }[] = []
+    for (const m of sorted) {
+      const last = groups[groups.length - 1]
+      if (!last || last.era !== m.era) groups.push({ era: m.era, items: [m] })
+      else last.items.push(m)
+    }
+    return groups
+  }, [])
+
   function setAba(next: Aba) {
     setParams(next === 'escolas' ? {} : { aba: next })
-    setSelected(null)
+    setMarker(null)
     setSchoolId(null)
   }
 
@@ -39,11 +63,11 @@ export function Mapa() {
       <header className="space-y-1">
         <h1 className="screen-title">Mapa</h1>
         <p className="text-sm text-[var(--ink-muted)]">
-          Onde você está — e para onde o caminho aponta
+          Escolas na ordem do panorama; autores e filósofas por ano
         </p>
       </header>
 
-      <div className="flex flex-wrap gap-2">
+      <div className="mapa-tabs">
         {(
           [
             ['escolas', 'Escolas'],
@@ -56,7 +80,6 @@ export function Mapa() {
             key={id}
             type="button"
             className={`btn ${aba === id ? 'btn-primary' : 'btn-secondary'}`}
-            style={{ width: 'auto', minHeight: 44, padding: '0.5rem 0.85rem' }}
             onClick={() => setAba(id)}
           >
             {label}
@@ -65,23 +88,24 @@ export function Mapa() {
       </div>
 
       {aba === 'escolas' && (
-        <div className="space-y-3">
+        <div className="space-y-2">
+          <p className="text-xs text-[var(--ink-muted)]">
+            Ordem Filosofatos (cadeia de discordância). Anos no cartão.
+          </p>
           {mainSchools.map((s) => (
             <button
               key={s.id}
               type="button"
-              className="btn btn-secondary w-full flex-col items-start gap-1 text-left"
+              className={`btn btn-secondary w-full flex-col items-start gap-1 text-left ${s.status === 'reading' ? 'marker-major' : ''}`}
               onClick={() => setSchoolId(s.id)}
             >
               <span className="text-base">{s.name}</span>
               <span className="text-xs font-semibold text-[var(--ink-muted)]">
-                {statusLabel(s.status)} · {s.guideQuestion}
+                {s.yearLabel} · {statusLabel(s.status)}
               </span>
             </button>
           ))}
-          <p className="pt-2 text-xs font-bold uppercase tracking-[0.12em] text-[var(--ink-muted)]">
-            Outro lado do mapa
-          </p>
+          <p className="mapa-era">Outro lado do mapa</p>
           {otherSchools.map((s) => (
             <button
               key={s.id}
@@ -91,7 +115,7 @@ export function Mapa() {
             >
               <span className="text-base">{s.name}</span>
               <span className="text-xs font-semibold text-[var(--ink-muted)]">
-                {statusLabel(s.status)}
+                {s.yearLabel} · {statusLabel(s.status)}
               </span>
             </button>
           ))}
@@ -100,131 +124,127 @@ export function Mapa() {
 
       {aba === 'autores' && (
         <div className="space-y-2">
-          <p className="text-sm text-[var(--ink-muted)]">Linha de marcos</p>
-          {AUTHOR_MARKERS.map((m) => (
-            <button
-              key={m.id}
-              type="button"
-              className="btn btn-secondary w-full justify-between text-left"
-              onClick={() => setSelected(m)}
-            >
-              <span>
-                {m.name}
-                <span className="mt-0.5 block text-xs font-semibold text-[var(--ink-muted)]">
-                  {m.yearLabel}
-                </span>
-              </span>
-              <span aria-hidden>→</span>
-            </button>
+          {authorsByEra.map((g) => (
+            <div key={g.era}>
+              <p className="mapa-era">{ERA_LABELS[g.era]}</p>
+              {g.items.map((m) => (
+                <button
+                  key={m.id}
+                  type="button"
+                  className={`btn btn-secondary w-full justify-between text-left mb-2 ${m.major ? 'marker-major' : ''}`}
+                  onClick={() => setMarker(m)}
+                >
+                  <span>
+                    {m.name}
+                    <span className="mt-0.5 block text-xs font-semibold text-[var(--ink-muted)]">
+                      {m.yearLabel}
+                    </span>
+                  </span>
+                  <span aria-hidden>→</span>
+                </button>
+              ))}
+            </div>
           ))}
         </div>
       )}
 
       {aba === 'filosofas' && (
         <div className="space-y-2">
-          <p className="text-sm text-[var(--ink-muted)]">
-            Marcos de contexto — sem texto embutido além do que está no app
-          </p>
-          {PHILOSOPHER_MARKERS.map((m) => (
-            <button
-              key={m.id}
-              type="button"
-              className="btn btn-secondary w-full justify-between text-left"
-              onClick={() => setSelected(m)}
-            >
-              <span>
-                {m.name}
-                <span className="mt-0.5 block text-xs font-semibold text-[var(--ink-muted)]">
-                  {m.yearLabel}
-                </span>
-              </span>
-              <span aria-hidden>→</span>
-            </button>
+          {philosophersByEra.map((g) => (
+            <div key={g.era}>
+              <p className="mapa-era">{ERA_LABELS[g.era]}</p>
+              {g.items.map((m) => (
+                <button
+                  key={m.id}
+                  type="button"
+                  className={`btn btn-secondary w-full justify-between text-left mb-2 ${m.major ? 'marker-major' : ''}`}
+                  onClick={() => setMarker(m)}
+                >
+                  <span>
+                    {m.name}
+                    <span className="mt-0.5 block text-xs font-semibold text-[var(--ink-muted)]">
+                      {m.yearLabel}
+                    </span>
+                  </span>
+                  <span aria-hidden>→</span>
+                </button>
+              ))}
+            </div>
           ))}
         </div>
       )}
 
       {aba === 'conceitos' && (
         <div className="space-y-2">
+          <p className="text-xs text-[var(--ink-muted)]">
+            Só trilhas 1 e 2 nesta fase
+          </p>
           {CONCEPTS.map((c) => (
-            <div key={c.id} className="card space-y-2">
-              <p className="font-bold" style={{ fontFamily: 'var(--font-display)' }}>
-                {c.phrase}
-              </p>
-              <p className="text-sm text-[var(--ink-muted)]">{c.author}</p>
-              <p className="text-sm">{c.question}</p>
-              <p className="text-xs text-[var(--ink-muted)]">Onde ler: {c.where}</p>
-              {c.passageId && (
-                <Link
-                  to={`/leitura/${c.passageId}`}
-                  className="btn btn-secondary w-full"
-                >
-                  Abrir trecho
-                </Link>
-              )}
-              {!c.passageId && c.workId && getWork(c.workId) && (
-                <Link
-                  to={`/leitura/${getWork(c.workId)!.passages[0]?.id}`}
-                  className="btn btn-secondary w-full"
-                >
-                  Abrir obra
-                </Link>
-              )}
-            </div>
+            <button
+              key={c.id}
+              type="button"
+              className="btn btn-secondary w-full flex-col items-start gap-1 text-left"
+              onClick={() =>
+                setMarker({
+                  id: c.id,
+                  name: c.phrase,
+                  kind: 'author',
+                  blurb: `${c.question} · ${c.where}`,
+                  yearLabel: c.author,
+                  yearApprox: 0,
+                  era: 'grecia',
+                  workId: c.workId,
+                })
+              }
+            >
+              <span className="text-base">{c.phrase}</span>
+              <span className="text-xs font-semibold text-[var(--ink-muted)]">
+                {c.author}
+              </span>
+            </button>
           ))}
         </div>
       )}
 
-      {school && (
-        <div className="card space-y-2">
-          <p className="font-bold text-lg">{school.name}</p>
-          <p>{school.guideQuestion}</p>
-          <p className="text-sm text-[var(--ink-muted)]">{school.names}</p>
-          <p className="text-sm">
-            <strong>Reagiu a:</strong> {school.reactedAgainst}
-          </p>
-          <p className="text-sm font-semibold">{statusLabel(school.status)}</p>
-          <Btn variant="ghost" className="w-full" onClick={() => setSchoolId(null)}>
-            Fechar
-          </Btn>
-        </div>
-      )}
-
-      {selected && (
-        <div className="card space-y-2">
-          <p className="font-bold text-lg">{selected.name}</p>
-          <p className="text-sm text-[var(--ink-muted)]">{selected.yearLabel}</p>
-          <p>{selected.blurb}</p>
-          {selected.schoolId && (
+      <Sheet open={!!school} onClose={() => setSchoolId(null)}>
+        {school && (
+          <div className="space-y-2">
+            <p className="font-bold text-lg">{school.name}</p>
+            <p className="text-sm text-[var(--ink-muted)]">{school.yearLabel}</p>
+            <p>{school.guideQuestion}</p>
+            <p className="text-sm text-[var(--ink-muted)]">{school.names}</p>
             <p className="text-sm">
-              Escola:{' '}
-              <button
-                type="button"
-                className="btn btn-ghost"
-                style={{ display: 'inline-flex', minHeight: 36, padding: '0.3rem 0.6rem' }}
-                onClick={() => {
-                  setSelected(null)
-                  setAba('escolas')
-                  setSchoolId(selected.schoolId!)
-                }}
-              >
-                {getSchool(selected.schoolId)?.name ?? selected.schoolId}
-              </button>
+              <strong>Reagiu a:</strong> {school.reactedAgainst}
             </p>
-          )}
-          {selected.workId && getWork(selected.workId) && (
-            <Link
-              to={`/leitura/${getWork(selected.workId)!.passages[0]?.id}`}
-              className="btn btn-primary"
-            >
-              Onde está no caminho
-            </Link>
-          )}
-          <Btn variant="ghost" className="w-full" onClick={() => setSelected(null)}>
-            Fechar
-          </Btn>
-        </div>
-      )}
+            <p className="text-sm font-semibold">{statusLabel(school.status)}</p>
+          </div>
+        )}
+      </Sheet>
+
+      <Sheet open={!!marker} onClose={() => setMarker(null)}>
+        {marker && (
+          <div className="space-y-2">
+            <p className="font-bold text-lg">{marker.name}</p>
+            <p className="text-sm text-[var(--ink-muted)]">{marker.yearLabel}</p>
+            <p>{marker.blurb}</p>
+            {marker.schoolId && (
+              <p className="text-sm">
+                Escola: {getSchool(marker.schoolId)?.name ?? marker.schoolId}
+              </p>
+            )}
+            {marker.workId && getWork(marker.workId) && (
+              <Link
+                to={`/leitura/${getWork(marker.workId)!.passages[0]?.id}`}
+                state={{ from: '/mapa' }}
+                className="btn btn-primary"
+                onClick={() => setMarker(null)}
+              >
+                Onde está no caminho
+              </Link>
+            )}
+          </div>
+        )}
+      </Sheet>
     </div>
   )
 }

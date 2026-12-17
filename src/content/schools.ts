@@ -9,6 +9,8 @@ export type School = {
   names: string
   reactedAgainst: string
   status: SchoolStatus
+  /** Século / época no cartão */
+  yearLabel: string
   /** Lado não europeu / outro eixo do mapa */
   side?: 'other'
 }
@@ -21,6 +23,7 @@ export const SCHOOLS: School[] = [
     names: 'Tales, Heráclito, Parmênides, Demócrito',
     reactedAgainst: 'Explicações só míticas do cosmos',
     status: 'map-only',
+    yearLabel: 'séc. VI–V a.C.',
   },
   {
     id: 'sofistas',
@@ -29,6 +32,7 @@ export const SCHOOLS: School[] = [
     names: 'Protágoras, Górgias',
     reactedAgainst: 'Certezas naturais pré-socráticas na cidade',
     status: 'map-only',
+    yearLabel: 'séc. V a.C.',
   },
   {
     id: 'platonismo',
@@ -37,6 +41,7 @@ export const SCHOOLS: School[] = [
     names: 'Sócrates (via Platão), Platão',
     reactedAgainst: 'Sofistas e relativismo do convencimento',
     status: 'has-text',
+    yearLabel: 'séc. IV a.C.',
   },
   {
     id: 'aristotelismo',
@@ -45,6 +50,7 @@ export const SCHOOLS: School[] = [
     names: 'Aristóteles',
     reactedAgainst: 'Separação platônica entre formas e mundo',
     status: 'has-text',
+    yearLabel: 'séc. IV a.C.',
   },
   {
     id: 'cinismo',
@@ -53,6 +59,7 @@ export const SCHOOLS: School[] = [
     names: 'Diógenes, Antístenes',
     reactedAgainst: 'Status e luxo da cidade ateniense',
     status: 'map-only',
+    yearLabel: 'séc. IV–III a.C.',
   },
   {
     id: 'epicurismo',
@@ -61,6 +68,7 @@ export const SCHOOLS: School[] = [
     names: 'Epicuro, Lucrécio',
     reactedAgainst: 'Medo supersticioso e política como fim',
     status: 'has-text',
+    yearLabel: 'séc. IV–I a.C.',
   },
   {
     id: 'estoicismo',
@@ -69,6 +77,7 @@ export const SCHOOLS: School[] = [
     names: 'Zenão, Epicteto, Sêneca, Marco Aurélio',
     reactedAgainst: 'Medo do acaso e prazer como medida (após cinismo/epicurismo)',
     status: 'reading',
+    yearLabel: 'séc. III a.C.–II d.C.',
   },
   {
     id: 'ceticismo',
@@ -77,6 +86,7 @@ export const SCHOOLS: School[] = [
     names: 'Pirro, Sexto Empírico',
     reactedAgainst: 'Dogmas das escolas helenísticas',
     status: 'map-only',
+    yearLabel: 'séc. IV a.C.–II d.C.',
   },
   {
     id: 'escolastica',
@@ -85,6 +95,7 @@ export const SCHOOLS: School[] = [
     names: 'Tomás de Aquino, Anselmo',
     reactedAgainst: 'Fé sem argumento e razão sem tradição',
     status: 'map-only',
+    yearLabel: 'séc. XI–XIII',
   },
   {
     id: 'humanismo',
@@ -93,6 +104,7 @@ export const SCHOOLS: School[] = [
     names: 'Petrarca, Pico della Mirandola',
     reactedAgainst: 'Autoridade só escolástica e desprezo do corpo',
     status: 'map-only',
+    yearLabel: 'séc. XIV–XVI',
   },
   {
     id: 'contratualismo',
@@ -101,6 +113,7 @@ export const SCHOOLS: School[] = [
     names: 'Hobbes, Locke, Rousseau',
     reactedAgainst: 'Direito divino e ordem feudal sem pacto',
     status: 'map-only',
+    yearLabel: 'séc. XVII–XVIII',
   },
   {
     id: 'racionalismo',
@@ -109,6 +122,7 @@ export const SCHOOLS: School[] = [
     names: 'Descartes, Espinosa, Leibniz',
     reactedAgainst: 'Autoridade e senso comum não examinados',
     status: 'map-only',
+    yearLabel: 'séc. XVII',
   },
   {
     id: 'empirismo',
@@ -117,6 +131,7 @@ export const SCHOOLS: School[] = [
     names: 'Locke, Berkeley, Hume',
     reactedAgainst: 'Racionalismo das ideias claras sem checar os sentidos',
     status: 'map-only',
+    yearLabel: 'séc. XVII–XVIII',
   },
   {
     id: 'kantismo',
@@ -125,6 +140,7 @@ export const SCHOOLS: School[] = [
     names: 'Kant',
     reactedAgainst: 'Dogmatismo racionalista e ceticismo empirista',
     status: 'map-only',
+    yearLabel: 'séc. XVIII',
   },
   {
     id: 'idealismo-alemao',
@@ -133,6 +149,7 @@ export const SCHOOLS: School[] = [
     names: 'Fichte, Schelling, Hegel',
     reactedAgainst: 'Limites kantianos sem sistema do absoluto',
     status: 'map-only',
+    yearLabel: 'séc. XVIII–XIX',
   },
   {
     id: 'pessimismo',
@@ -141,6 +158,7 @@ export const SCHOOLS: School[] = [
     names: 'Schopenhauer',
     reactedAgainst: 'Otimismo racional do idealismo',
     status: 'map-only',
+    yearLabel: 'séc. XIX',
   },
   {
     id: 'utilitarismo',
@@ -149,6 +167,7 @@ export const SCHOOLS: School[] = [
     names: 'Bentham, Mill',
     reactedAgainst: 'Dever abstrato sem cálculo das consequências',
     status: 'map-only',
+    yearLabel: 'séc. XVIII–XIX',
   },
   {
     id: 'positivismo',
@@ -157,6 +176,7 @@ export const SCHOOLS: School[] = [
     names: 'Comte, e herdeiros do século XIX',
     reactedAgainst: 'Metafísica sem método empírico',
     status: 'map-only',
+    yearLabel: 'séc. XIX',
   },
   {
     id: 'marxismo',
@@ -165,6 +185,7 @@ export const SCHOOLS: School[] = [
     names: 'Marx, Engels',
     reactedAgainst: 'Idealismo que só interpreta o mundo',
     status: 'map-only',
+    yearLabel: 'séc. XIX',
   },
   {
     id: 'pragmatismo',
@@ -173,6 +194,7 @@ export const SCHOOLS: School[] = [
     names: 'Peirce, James, Dewey',
     reactedAgainst: 'Verdade como cópia fixa do real',
     status: 'map-only',
+    yearLabel: 'séc. XIX–XX',
   },
   {
     id: 'niilismo',
@@ -181,6 +203,7 @@ export const SCHOOLS: School[] = [
     names: 'Nietzsche (diagnóstico)',
     reactedAgainst: 'Moral herdada sem exame',
     status: 'map-only',
+    yearLabel: 'séc. XIX',
   },
   {
     id: 'existencialismo-absurdismo',
@@ -189,6 +212,7 @@ export const SCHOOLS: School[] = [
     names: 'Kierkegaard, Sartre, Camus, Beauvoir',
     reactedAgainst: 'Essências prontas e sentido garantido de antemão',
     status: 'map-only',
+    yearLabel: 'séc. XIX–XX',
   },
   {
     id: 'fenomenologia',
@@ -197,6 +221,7 @@ export const SCHOOLS: School[] = [
     names: 'Husserl, Merleau-Ponty',
     reactedAgainst: 'Ciência que esquece o vivido',
     status: 'map-only',
+    yearLabel: 'séc. XX',
   },
   {
     id: 'analitica',
@@ -205,6 +230,7 @@ export const SCHOOLS: School[] = [
     names: 'Russell, Wittgenstein, Quine',
     reactedAgainst: 'Sistemas obscuros sem análise lógica',
     status: 'map-only',
+    yearLabel: 'séc. XX',
   },
   {
     id: 'teoria-critica',
@@ -213,6 +239,7 @@ export const SCHOOLS: School[] = [
     names: 'Horkheimer, Adorno, Habermas',
     reactedAgainst: 'Iluminismo sem autocrítica social',
     status: 'map-only',
+    yearLabel: 'séc. XX',
   },
   {
     id: 'estruturalismo-pos',
@@ -221,6 +248,7 @@ export const SCHOOLS: School[] = [
     names: 'Lévi-Strauss, Foucault, Derrida',
     reactedAgainst: 'Sujeito soberano e narrativas totais',
     status: 'map-only',
+    yearLabel: 'séc. XX',
   },
   {
     id: 'china',
@@ -229,6 +257,7 @@ export const SCHOOLS: School[] = [
     names: 'Confúcio, Lao-Tsé, Zhuangzi',
     reactedAgainst: '— (eixo próprio, não reação europeia)',
     status: 'map-only',
+    yearLabel: 'séc. VI a.C.–',
     side: 'other',
   },
   {
@@ -238,6 +267,7 @@ export const SCHOOLS: School[] = [
     names: 'Upanishads, Buda, Nāgārjuna',
     reactedAgainst: '— (eixo próprio)',
     status: 'map-only',
+    yearLabel: 'séc. VI a.C.–',
     side: 'other',
   },
   {
@@ -247,6 +277,7 @@ export const SCHOOLS: School[] = [
     names: 'Avicena, Averróis, Al-Fārābī',
     reactedAgainst: '— (diálogo próprio com Aristóteles e a lei)',
     status: 'map-only',
+    yearLabel: 'séc. IX–XII',
     side: 'other',
   },
   {
@@ -256,6 +287,7 @@ export const SCHOOLS: School[] = [
     names: 'Frantz Fanon',
     reactedAgainst: 'Humanismo europeu que ignora a colônia',
     status: 'map-only',
+    yearLabel: 'séc. XX',
     side: 'other',
   },
   {
@@ -265,6 +297,7 @@ export const SCHOOLS: School[] = [
     names: 'Ailton Krenak',
     reactedAgainst: 'Civilização que consome o planeta',
     status: 'map-only',
+    yearLabel: 'séc. XX–XXI',
     side: 'other',
   },
 ]
