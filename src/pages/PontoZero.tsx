@@ -54,15 +54,14 @@ export function PontoZero() {
         <section className="space-y-2">
           <h1 className="screen-title">Bem-vindo</h1>
           <p>
-            Aqui você lê autores clássicos em trechos curtos — cerca de 30
-            minutos por dia, um nó por vez, na ordem da trilha.
+            Aqui você lê autores clássicos em trechos curtos — um trecho por
+            dia, na ordem da trilha.
           </p>
           <div className="card space-y-1.5 text-sm">
             <p className="font-bold">O dia:</p>
             <ol className="list-decimal space-y-0.5 pl-5">
               <li>Pergunta antes</li>
-              <li>Ouvir</li>
-              <li>Ler</li>
+              <li>Ler o trecho</li>
               <li>Pergunta depois</li>
               <li>Revisão quando vencer</li>
             </ol>

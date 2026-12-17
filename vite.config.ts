@@ -45,23 +45,13 @@ export default defineConfig({
         ],
       },
       workbox: {
-        // Não precachear m4a: áudio entra no aparelho só ao ouvir (Cache API).
+        // Sem áudio no precache. Cache bump (v3) limpa SW/runtime antigos no iPhone.
         globPatterns: ['**/*.{js,css,html,ico,png,svg,webmanifest}'],
         navigateFallback: `${BASE}index.html`,
-        runtimeCaching: [
-          {
-            // String/regex literais — variáveis do vite.config não existem no SW.
-            urlPattern: /\/Kindle-Filosofico\/audio\/.*\.m4a$/,
-            handler: 'NetworkFirst',
-            options: {
-              cacheName: 'estudo-audio-runtime',
-              expiration: {
-                maxEntries: 40,
-                maxAgeSeconds: 60 * 60 * 24 * 90,
-              },
-            },
-          },
-        ],
+        cleanupOutdatedCaches: true,
+        // Nome novo do runtime de app — força limpeza de caches velhos.
+        cacheId: 'estudo-app-v3',
+        runtimeCaching: [],
       },
     }),
   ],

@@ -97,10 +97,9 @@ encontra a mesma frase/sentido.
 
 ÁUDIO
 -----
-Regenerado: ESTUDO_VOICE=Luciana npm run audio
-Voz: Luciana (pt_BR), AAC mono ~40 kbps.
-37 ficheiros (inclui os dois nós de contexto).
-Nenhum áudio em inglês permanece no repositório.
+Desligado no app até haver voz humana com permissão.
+Interruptor único: src/lib/lessonFlow.ts → AUDIO_ENABLED.
+Ficheiros .m4a removidos do repositório e do cache offline.
 
 
 DADOS NO APARELHO

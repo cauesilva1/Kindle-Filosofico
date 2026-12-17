@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { getAuthor, getPassage, getWork, nextPassage } from '../content/trail'
 import { BackHeader, Btn, FixedPrimary } from '../components/ui'
+import { stepAfterAntes } from '../lib/lessonFlow'
 import {
   ensureReviewCardForSource,
   getAnswer,
@@ -90,7 +91,7 @@ export function Perguntas() {
       finishAfter({ answered: true })
     } else {
       patchLessonDone(passage.id, { antes: true, antesSkipped: false })
-      setLessonStep(passage.id, 'ouvir')
+      setLessonStep(passage.id, stepAfterAntes())
       navigate(`/leitura/${passage.id}`, { state: { from } })
     }
   }
@@ -102,7 +103,7 @@ export function Perguntas() {
     }
     if (!passage) return
     patchLessonDone(passage.id, { antesSkipped: true })
-    setLessonStep(passage.id, 'ouvir')
+    setLessonStep(passage.id, stepAfterAntes())
     navigate(`/leitura/${passage.id}`, { state: { from } })
   }
 

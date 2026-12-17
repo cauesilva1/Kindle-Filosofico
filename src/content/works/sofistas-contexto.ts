@@ -25,7 +25,7 @@ export const sofistasContexto: Work = {
       questionAfter:
         'Se o retrato dos sofistas veio sobretudo do adversário, que cautela levas para a Apologia — e para qualquer “vilão” contado pelo vencedor?',
       paragraphs: [
-        'Atenas democrática torna a palavra poder: assembleia, tribunais, disputa de prestígio. Quen fala bem pode guiar a cidade — e ensinar a falar bem vira ofício. Os sofistas cobram por isso. Não são só “professores de truque”; são o sintoma de uma cidade onde o discurso decide destinos.',
+        'Atenas democrática torna a palavra poder: assembleia, tribunais, disputa de prestígio. Quem fala bem pode guiar a cidade — e ensinar a falar bem vira ofício. Os sofistas cobram por isso. Não são só “professores de truque”; são o sintoma de uma cidade onde o discurso decide destinos.',
 
         'Protágoras formula a medida humana. Platão guarda a frase célebre: «O homem é a medida de todas as coisas» (Platão, Teeteto 152a, atribuindo a Protágoras). Se a medida é humana, a verdade parece depender de perspectiva — e a arte de persuadir ganha peso moral e político.',
 

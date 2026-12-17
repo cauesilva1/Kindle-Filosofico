@@ -50,7 +50,9 @@ export function Conclusao() {
         </p>
         <h1 className="screen-title">{passage.title}</h1>
         <p className="text-[var(--ink-muted)]">
-          {author.name} — {work.title}
+          {passage.isContext || work.title.includes(author.name)
+            ? work.title
+            : `${author.name} — ${work.title}`}
         </p>
       </header>
 

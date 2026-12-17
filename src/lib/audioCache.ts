@@ -1,14 +1,14 @@
-/** Cache por trecho: só o áudio ouvido fica no aparelho. */
+/** Cache por trecho — só usado quando AUDIO_ENABLED em lessonFlow.ts. */
 
-const CACHE_NAME = 'estudo-audio-v1'
+import { AUDIO_CACHE_NAME, AUDIO_ENABLED } from './lessonFlow'
 
 export async function cacheAudioForPassage(
   _passageId: string,
   url: string,
 ): Promise<void> {
-  if (!('caches' in window)) return
+  if (!AUDIO_ENABLED || !('caches' in window)) return
   try {
-    const cache = await caches.open(CACHE_NAME)
+    const cache = await caches.open(AUDIO_CACHE_NAME)
     const existing = await cache.match(url)
     if (existing) return
     const res = await fetch(url)
@@ -22,9 +22,9 @@ export async function isAudioCached(
   _passageId: string,
   url: string,
 ): Promise<boolean> {
-  if (!('caches' in window)) return false
+  if (!AUDIO_ENABLED || !('caches' in window)) return false
   try {
-    const cache = await caches.open(CACHE_NAME)
+    const cache = await caches.open(AUDIO_CACHE_NAME)
     return Boolean(await cache.match(url))
   } catch {
     return false
@@ -32,9 +32,9 @@ export async function isAudioCached(
 }
 
 export async function resolveAudioSrc(url: string): Promise<string> {
-  if (!('caches' in window)) return url
+  if (!AUDIO_ENABLED || !('caches' in window)) return url
   try {
-    const cache = await caches.open(CACHE_NAME)
+    const cache = await caches.open(AUDIO_CACHE_NAME)
     const hit = await cache.match(url)
     if (hit) {
       const blob = await hit.blob()

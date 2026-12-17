@@ -8,6 +8,7 @@
  */
 
 import { ALL_PASSAGES } from '../content/trail'
+import { normalizeLessonStep } from './lessonFlow'
 
 const PREFIX = 'estudo.v1'
 
@@ -49,13 +50,33 @@ export type LessonStepId =
 
 export function getLessonStep(passageId: string): LessonStepId {
   const all = loadJson<Record<string, LessonStepId>>(storageKeys.lessonStep, {})
-  return all[passageId] ?? 'antes'
+  const raw = all[passageId] ?? 'antes'
+  const normalized = normalizeLessonStep(raw)
+  if (normalized !== raw) {
+    all[passageId] = normalized
+    saveJson(storageKeys.lessonStep, all)
+  }
+  return normalized
 }
 
 export function setLessonStep(passageId: string, step: LessonStepId): void {
   const all = loadJson<Record<string, LessonStepId>>(storageKeys.lessonStep, {})
-  all[passageId] = step
+  all[passageId] = normalizeLessonStep(step)
   saveJson(storageKeys.lessonStep, all)
+}
+
+/** Migra todas as etapas Ouvir → Ler (áudio off). Não toca caderno/progresso. */
+export function migrateLessonStepsOffAudio(): void {
+  const all = loadJson<Record<string, LessonStepId>>(storageKeys.lessonStep, {})
+  let changed = false
+  for (const [id, step] of Object.entries(all)) {
+    const next = normalizeLessonStep(step)
+    if (next !== step) {
+      all[id] = next
+      changed = true
+    }
+  }
+  if (changed) saveJson(storageKeys.lessonStep, all)
 }
 
 /** Etapas realmente concluídas (não só visitadas). */

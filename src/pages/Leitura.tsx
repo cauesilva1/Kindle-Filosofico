@@ -1,9 +1,14 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { AudioPlayer } from '../components/AudioPlayer'
 import { OndeEstou } from '../components/OndeEstou'
 import { BackHeader, Btn, FixedPrimary, ProgressBar } from '../components/ui'
 import { ALL_PASSAGES, getAuthor, getPassage, getWork } from '../content/trail'
+import {
+  AUDIO_ENABLED,
+  LESSON_STEPS,
+  LESSON_STEP_ORDER,
+} from '../lib/lessonFlow'
 import {
   cycleFontSize,
   getFontSize,
@@ -28,14 +33,6 @@ import {
 } from '../lib/storage'
 import { recordStudySession } from '../lib/streak'
 import { passagePlayer } from '../lib/audioPlayer'
-
-const STEPS: { id: LessonStepId; label: string }[] = [
-  { id: 'antes', label: 'Antes' },
-  { id: 'ouvir', label: 'Ouvir' },
-  { id: 'ler', label: 'Ler' },
-  { id: 'depois', label: 'Depois' },
-  { id: 'conclusao', label: 'Fim' },
-]
 
 export function Leitura() {
   const { passageId: paramId } = useParams()
@@ -62,14 +59,6 @@ export function Leitura() {
     passageId ? getLessonDone(passageId) : {},
   )
   const [listenProgress, setListenProgress] = useState(0)
-
-  const onRealPlayback = useCallback(
-    (secs: number) => {
-      if (!passageId || secs < 5) return
-      setDone(patchLessonDone(passageId, { ouvir: true }))
-    },
-    [passageId],
-  )
 
   useEffect(() => {
     if (!passageId) return
@@ -117,7 +106,7 @@ export function Leitura() {
   }, [passage, step])
 
   useEffect(() => {
-    if (step !== 'ouvir') return
+    if (!AUDIO_ENABLED || step !== 'ouvir') return
     const unsub = passagePlayer.subscribe(() => {
       const s = passagePlayer.getState()
       if (s.duration > 0) setListenProgress(s.currentTime / s.duration)
@@ -155,7 +144,6 @@ export function Leitura() {
     }
   }
 
-  /** Check na etapa: só quando feito de verdade (pulo não conta). */
   function isStepDone(id: LessonStepId): boolean {
     if (id === 'antes') return !!done.antes
     if (id === 'ouvir') return !!done.ouvir
@@ -165,7 +153,6 @@ export function Leitura() {
     return false
   }
 
-  /** Liberou a etapa (feito ou pulado). */
   function isStepPassed(id: LessonStepId): boolean {
     if (id === 'antes') return !!done.antes || !!done.antesSkipped
     if (id === 'depois') return !!done.depois || !!done.depoisSkipped
@@ -175,16 +162,9 @@ export function Leitura() {
   function canOpenStep(id: LessonStepId): boolean {
     if (id === step) return true
     if (isStepPassed(id)) return true
-    const order: LessonStepId[] = [
-      'antes',
-      'ouvir',
-      'ler',
-      'depois',
-      'conclusao',
-    ]
-    const idx = order.indexOf(id)
+    const idx = LESSON_STEP_ORDER.indexOf(id)
     if (idx <= 0) return true
-    const prev = order[idx - 1]
+    const prev = LESSON_STEP_ORDER[idx - 1]
     return isStepPassed(prev) || step === prev
   }
 
@@ -233,18 +213,14 @@ export function Leitura() {
     goStep('depois')
   }
 
-  function continueAfterListen() {
-    // Só avança; check de Ouvir vem de reprodução real (≥5s)
-    goStep('ler')
-  }
-
   const readPos = getReadingPosition(p.id)
   const barValue =
-    step === 'ouvir'
+    AUDIO_ENABLED && step === 'ouvir'
       ? listenProgress
       : step === 'ler'
         ? (readPos?.scrollRatio ?? 0)
-        : STEPS.findIndex((s) => s.id === step) / (STEPS.length - 1)
+        : LESSON_STEPS.findIndex((s) => s.id === step) /
+          Math.max(1, LESSON_STEPS.length - 1)
 
   const fontLabel =
     fontSize === 'base' ? 'A' : fontSize === 'medium' ? 'A+' : 'A++'
@@ -262,10 +238,9 @@ export function Leitura() {
       <ProgressBar value={barValue} />
 
       <div className="lesson-steps" role="list">
-        {STEPS.map((s) => {
+        {LESSON_STEPS.map((s) => {
           const finished = isStepDone(s.id)
           const active = s.id === step
-          // Fim só ativo se depois feita/pulada
           const blockedFim =
             s.id === 'conclusao' && !depoisReady && !active
           return (
@@ -311,7 +286,7 @@ export function Leitura() {
         </div>
       )}
 
-      {step === 'ouvir' && (
+      {AUDIO_ENABLED && step === 'ouvir' && (
         <div className="space-y-4">
           <h2 className="text-xl" style={{ fontFamily: 'var(--font-display)' }}>
             Ouvir
@@ -319,10 +294,13 @@ export function Leitura() {
           <AudioPlayer
             passageId={passage.id}
             lessonMode
-            onRealPlayback={onRealPlayback}
+            onRealPlayback={(secs) => {
+              if (secs < 5) return
+              setDone(patchLessonDone(passage.id, { ouvir: true }))
+            }}
           />
           <FixedPrimary>
-            <Btn variant="primary" onClick={continueAfterListen}>
+            <Btn variant="primary" onClick={() => goStep('ler')}>
               Continuar para ler
             </Btn>
           </FixedPrimary>

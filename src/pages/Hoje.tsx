@@ -92,7 +92,7 @@ function shortPassageLabel(
     const rightShort = (right ?? '').split(/\s+/).slice(0, 3).join(' ')
     compact = `${left} · ${rightShort}`
   }
-  return truncateWords(`${first} ${compact}`, 40)
+  return truncateWords(`${first} ${compact}`, 34)
 }
 
 function NodeGlyph({
