@@ -70,7 +70,6 @@ export const AUTHOR_MARKERS: MapMarker[] = [
     workId: 'epicuro-meneceu',
     yearLabel: '341–270 a.C.',
     yearApprox: -300,
-    major: true,
     era: 'grecia',
   },
   {
@@ -104,7 +103,6 @@ export const AUTHOR_MARKERS: MapMarker[] = [
     workId: 'seneca-cartas',
     yearLabel: 'c. 4 a.C.–65 d.C.',
     yearApprox: 50,
-    major: true,
     era: 'roma',
   },
   {
@@ -116,7 +114,6 @@ export const AUTHOR_MARKERS: MapMarker[] = [
     workId: 'epicteto-enchiridion',
     yearLabel: 'c. 50–135 d.C.',
     yearApprox: 100,
-    major: true,
     era: 'roma',
   },
   {
@@ -128,7 +125,6 @@ export const AUTHOR_MARKERS: MapMarker[] = [
     workId: 'marco-aurelio-meditacoes',
     yearLabel: '121–180 d.C.',
     yearApprox: 170,
-    major: true,
     era: 'roma',
   },
   {
@@ -150,7 +146,6 @@ export const AUTHOR_MARKERS: MapMarker[] = [
     schoolId: 'racionalismo',
     yearLabel: '1632–1677',
     yearApprox: 1670,
-    major: true,
     era: 'xvii-xviii',
   },
   {
@@ -255,17 +250,7 @@ export const PHILOSOPHER_MARKERS: MapMarker[] = [
     blurb: 'Liberdade política e crítica do socialismo sem democracia.',
     schoolId: 'marxismo',
     yearLabel: '1871–1919',
-    yearApprox: 1910,
-    era: 'xx',
-  },
-  {
-    id: 'simone-weil',
-    name: 'Simone Weil',
-    kind: 'philosopher',
-    blurb: 'Atenção, justiça e o peso do sofrimento.',
-    schoolId: 'existencialismo-absurdismo',
-    yearLabel: '1909–1943',
-    yearApprox: 1940,
+    yearApprox: 1871,
     era: 'xx',
   },
   {
@@ -275,8 +260,7 @@ export const PHILOSOPHER_MARKERS: MapMarker[] = [
     blurb: 'Ação política, totalitarismo e a banalidade do mal.',
     schoolId: 'existencialismo-absurdismo',
     yearLabel: '1906–1975',
-    yearApprox: 1951,
-    major: true,
+    yearApprox: 1906,
     era: 'xx',
   },
   {
@@ -286,8 +270,17 @@ export const PHILOSOPHER_MARKERS: MapMarker[] = [
     blurb: 'Não se nasce mulher: liberdade e situação.',
     schoolId: 'existencialismo-absurdismo',
     yearLabel: '1908–1986',
-    yearApprox: 1949,
-    major: true,
+    yearApprox: 1908,
+    era: 'xx',
+  },
+  {
+    id: 'simone-weil',
+    name: 'Simone Weil',
+    kind: 'philosopher',
+    blurb: 'Atenção, justiça e o peso do sofrimento.',
+    schoolId: 'existencialismo-absurdismo',
+    yearLabel: '1909–1943',
+    yearApprox: 1909,
     era: 'xx',
   },
 ]

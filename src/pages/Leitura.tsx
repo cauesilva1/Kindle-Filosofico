@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { AudioPlayer } from '../components/AudioPlayer'
 import { OndeEstou } from '../components/OndeEstou'
@@ -63,6 +63,14 @@ export function Leitura() {
   )
   const [listenProgress, setListenProgress] = useState(0)
 
+  const onRealPlayback = useCallback(
+    (secs: number) => {
+      if (!passageId || secs < 5) return
+      setDone(patchLessonDone(passageId, { ouvir: true }))
+    },
+    [passageId],
+  )
+
   useEffect(() => {
     if (!passageId) return
     setStep(getLessonStep(passageId))
@@ -115,17 +123,8 @@ export function Leitura() {
       if (s.duration > 0) setListenProgress(s.currentTime / s.duration)
       else if (s.sentenceCount > 0)
         setListenProgress((s.sentenceIndex + 1) / s.sentenceCount)
-      if (s.playing || s.currentTime > 2 || s.sentenceIndex > 0) {
-        setDone(patchLessonDone(passageId!, { ouvir: true }))
-      }
     })
-    const unsubDone = passagePlayer.onComplete(() => {
-      setDone(patchLessonDone(passageId!, { ouvir: true }))
-    })
-    return () => {
-      unsub()
-      unsubDone()
-    }
+    return unsub
   }, [step, passageId])
 
   if (!passage || !work || !author) {
@@ -156,19 +155,26 @@ export function Leitura() {
     }
   }
 
+  /** Check na etapa: só quando feito de verdade (pulo não conta). */
   function isStepDone(id: LessonStepId): boolean {
     if (id === 'antes') return !!done.antes
     if (id === 'ouvir') return !!done.ouvir
     if (id === 'ler') return !!done.ler
-    if (id === 'depois') return !!done.depois || !!done.depoisSkipped
+    if (id === 'depois') return !!done.depois
     if (id === 'conclusao') return !!done.conclusao
     return false
   }
 
+  /** Liberou a etapa (feito ou pulado). */
+  function isStepPassed(id: LessonStepId): boolean {
+    if (id === 'antes') return !!done.antes || !!done.antesSkipped
+    if (id === 'depois') return !!done.depois || !!done.depoisSkipped
+    return isStepDone(id)
+  }
+
   function canOpenStep(id: LessonStepId): boolean {
     if (id === step) return true
-    if (isStepDone(id)) return true
-    // só avança um a um se a anterior estiver feita (exceto ir à atual)
+    if (isStepPassed(id)) return true
     const order: LessonStepId[] = [
       'antes',
       'ouvir',
@@ -179,7 +185,7 @@ export function Leitura() {
     const idx = order.indexOf(id)
     if (idx <= 0) return true
     const prev = order[idx - 1]
-    return isStepDone(prev) || step === prev
+    return isStepPassed(prev) || step === prev
   }
 
   function toggleTheme() {
@@ -228,7 +234,7 @@ export function Leitura() {
   }
 
   function continueAfterListen() {
-    setDone(patchLessonDone(p.id, { ouvir: true }))
+    // Só avança; check de Ouvir vem de reprodução real (≥5s)
     goStep('ler')
   }
 
@@ -243,7 +249,7 @@ export function Leitura() {
   const fontLabel =
     fontSize === 'base' ? 'A' : fontSize === 'medium' ? 'A+' : 'A++'
 
-  const depoisReady = !!done.depois || !!done.depoisSkipped
+  const depoisReady = isStepPassed('depois')
 
   return (
     <div className="space-y-4 lesson-pad">
@@ -305,7 +311,11 @@ export function Leitura() {
           <h2 className="text-xl" style={{ fontFamily: 'var(--font-display)' }}>
             Ouvir
           </h2>
-          <AudioPlayer passageId={passage.id} lessonMode />
+          <AudioPlayer
+            passageId={passage.id}
+            lessonMode
+            onRealPlayback={onRealPlayback}
+          />
           <FixedPrimary>
             <Btn variant="primary" onClick={continueAfterListen}>
               Continuar para ler

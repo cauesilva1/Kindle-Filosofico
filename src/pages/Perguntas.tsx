@@ -89,14 +89,21 @@ export function Perguntas() {
     if (kind === 'after') {
       finishAfter({ answered: true })
     } else {
-      patchLessonDone(passage.id, { antes: true })
+      patchLessonDone(passage.id, { antes: true, antesSkipped: false })
       setLessonStep(passage.id, 'ouvir')
       navigate(`/leitura/${passage.id}`, { state: { from } })
     }
   }
 
-  function skipAfter() {
-    finishAfter({ answered: false })
+  function skipQuestion() {
+    if (kind === 'after') {
+      finishAfter({ answered: false })
+      return
+    }
+    if (!passage) return
+    patchLessonDone(passage.id, { antesSkipped: true })
+    setLessonStep(passage.id, 'ouvir')
+    navigate(`/leitura/${passage.id}`, { state: { from } })
   }
 
   const canSubmit = text.trim().length > 0
@@ -135,11 +142,9 @@ export function Perguntas() {
         <Btn variant="primary" onClick={save} disabled={!canSubmit}>
           Responder
         </Btn>
-        {momento === 'depois' && (
-          <Btn variant="secondary" className="mt-2 w-full" onClick={skipAfter}>
-            Pular pergunta
-          </Btn>
-        )}
+        <Btn variant="secondary" className="mt-2 w-full" onClick={skipQuestion}>
+          Pular pergunta
+        </Btn>
       </FixedPrimary>
     </div>
   )

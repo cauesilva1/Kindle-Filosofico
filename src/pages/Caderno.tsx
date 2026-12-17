@@ -1,12 +1,20 @@
 import { useMemo, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { downloadNotebook } from '../lib/exportNotebook'
 import { shareNotebookCard } from '../lib/shareCard'
-import { getAnswers, getHighlights } from '../lib/storage'
+import {
+  getAnswers,
+  getHighlights,
+  resetProgress,
+} from '../lib/storage'
 import { Btn } from '../components/ui'
+import { Sheet } from '../components/Sheet'
 
 export function Caderno() {
+  const navigate = useNavigate()
   const [q, setQ] = useState('')
   const [msg, setMsg] = useState('')
+  const [resetOpen, setResetOpen] = useState(false)
   const highlights = getHighlights()
   const answers = getAnswers()
 
@@ -51,6 +59,20 @@ export function Caderno() {
     window.setTimeout(() => setMsg(''), 2500)
   }
 
+  function doReset(clearNotebook: boolean) {
+    resetProgress({ clearNotebook })
+    setResetOpen(false)
+    setMsg(
+      clearNotebook
+        ? 'Progresso e caderno reiniciados.'
+        : 'Progresso reiniciado. Caderno mantido.',
+    )
+    window.setTimeout(() => {
+      setMsg('')
+      navigate('/', { replace: true })
+    }, 800)
+  }
+
   return (
     <div className="space-y-5 pb-4">
       <header className="space-y-2">
@@ -71,7 +93,47 @@ export function Caderno() {
       <Btn variant="secondary" className="w-full" onClick={() => downloadNotebook()}>
         Exportar caderno (.txt)
       </Btn>
+      <Btn variant="ghost" className="w-full" onClick={() => setResetOpen(true)}>
+        Recomeçar progresso…
+      </Btn>
       {msg && <p className="text-sm text-[var(--success)]">{msg}</p>}
+
+      <Sheet open={resetOpen} onClose={() => setResetOpen(false)}>
+        <div className="space-y-3">
+          <h2 className="text-xl" style={{ fontFamily: 'var(--font-display)' }}>
+            Recomeçar progresso?
+          </h2>
+          <p className="text-sm">
+            Apaga trechos feitos e a sequência de dias. O ponto zero já feito
+            permanece.
+          </p>
+          <p className="text-sm text-[var(--ink-muted)]">
+            Recomendado: exportar o caderno antes, se quiser guardar marcações
+            e respostas.
+          </p>
+          <Btn
+            variant="secondary"
+            className="w-full"
+            onClick={() => downloadNotebook()}
+          >
+            Exportar caderno agora
+          </Btn>
+          <Btn
+            variant="primary"
+            className="w-full"
+            onClick={() => doReset(false)}
+          >
+            Só progresso (manter caderno)
+          </Btn>
+          <Btn
+            variant="secondary"
+            className="w-full"
+            onClick={() => doReset(true)}
+          >
+            Progresso e caderno
+          </Btn>
+        </div>
+      </Sheet>
 
       <section className="space-y-3">
         <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--ink-muted)]">

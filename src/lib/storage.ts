@@ -7,6 +7,8 @@
  * estudo.v1.theme | fontSize | readingPosition | studyDays | lastOpenedPassage
  */
 
+import { ALL_PASSAGES } from '../content/trail'
+
 const PREFIX = 'estudo.v1'
 
 export const storageKeys = {
@@ -59,6 +61,8 @@ export function setLessonStep(passageId: string, step: LessonStepId): void {
 /** Etapas realmente concluídas (não só visitadas). */
 export type LessonDoneFlags = {
   antes?: boolean
+  /** antes pulada sem resposta */
+  antesSkipped?: boolean
   ouvir?: boolean
   ler?: boolean
   depois?: boolean
@@ -352,17 +356,66 @@ export type TrailProgress = {
   completedPassageIds: string[]
 }
 
+const DEFAULT_FIRST_PASSAGE = 'epicteto-enchiridion-i-v'
+
+/**
+ * Regra dura: atual = primeiro trecho incompleto na ordem da trilha.
+ * Corrige estados travados (ex.: VI–XV atual com I–V incompleto).
+ * Não apaga caderno, respostas nem revisões.
+ */
+export function reconcileTrailProgress(
+  raw?: TrailProgress,
+): TrailProgress {
+  const ids = new Set(ALL_PASSAGES.map((p) => p.id))
+  const base =
+    raw ??
+    loadJson<TrailProgress>(storageKeys.trailProgress, {
+      currentPassageId: DEFAULT_FIRST_PASSAGE,
+      completedPassageIds: [],
+    })
+  const completed = base.completedPassageIds.filter((id) => ids.has(id))
+  const firstIncomplete =
+    ALL_PASSAGES.find((p) => !completed.includes(p.id))?.id ??
+    ALL_PASSAGES[ALL_PASSAGES.length - 1]?.id ??
+    DEFAULT_FIRST_PASSAGE
+  const next: TrailProgress = {
+    currentPassageId: firstIncomplete,
+    completedPassageIds: completed,
+  }
+  const prev = loadJson<TrailProgress | null>(storageKeys.trailProgress, null)
+  if (
+    !prev ||
+    prev.currentPassageId !== next.currentPassageId ||
+    prev.completedPassageIds.length !== next.completedPassageIds.length ||
+    prev.completedPassageIds.some((id, i) => id !== next.completedPassageIds[i])
+  ) {
+    saveJson(storageKeys.trailProgress, next)
+  }
+  return next
+}
+
 export function getTrailProgress(): TrailProgress {
-  return loadJson<TrailProgress>(storageKeys.trailProgress, {
-    currentPassageId: 'epicteto-enchiridion-i-v',
-    completedPassageIds: [],
-  })
+  return reconcileTrailProgress()
 }
 
 export function setCurrentPassage(passageId: string): void {
   const p = getTrailProgress()
-  p.currentPassageId = passageId
-  saveJson(storageKeys.trailProgress, p)
+  // Só permite apontar para o primeiro incompleto ou um já concluído (rever)
+  const completed = new Set(p.completedPassageIds)
+  if (!completed.has(passageId) && passageId !== p.currentPassageId) {
+    // ignora salto para incompleto futuro
+    saveJson(storageKeys.lastOpenedPassage, p.currentPassageId)
+    return
+  }
+  p.currentPassageId = completed.has(passageId)
+    ? p.currentPassageId // ao rever, não muda o atual da trilha
+    : passageId
+  // Se pediu rever um feito, só atualiza lastOpened; atual permanece o incompleto
+  if (completed.has(passageId)) {
+    saveJson(storageKeys.lastOpenedPassage, passageId)
+    return
+  }
+  saveJson(storageKeys.trailProgress, reconcileTrailProgress(p))
   saveJson(storageKeys.lastOpenedPassage, passageId)
 }
 
@@ -371,7 +424,34 @@ export function markPassageCompleted(passageId: string): void {
   if (!p.completedPassageIds.includes(passageId)) {
     p.completedPassageIds.push(passageId)
   }
-  saveJson(storageKeys.trailProgress, p)
+  saveJson(storageKeys.trailProgress, reconcileTrailProgress(p))
+}
+
+/** Recomeça progresso/sequência. Caderno só se clearNotebook. */
+export function resetProgress(opts: { clearNotebook: boolean }): void {
+  saveJson(storageKeys.trailProgress, {
+    currentPassageId: DEFAULT_FIRST_PASSAGE,
+    completedPassageIds: [],
+  })
+  saveJson(storageKeys.lastOpenedPassage, DEFAULT_FIRST_PASSAGE)
+  saveJson(storageKeys.studyDays, [])
+  saveJson(storageKeys.streak, {
+    studyDates: [],
+    freezesUsedByWeek: {},
+    freezeAvailable: false,
+    freezeEarnedWeek: null,
+    lastNagKey: null,
+  })
+  saveJson(storageKeys.readingPosition, {})
+  saveJson(storageKeys.audioPosition, {})
+  saveJson(storageKeys.speechSentence, {})
+  saveJson(storageKeys.lessonStep, {})
+  localStorage.removeItem(`${PREFIX}.lessonDone`)
+  if (opts.clearNotebook) {
+    saveJson(storageKeys.answers, [])
+    saveJson(storageKeys.highlights, [])
+    saveJson(storageKeys.reviewCards, [])
+  }
 }
 
 export function getLastOpenedPassageId(): string | null {

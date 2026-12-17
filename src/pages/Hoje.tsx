@@ -63,15 +63,21 @@ type PathNode = {
 }
 
 function shortPassageLabel(authorName: string, title: string): string {
-  const compact = title
+  const first = authorName.split(' ')[0] ?? authorName
+  // Manter parte após o travessão para diferenciar "Amizade — o que une" vs "limites"
+  let compact = title
     .replace(/^Capítulos?\s+/i, '')
     .replace(/^Livro\s+/i, 'L.')
     .replace(/^Carta\s+/i, 'C.')
     .replace(/^Sobre a\s+/i, '')
-    .replace(/\s*—.*$/, '')
+    .replace(/^Excertos:\s*/i, '')
     .trim()
-  const first = authorName.split(' ')[0] ?? authorName
-  return `${first} ${compact}`.slice(0, 28)
+  if (compact.includes('—')) {
+    const [left, right] = compact.split('—').map((s) => s.trim())
+    const rightShort = (right ?? '').split(/\s+/).slice(0, 3).join(' ')
+    compact = `${left} · ${rightShort}`
+  }
+  return `${first} ${compact}`.slice(0, 36)
 }
 
 function NodeGlyph({

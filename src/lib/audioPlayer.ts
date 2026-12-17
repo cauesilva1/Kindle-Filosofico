@@ -38,6 +38,9 @@ export class PassageAudioPlayer {
   private listeners = new Set<Listener>()
   private objectUrl: string | null = null
   private saveTimer: number | undefined
+  /** Segundos de reprodução real nesta sessão de load (seek não conta). */
+  private listenedAccum = 0
+  private lastTickTime = 0
 
   constructor() {
     this.audio.preload = 'metadata'
@@ -136,6 +139,8 @@ export class PassageAudioPlayer {
     } else {
       this.mode = 'speech'
     }
+    this.resetListenedSeconds()
+    this.lastTickTime = this.audio.currentTime || 0
     this.setupMediaSession()
     this.emit()
   }
@@ -143,10 +148,19 @@ export class PassageAudioPlayer {
   async play(): Promise<void> {
     if (!this.meta) return
     if (this.mode === 'file' && this.fileAvailable) {
-      await this.audio.play()
+      try {
+        await this.audio.play()
+      } catch (err) {
+        this.playing = false
+        this.emit()
+        const msg =
+          err instanceof Error ? err.message : 'Não foi possível tocar o áudio'
+        throw new Error(msg)
+      }
       void cacheAudioForPassage(this.meta.passageId, this.meta.fileUrl)
       this.playing = true
       this.setupMediaSession()
+      void this.requestWakeLock()
       this.emit()
       return
     }
@@ -165,9 +179,21 @@ export class PassageAudioPlayer {
     this.emit()
   }
 
-  toggle(): void {
-    if (this.playing) this.pause()
-    else void this.play()
+  async toggle(): Promise<void> {
+    if (this.playing) {
+      this.pause()
+      return
+    }
+    await this.play()
+  }
+
+  getListenedSeconds(): number {
+    return this.listenedAccum
+  }
+
+  resetListenedSeconds(): void {
+    this.listenedAccum = 0
+    this.lastTickTime = 0
   }
 
   skip(seconds: number): void {
@@ -180,6 +206,7 @@ export class PassageAudioPlayer {
         ),
       )
       this.audio.currentTime = next
+      this.lastTickTime = next
       this.persistFilePosition()
       this.emit()
       return
@@ -216,6 +243,16 @@ export class PassageAudioPlayer {
   }
 
   private onTimeUpdate() {
+    if (this.playing && this.mode === 'file') {
+      const t = this.audio.currentTime || 0
+      const delta = t - this.lastTickTime
+      // Só conta avanço contínuo; seek (±15s) salta > 2s e não marca etapa
+      if (delta > 0 && delta < 2) {
+        this.listenedAccum += delta
+      }
+      this.lastTickTime = t
+      this.emit()
+    }
     window.clearTimeout(this.saveTimer)
     this.saveTimer = window.setTimeout(() => this.persistFilePosition(), 250)
     if ('mediaSession' in navigator) {

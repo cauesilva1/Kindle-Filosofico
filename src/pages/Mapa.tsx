@@ -67,7 +67,7 @@ export function Mapa() {
         </p>
       </header>
 
-      <div className="mapa-tabs">
+      <div className="mapa-tabs" role="tablist" aria-label="Abas do mapa">
         {(
           [
             ['escolas', 'Escolas'],
@@ -79,6 +79,8 @@ export function Mapa() {
           <button
             key={id}
             type="button"
+            role="tab"
+            aria-selected={aba === id}
             className={`btn ${aba === id ? 'btn-primary' : 'btn-secondary'}`}
             onClick={() => setAba(id)}
           >
@@ -139,6 +141,9 @@ export function Mapa() {
                     <span className="mt-0.5 block text-xs font-semibold text-[var(--ink-muted)]">
                       {m.yearLabel}
                     </span>
+                    {m.workId ? (
+                      <span className="badge-in-app">No app</span>
+                    ) : null}
                   </span>
                   <span aria-hidden>→</span>
                 </button>

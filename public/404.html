@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>KindleFilosofico</title>
+    <script>
+      // SPA em GitHub Pages (project site): /Kindle-Filosofico/...
+      // Converte /Kindle-Filosofico/mapa → /Kindle-Filosofico/?/mapa
+      ;(function () {
+        var keep = 1
+        var l = window.location
+        var base =
+          l.protocol +
+          '//' +
+          l.hostname +
+          (l.port ? ':' + l.port : '') +
+          l.pathname.split('/').slice(0, 1 + keep).join('/') +
+          '/'
+        var rest = l.pathname
+          .split('/')
+          .slice(1 + keep)
+          .join('/')
+          .replace(/&/g, '~and~')
+        var search = l.search
+          ? '&' + l.search.slice(1).replace(/&/g, '~and~')
+          : ''
+        l.replace(base + '?/' + rest + search + l.hash)
+      })()
+    </script>
+  </head>
+  <body></body>
+</html>

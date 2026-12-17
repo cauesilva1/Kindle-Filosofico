@@ -11,16 +11,24 @@ import { Btn } from './ui'
 
 const RATES = [0.75, 1, 1.25, 1.5]
 
+/** Mínimo de reprodução real para considerar a etapa Ouvir feita. */
+export const OUVIR_MIN_SECONDS = 5
+
 export function AudioPlayer({
   passageId,
   lessonMode = false,
+  onRealPlayback,
 }: {
   passageId: string
   lessonMode?: boolean
+  /** Dispara só com reprodução real (não seek). */
+  onRealPlayback?: (listenedSeconds: number) => void
 }) {
   const [tick, setTick] = useState(0)
   const [ready, setReady] = useState(false)
   const [rate, setRate] = useState(getAudioSpeed)
+  const [error, setError] = useState<string | null>(null)
+  const [busy, setBusy] = useState(false)
 
   useEffect(() => {
     const { passage, work, author } = passageMeta(passageId)
@@ -28,6 +36,7 @@ export function AudioPlayer({
 
     let cancelled = false
     setReady(false)
+    setError(null)
     void (async () => {
       await passagePlayer.load({
         passageId,
@@ -42,9 +51,14 @@ export function AudioPlayer({
       }
     })()
 
-    const unsub = passagePlayer.subscribe(() => setTick((n) => n + 1))
+    const unsub = passagePlayer.subscribe(() => {
+      setTick((n) => n + 1)
+      const listened = passagePlayer.getListenedSeconds()
+      if (listened >= OUVIR_MIN_SECONDS) onRealPlayback?.(listened)
+    })
     const unsubDone = passagePlayer.onComplete(() => {
       recordStudySession()
+      onRealPlayback?.(Math.max(OUVIR_MIN_SECONDS, passagePlayer.getListenedSeconds()))
     })
     return () => {
       cancelled = true
@@ -52,7 +66,7 @@ export function AudioPlayer({
       unsubDone()
       passagePlayer.pause()
     }
-  }, [passageId])
+  }, [passageId, onRealPlayback])
 
   const state = passagePlayer.getState()
   void tick
@@ -71,8 +85,33 @@ export function AudioPlayer({
     passagePlayer.setRate(next)
   }
 
+  async function onToggle() {
+    setBusy(true)
+    setError(null)
+    try {
+      await passagePlayer.toggle()
+      setTick((n) => n + 1)
+    } catch (err) {
+      const msg =
+        err instanceof Error
+          ? err.message
+          : 'Falha ao tocar. Toque em Tentar de novo.'
+      setError(
+        /NotAllowedError|user didn't interact|play\(\)/i.test(msg)
+          ? 'O iPhone bloqueou o áudio. Toque em Tentar de novo.'
+          : `Áudio: ${msg}`,
+      )
+    } finally {
+      setBusy(false)
+      setTick((n) => n + 1)
+    }
+  }
+
   return (
-    <section className="card space-y-4" style={{ marginBottom: lessonMode ? '0.5rem' : 0 }}>
+    <section
+      className="card space-y-4"
+      style={{ marginBottom: lessonMode ? '0.5rem' : 0 }}
+    >
       <div className="flex items-center justify-between gap-2">
         <p className="text-sm font-semibold text-[var(--ink-muted)]">Áudio</p>
         <p className="text-xs text-[var(--ink-muted)]">
@@ -95,6 +134,17 @@ export function AudioPlayer({
         </p>
       )}
 
+      {error && (
+        <div className="card space-y-2" style={{ background: 'color-mix(in srgb, #b54a3a 12%, var(--bg-elevated))' }}>
+          <p className="text-sm font-semibold" style={{ color: '#8a3428' }}>
+            {error}
+          </p>
+          <Btn variant="secondary" className="w-full" onClick={() => void onToggle()}>
+            Tentar de novo
+          </Btn>
+        </div>
+      )}
+
       <div className="flex flex-wrap items-center justify-center gap-3 pb-2">
         <Btn
           variant="round"
@@ -106,10 +156,8 @@ export function AudioPlayer({
         <Btn
           variant="primary"
           style={{ width: '11rem', minWidth: '11rem' }}
-          onClick={() => {
-            void passagePlayer.toggle()
-            setTick((n) => n + 1)
-          }}
+          disabled={busy || !ready}
+          onClick={() => void onToggle()}
         >
           {state.playing ? '❚❚ Pausar' : '▶ Ouvir'}
         </Btn>
